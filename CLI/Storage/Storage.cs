@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using CLI.Serialization;
 
 
-namespace Storage;
+namespace CLI.Storage;
 
 public class Storage<T> where T : ISerializable, new()
 {
