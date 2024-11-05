@@ -7,13 +7,19 @@ using System.Threading.Tasks;
 
 namespace CLI.Model
 {
-    internal class OcenaNaIspitu : ISerializable
+    public enum Ocjene {sest=6,sedam=7,osam=8,devet=9,deset=10}
+    public class OcenaNaIspitu : ISerializable
     {
+        public int ocjenaId {  get; set; }
+
+        
         public string studentKojiJePolozioIspit { get; set; } //po indeksu
         public string predmet { get; set; }
         public int brojcanaVrijednostOcjene { get; set; }  //od 6 do 10
 
         public DateTime datumPolaganjaIspita { get; set; }
+
+        public Ocjene ocjene {  get; set; } 
 
         public OcenaNaIspitu() { }
 
@@ -29,6 +35,7 @@ namespace CLI.Model
         {
             string[] csvValues =
             {
+                ocjenaId.ToString(),
                 studentKojiJePolozioIspit,
                 predmet,
                 brojcanaVrijednostOcjene.ToString(),
@@ -38,10 +45,11 @@ namespace CLI.Model
         }
 
         public void FromCSV(string[] values){
-            studentKojiJePolozioIspit=values[0];
-            predmet=values[1];
-            brojcanaVrijednostOcjene = int.Parse(values[2]);
-            datumPolaganjaIspita = DateTime.Parse(values[3]);
+            ocjenaId = int.Parse(values[0]);
+            studentKojiJePolozioIspit=values[1];
+            predmet=values[2];
+            brojcanaVrijednostOcjene = int.Parse(values[3]);
+            datumPolaganjaIspita = DateTime.Parse(values[4]);
             }
     }
 }
