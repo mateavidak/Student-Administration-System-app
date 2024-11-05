@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace CLI.Serialization
 {
 
-    class Serializer<T> where T : ISerializable, new()
+    public class Serializer<T> where T : ISerializable, new()
     {
         private const char Delimiter = '|';
 

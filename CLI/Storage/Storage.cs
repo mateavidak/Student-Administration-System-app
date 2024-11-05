@@ -1,6 +1,12 @@
-using SerializationExample.Serialization;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using CLI.Serialization;
 
-namespace SerializationExample.Storage;
+
+namespace Storage;
 
 public class Storage<T> where T : ISerializable, new()
 {
