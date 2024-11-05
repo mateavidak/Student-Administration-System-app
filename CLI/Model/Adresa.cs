@@ -10,6 +10,8 @@ namespace CLI.Model
 {
     public class Adresa : ISerializable
     {
+
+        public int adresaId {  get; set; }
         public string ulica {  get; set; }
 
         public int broj {  get; set; }
@@ -19,6 +21,15 @@ namespace CLI.Model
         public string drzava { get; set; }
 
         public Adresa() { }
+
+        public Adresa(int adresaId, string ulica, int broj, string grad, string drzava)
+        {
+            this.adresaId = adresaId;
+            this.ulica = ulica;
+            this.broj = broj;
+            this.grad = grad;
+            this.drzava = drzava;
+        }
 
         public Adresa(string ulica, int broj, string grad, string drzava)
         {
@@ -36,6 +47,7 @@ namespace CLI.Model
         {
             string[] csvVrednosti = 
             {
+                adresaId.ToString(),
                 ulica,
                 broj.ToString(),
                 grad,
@@ -47,10 +59,11 @@ namespace CLI.Model
 
         public void FromCSV(string[] vrednosti)
         {
-            ulica = vrednosti[0];
-            broj = int.Parse(vrednosti[1]);
-            grad = vrednosti[2];
-            drzava = vrednosti[3];
+            adresaId = int.Parse(vrednosti[0]);
+            ulica = vrednosti[1];
+            broj = int.Parse(vrednosti[2]);
+            grad = vrednosti[3];
+            drzava = vrednosti[4];
         }
 
 

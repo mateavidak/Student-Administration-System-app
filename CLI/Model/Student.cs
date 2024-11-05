@@ -105,7 +105,7 @@ namespace CLI.Model
             }
             else
             {
-                status = Status.A;
+                status = Status.S;
             }
 
         }
