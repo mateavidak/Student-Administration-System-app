@@ -10,6 +10,8 @@ namespace CLI.Model
 {
     public class Profesor : ISerializable
     {
+
+        public int profId { get; set; }
         public string prezime {  get; set; }
 
         public string ime { get; set; }
@@ -28,9 +30,25 @@ namespace CLI.Model
 
         public int godine_staza { get; set; }
 
+        //lista predmeta na kojima predaje
+
 
         public Profesor() { }
 
+
+        public Profesor(int profId, string prezime, string ime, DateTime datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        {
+            this.profId = profId;
+            this.prezime = prezime;
+            this.ime = ime;
+            this.datum_rodjenja = datum_rodjenja;
+            this.adresa = adresa;
+            this.telefon = telefon;
+            this.email = email;
+            this.broj_licne_karte = broj_licne_karte;
+            this.zvanje = zvanje;
+            this.godine_staza = godine_staza;
+        }
         public Profesor(string prezime, string ime, DateTime datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.prezime = prezime;
@@ -50,15 +68,16 @@ namespace CLI.Model
         }
         public void FromCSV(string[] vrednost)
         {
-            prezime = vrednost[0];
-            ime = vrednost[1];
-            datum_rodjenja = DateTime.Parse(vrednost[2]);
-            adresa = vrednost[3];
-            telefon = vrednost[4];
-            email = vrednost[5];
-            broj_licne_karte = vrednost[6];
-            zvanje = vrednost[7];
-            godine_staza = int.Parse(vrednost[8]);  
+            profId = int.Parse(vrednost[0]);
+            prezime = vrednost[1];
+            ime = vrednost[2];
+            datum_rodjenja = DateTime.Parse(vrednost[3]);
+            adresa = vrednost[4];
+            telefon = vrednost[5];
+            email = vrednost[6];
+            broj_licne_karte = vrednost[7];
+            zvanje = vrednost[8];
+            godine_staza = int.Parse(vrednost[9]);  
 
 
         }
@@ -66,6 +85,7 @@ namespace CLI.Model
         {
             string[] csvVrednosti =
             {
+                profId.ToString(),
                 prezime.ToString(),
                 ime.ToString(),
                 datum_rodjenja.ToString(),
