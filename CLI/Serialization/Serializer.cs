@@ -1,36 +1,43 @@
-﻿using System.Text;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.AccessControl;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace SerializationExample.Serialization;
-
-class Serializer<T> where T : ISerializable, new()
+namespace CLI.Serialization
 {
-    private const char Delimiter = '|';
 
-    public string ToCSV(List<T> objects)
+    class Serializer<T> where T : ISerializable, new()
     {
-        StringBuilder sb = new StringBuilder();
+        private const char Delimiter = '|';
 
-        foreach (ISerializable obj in objects)
+        public string ToCSV(List<T> objects)
         {
-            string line = string.Join(Delimiter.ToString(), obj.ToCSV());
-            sb.AppendLine(line);
+            StringBuilder sb = new StringBuilder();
+
+            foreach (ISerializable obj in objects)
+            {
+                string line = string.Join(Delimiter.ToString(), obj.ToCSV());
+                sb.AppendLine(line);
+            }
+
+            return sb.ToString();
         }
 
-        return sb.ToString();
-    }
-
-    public List<T> FromCSV(IEnumerable<string> lines)
-    {
-        List<T> objects = new List<T>();
-
-        foreach (string line in lines)
+        public List<T> FromCSV(IEnumerable<string> lines)
         {
-            string[] csvValues = line.Split(Delimiter);
-            T obj = new T();
-            obj.FromCSV(csvValues);
-            objects.Add(obj);
-        }
+            List<T> objects = new List<T>();
 
-        return objects;
+            foreach (string line in lines)
+            {
+                string[] csvValues = line.Split(Delimiter);
+                T obj = new T();
+                obj.FromCSV(csvValues);
+                objects.Add(obj);
+            }
+
+            return objects;
+        }
     }
 }

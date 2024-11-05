@@ -1,8 +1,16 @@
-﻿namespace SerializationExample.Serialization;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-public interface ISerializable
+
+namespace CLI.Serialization
 {
-    string[] ToCSV();
+    public interface ISerializable
+    {
+        string[] ToCSV();
 
-    void FromCSV(string[] values);
+        void FromCSV(string[] values);
+    }
 }
