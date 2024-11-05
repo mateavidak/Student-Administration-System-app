@@ -55,7 +55,7 @@ namespace CLI.DAO
 
         public Predmet? RemovePredmet(int predmetId)
         {
-            Predmet? predmeti = GetPredmetiById(id);
+            Predmet? predmeti = GetPredmetById(predmetId);
 
             if (predmeti is null) return null;
             _predmeti.Remove(predmeti);
