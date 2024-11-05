@@ -12,6 +12,7 @@ namespace CLI.Model
     public enum Semestar { Letnji, Zimski };
     public class Predmet : ISerializable
     {
+        public int predmetId {  get; set; }
         public int sifra {  get; set; }
 
         public string naziv { get; set; }
@@ -38,6 +39,19 @@ namespace CLI.Model
         
         }
 
+        public Predmet(int predmetId, int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb, List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
+        {
+            this.predmetId = predmetId;
+            this.sifra = sifra;
+            this.naziv = naziv;
+            this.semestar = semestar;
+            this.godina_izvodjenja_predmeta = godina_izvodjenja_predmeta;
+            this.profesor = profesor;
+            this.espb = espb;
+            this.studenti = studenti;
+            this.polozili = polozili;
+            this.nisu_polozili = nisu_polozili;
+        }
 
         public Predmet(int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb, List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
         {
@@ -60,6 +74,7 @@ namespace CLI.Model
         {
             string[] csvVrednosti =
             {
+                predmetId.ToString(),
                 sifra.ToString(),
                 naziv,
                 semestar.ToString(),
@@ -73,15 +88,16 @@ namespace CLI.Model
 
         public void FromCSV(string[] vrednosti)
         {
-            sifra =int.Parse(vrednosti[0]);
-            naziv = vrednosti[1];
-            if (vrednosti[2].Equals("Letnji"))
+            predmetId = int.Parse(vrednosti[0]);
+            sifra =int.Parse(vrednosti[1]);
+            naziv = vrednosti[2];
+            if (vrednosti[3].Equals("Letnji"))
                 semestar = Semestar.Letnji;
             else
                 semestar = Semestar.Zimski;
-            godina_izvodjenja_predmeta = int.Parse(vrednosti[3]);
-            profesor = vrednosti[4];
-            espb = int.Parse(vrednosti[5]);
+            godina_izvodjenja_predmeta = int.Parse(vrednosti[4]);
+            profesor = vrednosti[5];
+            espb = int.Parse(vrednosti[6]);
             
         }
     }
