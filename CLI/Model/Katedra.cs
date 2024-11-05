@@ -7,14 +7,24 @@ using System.Threading.Tasks;
 
 namespace CLI.Model
 {
-    internal class Katedra:ISerializable
+    public class Katedra:ISerializable
     {
+        public int katedraId {  get; set; } 
         public int sifraKatedra {  get; set; }
         public string nazivKatedre {  get; set; }
         public string sefKatedre { get; set; }
         public List<Profesor> spisakProfesora { get; set; }
 
         public Katedra() { }
+
+        public Katedra(int katedraId,int sifraKatedra, string nazivKatedre, string sefKatedre, List<Profesor> spisakProfesora)
+        {
+            this.katedraId = katedraId;
+            this.sifraKatedra = sifraKatedra;
+            this.nazivKatedre = nazivKatedre;
+            this.sefKatedre = sefKatedre;
+            this.spisakProfesora = spisakProfesora;
+        }
 
         public Katedra(int sifraKatedra, string nazivKatedre, string sefKatedre, List<Profesor> spisakProfesora)
         {
@@ -24,10 +34,12 @@ namespace CLI.Model
             this.spisakProfesora = spisakProfesora;
         }
 
+
         public string[] ToCSV()
         {
             string[] csvValues =
             {
+                katedraId.ToString(),
                 sifraKatedra.ToString(),
                 nazivKatedre,
                 sefKatedre
@@ -37,9 +49,10 @@ namespace CLI.Model
 
         public void FromCSV(string[] values)
         {
-            sifraKatedra = int.Parse(values[0]);
-            nazivKatedre = values[1];
-            sefKatedre = values[2];
+            katedraId = int.Parse(values[0]);
+            sifraKatedra = int.Parse(values[1]);
+            nazivKatedre = values[2];
+            sefKatedre = values[3];
         }
 
         public override string ToString()
