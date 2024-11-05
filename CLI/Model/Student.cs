@@ -10,6 +10,7 @@ namespace CLI.Model
     public enum Status { B,S}
     public class Student : ISerializable
     {
+        public int studentId {  get; set; } //DAO
         public string prezime { get; set; }
         public string ime { get; set; }
         public DateTime datumRodjenja { get; set; }
@@ -40,6 +41,21 @@ namespace CLI.Model
 
         public Student() { }
 
+        public Student(int studentId, string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, int prosjecnaOcjena, Status status)
+        {
+            this.studentId = studentId;
+            this.prezime = prezime;
+            this.ime = ime;
+            this.datumRodjenja = datumRodjenja;
+            this.adresa = adresa;
+            this.kontaktTelefon = kontaktTelefon;
+            this.emailadresa = emailadresa;
+            this.brojIndeksa = brojIndeksa;
+            this.trenutnaGodinaStudija = trenutnaGodinaStudija;
+            this.prosjecnaOcjena = prosjecnaOcjena;
+            this.status = status;
+        }
+
         public Student(string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, int prosjecnaOcjena)
         {
             this.prezime = prezime;
@@ -57,12 +73,13 @@ namespace CLI.Model
         {
             string[] csvValues =
             {
-            prezime.ToString(),
-            ime.ToString(),
+            studentId.ToString(),
+            prezime,
+            ime,
             datumRodjenja.ToString(),
-            adresa.ToString(),
-            kontaktTelefon.ToString(),
-            emailadresa.ToString(),
+            adresa,
+            kontaktTelefon,
+            emailadresa,
             brojIndeksa.ToString(),
             trenutnaGodinaStudija.ToString(),
             prosjecnaOcjena.ToString(),
@@ -72,16 +89,17 @@ namespace CLI.Model
 
         public void FromCSV(string[] values)
         {
-            prezime = values[0];
-            ime = values[1];
-            datumRodjenja = DateTime.Parse(values[2]);
-            adresa = values[3];
-            kontaktTelefon = values[4];
-            emailadresa = values[5];
-            brojIndeksa = int.Parse(values[6]);
-            trenutnaGodinaStudija = int.Parse(values[7]);
-            prosjecnaOcjena = int.Parse(values[8]);
-            if (values[9].Equals("B"))
+            studentId = int.Parse(values[0]);
+            prezime = values[1];
+            ime = values[2];
+            datumRodjenja = DateTime.Parse(values[3]);
+            adresa = values[4];
+            kontaktTelefon = values[5];
+            emailadresa = values[6];
+            brojIndeksa = int.Parse(values[7]);
+            trenutnaGodinaStudija = int.Parse(values[8]);
+            prosjecnaOcjena = int.Parse(values[9]);
+            if (values[10].Equals("B"))
             {
                 status = Status.B; 
             }
