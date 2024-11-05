@@ -1,0 +1,83 @@
+﻿using CLI.Serialization;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using CLI.Serialization;
+
+namespace CLI.Model
+{
+    public class Profesor : ISerializable
+    {
+        public string prezime {  get; set; }
+
+        public string ime { get; set; }
+
+        public DateTime datum_rodjenja { get; set; }
+
+       public string adresa { get; set; }
+
+        public string telefon { get; set; }
+
+        public string email { get; set; }
+
+        public string broj_licne_karte { get; set; }
+
+        public string zvanje { get; set; }
+
+        public int godine_staza { get; set; }
+
+
+        public Profesor() { }
+
+        public Profesor(string prezime, string ime, DateTime datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        {
+            this.prezime = prezime;
+            this.ime = ime;
+            this.datum_rodjenja = datum_rodjenja;
+            this.adresa = adresa;
+            this.telefon = telefon;
+            this.email = email;
+            this.broj_licne_karte = broj_licne_karte;
+            this.zvanje = zvanje;
+            this.godine_staza = godine_staza;
+        }
+
+        public override string ToString()
+        {
+            return "..."; //kasnije
+        }
+        public void FromCSV(string[] vrednost)
+        {
+            prezime = vrednost[0];
+            ime = vrednost[1];
+            datum_rodjenja = DateTime.Parse(vrednost[2]);
+            adresa = vrednost[3];
+            telefon = vrednost[4];
+            email = vrednost[5];
+            broj_licne_karte = vrednost[6];
+            zvanje = vrednost[7];
+            godine_staza = int.Parse(vrednost[8]);  
+
+
+        }
+        public string[] ToCSV()
+        {
+            string[] csvVrednosti =
+            {
+                prezime.ToString(),
+                ime.ToString(),
+                datum_rodjenja.ToString(),
+                adresa.ToString(),
+                telefon.ToString(),
+                email.ToString(),
+                broj_licne_karte.ToString(),
+                zvanje.ToString(),
+                godine_staza.ToString()
+            };
+
+            return csvVrednosti;
+        }
+    }
+}
