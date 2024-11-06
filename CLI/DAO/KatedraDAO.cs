@@ -65,7 +65,7 @@ namespace CLI.DAO
             return _katedre.Find(k => k.katedraId == id);
         }
 
-        public List<Katedra> GetAllVehicles()
+        public List<Katedra> GetAllStudents()
         {
             return _katedre;
         }
@@ -74,7 +74,7 @@ namespace CLI.DAO
         {
             IEnumerable<Katedra> katedra = _katedre;
 
-            // sortiraj vehicles ukoliko je sortCriteria naveden
+            // sortiraj Students ukoliko je sortCriteria naveden
             switch (sortCriteria)
             {
                 case "Id":

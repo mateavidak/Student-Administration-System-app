@@ -36,10 +36,10 @@ public class Storage<T> where T : ISerializable, new()
 
     public void Save(List<T> objects)
     {
-        string serializedVehicles = _serializer.ToCSV(objects);
+        string serializedStudents = _serializer.ToCSV(objects);
         using (StreamWriter streamWriter = new StreamWriter(_filePath))
         {
-            streamWriter.Write(serializedVehicles);
+            streamWriter.Write(serializedStudents);
         }
     }
 }
