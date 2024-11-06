@@ -51,7 +51,9 @@ namespace CLI.DAO
             oldStudent.trenutnaGodinaStudija = student.trenutnaGodinaStudija;
             oldStudent.status = student.status;
             oldStudent.prosjecnaOcjena = student.prosjecnaOcjena;
-            //liste
+            oldStudent.spisakPolozenihIspita = student.spisakPolozenihIspita;
+            oldStudent.spisakNepolozenihIspita = student.spisakNepolozenihIspita;
+            
 
             _storage.Save(_studenti);
             return oldStudent;

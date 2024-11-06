@@ -16,7 +16,7 @@ namespace CLI.Model
 
         public string ime { get; set; }
 
-        public DateTime datum_rodjenja { get; set; }
+        public DateOnly datum_rodjenja { get; set; }
 
        public string adresa { get; set; }
 
@@ -40,7 +40,7 @@ namespace CLI.Model
         }
 
 
-        public Profesor(int profId, string prezime, string ime, DateTime datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        public Profesor(int profId, string prezime, string ime, DateOnly datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.profId = profId;
             this.prezime = prezime;
@@ -54,7 +54,7 @@ namespace CLI.Model
             this.godine_staza = godine_staza;
             predmeti_predaje = new List<Predmet>();
         }
-        public Profesor(string prezime, string ime, DateTime datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        public Profesor(string prezime, string ime, DateOnly datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.prezime = prezime;
             this.ime = ime;
@@ -77,7 +77,7 @@ namespace CLI.Model
             profId = int.Parse(vrednost[0]);
             prezime = vrednost[1];
             ime = vrednost[2];
-            datum_rodjenja = DateTime.Parse(vrednost[3]);
+            datum_rodjenja = DateOnly.Parse(vrednost[3]);
             adresa = vrednost[4];
             telefon = vrednost[5];
             email = vrednost[6];

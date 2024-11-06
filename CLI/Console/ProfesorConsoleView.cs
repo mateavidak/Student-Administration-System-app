@@ -95,7 +95,7 @@ namespace CLI.Console
             string ime = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite datum rodjenja profesora: ");
-            DateTime datum = ConsoleViewUtils.SafeInputDate();
+            DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
             System.Console.WriteLine("Unesite adresu  profesora: ");
             string adresa = System.Console.ReadLine() ?? string.Empty;
