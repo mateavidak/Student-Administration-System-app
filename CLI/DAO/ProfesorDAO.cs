@@ -45,7 +45,7 @@ namespace CLI.DAO
             stariProfesor.prezime = profesor.prezime;
             stariProfesor.ime = profesor.ime;
             stariProfesor.datum_rodjenja = profesor.datum_rodjenja;
-            stariProfesor.adresa = profesor.adresa;
+            stariProfesor.Adresa = profesor.Adresa;
             stariProfesor.telefon = profesor.telefon;
             stariProfesor.email = profesor.email;
             stariProfesor.broj_licne_karte = profesor.broj_licne_karte;

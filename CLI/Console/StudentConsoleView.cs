@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using CLI.Model;
+using System.Net;
 
 namespace CLI.Console
 {
@@ -94,8 +95,21 @@ namespace CLI.Console
             System.Console.WriteLine("Enter birth date: ");
             DateOnly datumRodjenja = DateOnly.Parse(System.Console.ReadLine() ?? throw new ArgumentNullException());
             
+            
             System.Console.WriteLine("Enter address: ");
-            string adresa = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Enter id: ");
+            int adresaid = ConsoleViewUtils.SafeInputInt();
+            System.Console.WriteLine("Enter state: ");
+            string drzava = System.Console.ReadLine();
+            System.Console.WriteLine("Enter city: ");
+            string grad = System.Console.ReadLine();
+            System.Console.WriteLine("Enter street: ");
+            string ulica = System.Console.ReadLine();
+            System.Console.WriteLine("Enter address(number): ");
+            int broj = ConsoleViewUtils.SafeInputInt();
+
+            Adresa adresa = new Adresa(adresaid, ulica, broj, grad, drzava);
+
 
             System.Console.WriteLine("Enter phone: ");
             string kontaktTelefon = System.Console.ReadLine() ?? string.Empty;

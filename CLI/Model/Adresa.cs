@@ -20,7 +20,9 @@ namespace CLI.Model
 
         public string drzava { get; set; }
 
-        public Adresa() { }
+        public Adresa() {
+           
+        }
 
         public Adresa(int adresaId, string ulica, int broj, string grad, string drzava)
         {

@@ -98,8 +98,21 @@ namespace CLI.Console
             DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
             System.Console.WriteLine("Unesite adresu  profesora: ");
-            string adresa = System.Console.ReadLine() ?? string.Empty;
 
+
+            System.Console.WriteLine("Enter address: ");
+            System.Console.WriteLine("Enter id: ");
+            int adresaid = ConsoleViewUtils.SafeInputInt();
+            System.Console.WriteLine("Enter state: ");
+            string drzava = System.Console.ReadLine();
+            System.Console.WriteLine("Enter city: ");
+            string grad = System.Console.ReadLine();
+            System.Console.WriteLine("Enter street: ");
+            string ulica = System.Console.ReadLine();
+            System.Console.WriteLine("Enter address(number): ");
+            int broj = ConsoleViewUtils.SafeInputInt();
+
+            Adresa adresa = new Adresa(adresaid, ulica, broj, grad, drzava);
             System.Console.WriteLine("Unesite broj telefona profesora: ");
             string telefon = System.Console.ReadLine() ?? string.Empty;
 

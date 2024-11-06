@@ -18,7 +18,7 @@ namespace CLI.Model
 
         public DateOnly datum_rodjenja { get; set; }
 
-       public string adresa { get; set; }
+       public Adresa Adresa { get; set; }
 
         public string telefon { get; set; }
 
@@ -40,13 +40,13 @@ namespace CLI.Model
         }
 
 
-        public Profesor(int profId, string prezime, string ime, DateOnly datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        public Profesor(int profId, string prezime, string ime, DateOnly datum_rodjenja, Adresa Adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.profId = profId;
             this.prezime = prezime;
             this.ime = ime;
             this.datum_rodjenja = datum_rodjenja;
-            this.adresa = adresa;
+            this.Adresa = Adresa;
             this.telefon = telefon;
             this.email = email;
             this.broj_licne_karte = broj_licne_karte;
@@ -54,12 +54,12 @@ namespace CLI.Model
             this.godine_staza = godine_staza;
             predmeti_predaje = new List<Predmet>();
         }
-        public Profesor(string prezime, string ime, DateOnly datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        public Profesor(string prezime, string ime, DateOnly datum_rodjenja, Adresa Adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.prezime = prezime;
             this.ime = ime;
             this.datum_rodjenja = datum_rodjenja;
-            this.adresa = adresa;
+            this.Adresa = Adresa;
             this.telefon = telefon;
             this.email = email;
             this.broj_licne_karte = broj_licne_karte;
@@ -78,12 +78,12 @@ namespace CLI.Model
             prezime = vrednost[1];
             ime = vrednost[2];
             datum_rodjenja = DateOnly.Parse(vrednost[3]);
-            adresa = vrednost[4];
-            telefon = vrednost[5];
-            email = vrednost[6];
-            broj_licne_karte = vrednost[7];
-            zvanje = vrednost[8];
-            godine_staza = int.Parse(vrednost[9]); 
+            Adresa = new Adresa(int.Parse(vrednost[4]), vrednost[5], int.Parse(vrednost[6]), vrednost[7], vrednost[8]);
+            telefon = vrednost[9];
+            email = vrednost[10];
+            broj_licne_karte = vrednost[11];
+            zvanje = vrednost[12];
+            godine_staza = int.Parse(vrednost[13]); 
 
 
         }
@@ -95,7 +95,7 @@ namespace CLI.Model
                 prezime.ToString(),
                 ime.ToString(),
                 datum_rodjenja.ToString(),
-                adresa.ToString(),
+                Adresa.ToString(),
                 telefon.ToString(),
                 email.ToString(),
                 broj_licne_karte.ToString(),
