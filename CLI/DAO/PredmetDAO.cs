@@ -47,6 +47,8 @@ namespace CLI.DAO
             stariPredmet.godina_izvodjenja_predmeta = predmet.godina_izvodjenja_predmeta;
             stariPredmet.profesor = predmet.profesor;
             stariPredmet.espb = predmet.espb;
+            stariPredmet.polozili = predmet.polozili;
+            stariPredmet.nisu_polozili = predmet.nisu_polozili;
 
             _storage.Save(_predmeti);
 

@@ -10,7 +10,7 @@ using CLI.Storage;
 
 namespace CLI.DAO
 {
-    internal class AdresaDAO
+    public class AdresaDAO
     {
         private readonly List<Adresa> _adrese;
         private readonly Storage<Adresa> _storage;

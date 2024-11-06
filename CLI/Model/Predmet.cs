@@ -25,21 +25,21 @@ namespace CLI.Model
 
         public int espb { get; set; }
 
-       // public List<Student> studenti { get; set; }
-//        public List<Student> polozili { get; set; }
+       
+        public List<Student> polozili { get; set; }
 
-  //      public List<Student> nisu_polozili { get; set; }
+        public List<Student> nisu_polozili { get; set; }
 
 
         public Predmet() 
         {   
-           // studenti = new List<Student>();
-           // polozili = new List<Student>();
-            //nisu_polozili = new List<Student>();
+            
+            polozili = new List<Student>();
+            nisu_polozili = new List<Student>();
         
         }
 
-        public Predmet(int predmetId, int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb)// List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
+        public Predmet(int predmetId, int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb)
         {
             this.predmetId = predmetId;
             this.sifra = sifra;
@@ -48,12 +48,11 @@ namespace CLI.Model
             this.godina_izvodjenja_predmeta = godina_izvodjenja_predmeta;
             this.profesor = profesor;
             this.espb = espb;
-           //this.studenti = studenti;
-            //this.polozili = polozili;
-            //this.nisu_polozili = nisu_polozili;
+            this.polozili = polozili;
+            this.nisu_polozili = nisu_polozili;
         }
 
-        public Predmet(int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb)// List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
+        public Predmet(int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb)
         {
             this.sifra = sifra;
             this.naziv = naziv;
@@ -61,13 +60,14 @@ namespace CLI.Model
             this.godina_izvodjenja_predmeta = godina_izvodjenja_predmeta;
             this.profesor = profesor;
             this.espb = espb;
-           // this.studenti = studenti;
-            //this.polozili = polozili;
-            //this.nisu_polozili = nisu_polozili;
+            this.polozili = polozili;
+            this.nisu_polozili = nisu_polozili;
         }
 
         public override string ToString() {
-            return "..."; //kasnije
+            return $"Id: {predmetId,5} | Naizv: {naziv,10} | Semestar: {semestar,10} | Godina izvodjenja predmeta: {godina_izvodjenja_predmeta,2} | Profesor: {profesor,30} | Espb: {espb,2} |";
+        
+        
         }
 
         public string[] ToCSV()
