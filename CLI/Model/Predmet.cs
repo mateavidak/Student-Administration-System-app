@@ -25,21 +25,21 @@ namespace CLI.Model
 
         public int espb { get; set; }
 
-        public List<Student> studenti { get; set; }
-        public List<Student> polozili { get; set; }
+       // public List<Student> studenti { get; set; }
+//        public List<Student> polozili { get; set; }
 
-        public List<Student> nisu_polozili { get; set; }
+  //      public List<Student> nisu_polozili { get; set; }
 
 
         public Predmet() 
         {   
-            studenti = new List<Student>();
-            polozili = new List<Student>();
-            nisu_polozili = new List<Student>();
+           // studenti = new List<Student>();
+           // polozili = new List<Student>();
+            //nisu_polozili = new List<Student>();
         
         }
 
-        public Predmet(int predmetId, int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb, List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
+        public Predmet(int predmetId, int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb)// List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
         {
             this.predmetId = predmetId;
             this.sifra = sifra;
@@ -48,12 +48,12 @@ namespace CLI.Model
             this.godina_izvodjenja_predmeta = godina_izvodjenja_predmeta;
             this.profesor = profesor;
             this.espb = espb;
-            this.studenti = studenti;
-            this.polozili = polozili;
-            this.nisu_polozili = nisu_polozili;
+           //this.studenti = studenti;
+            //this.polozili = polozili;
+            //this.nisu_polozili = nisu_polozili;
         }
 
-        public Predmet(int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb, List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
+        public Predmet(int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, string profesor, int espb)// List<Student> studenti, List<Student> polozili, List<Student> nisu_polozili)
         {
             this.sifra = sifra;
             this.naziv = naziv;
@@ -61,9 +61,9 @@ namespace CLI.Model
             this.godina_izvodjenja_predmeta = godina_izvodjenja_predmeta;
             this.profesor = profesor;
             this.espb = espb;
-            this.studenti = studenti;
-            this.polozili = polozili;
-            this.nisu_polozili = nisu_polozili;
+           // this.studenti = studenti;
+            //this.polozili = polozili;
+            //this.nisu_polozili = nisu_polozili;
         }
 
         public override string ToString() {
