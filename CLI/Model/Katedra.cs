@@ -34,6 +34,14 @@ namespace CLI.Model
             this.spisakProfesora = spisakProfesora;
         }
 
+        public Katedra(int sifraKatedra, string nazivKatedre, string sefKatedre)
+        {
+            this.sifraKatedra = sifraKatedra;
+            this.nazivKatedre = nazivKatedre;
+            this.sefKatedre = sefKatedre;
+          
+        }
+
 
         public string[] ToCSV()
         {
