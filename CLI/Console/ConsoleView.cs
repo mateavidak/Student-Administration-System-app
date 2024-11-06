@@ -59,7 +59,10 @@ namespace CLI.Console
                     StudentConsoleView studView = new StudentConsoleView(_studentDao);
                     studView.RunMenu();
                     break;
-               
+               case "2":
+                    ProfesorConsoleView profView = new ProfesorConsoleView(_profesorDao);
+                    profView.RunMenu();
+                    break;
             }
         }
        
