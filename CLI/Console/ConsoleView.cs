@@ -1,0 +1,67 @@
+﻿using CLI.DAO;
+using CLI.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CLI.Console
+{
+    public class ConsoleView
+    {
+        private readonly StudentDAO _studentDao;
+        private readonly ProfesorDAO _profesorDao;
+        private readonly PredmetDAO _predmetDao;
+        private readonly KatedraDAO _katedraDao;
+        private readonly AdresaDAO _adresaDao;
+        private readonly IndeksDAO _indeksDao;
+        private readonly OcenaNaIspituDAO _ocenaNaIspituDao;
+        public ConsoleView()
+        {
+            _studentDao = new StudentDAO();
+            _profesorDao = new ProfesorDAO();
+            _predmetDao = new PredmetDAO();
+            _katedraDao = new KatedraDAO();
+            _adresaDao = new AdresaDAO();
+            _indeksDao = new IndeksDAO();
+            _ocenaNaIspituDao = new OcenaNaIspituDAO();
+        }
+
+        public void RunMenu()
+        {
+            while (true)
+            {
+                ShowMenu();
+                string userInput = System.Console.ReadLine() ?? "0";
+                if (userInput == "0") break;
+                HandleMenuInput(userInput);
+            }
+        }
+
+        private void ShowMenu()
+        {
+            System.Console.WriteLine("\nChoose an option: ");
+            System.Console.WriteLine("1: Students");
+            System.Console.WriteLine("2: Professors");
+            System.Console.WriteLine("3: Subjects");
+            System.Console.WriteLine("4: Index");
+            System.Console.WriteLine("5: Departments");
+            System.Console.WriteLine("6: ExamGrades");
+            System.Console.WriteLine("7: Grades");
+            System.Console.WriteLine("0: Close");
+        }
+        private void HandleMenuInput(string input)
+        {
+            switch (input)
+            {
+                case "1":
+                    StudentConsoleView studView = new StudentConsoleView(_studentDao);
+                    studView.RunMenu();
+                    break;
+               
+            }
+        }
+       
+    }
+}

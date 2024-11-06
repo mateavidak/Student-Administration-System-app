@@ -69,9 +69,7 @@ namespace CLI.Console
         private void PrintStudents(List<Student> students)
         {
             System.Console.WriteLine("Students: ");
-            string header = $"ID {"",6} | Name {"",21} | NumberOfWheels {"",6} |";
-            //OVDE JA DA UNESEM
-            System.Console.WriteLine(header);
+    
             foreach (Student s in students)
             {
                 System.Console.WriteLine(s);
