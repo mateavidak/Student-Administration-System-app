@@ -51,7 +51,7 @@ namespace CLI.DAO
             stariProfesor.broj_licne_karte = profesor.broj_licne_karte;
             stariProfesor.zvanje = profesor.zvanje;
             stariProfesor.godine_staza = profesor.godine_staza;
-            //lista predmeta na kojima predaje
+            stariProfesor.predmeti_predaje = profesor.predmeti_predaje;
 
             _storage.Save(_profesori);
             return stariProfesor;

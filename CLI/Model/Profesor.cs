@@ -30,10 +30,14 @@ namespace CLI.Model
 
         public int godine_staza { get; set; }
 
+        public List<Predmet> predmeti_predaje { get; set; }
         //lista predmeta na kojima predaje
 
 
-        public Profesor() { }
+        public Profesor()
+        {
+            predmeti_predaje = new List<Predmet>();
+        }
 
 
         public Profesor(int profId, string prezime, string ime, DateOnly datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
@@ -48,6 +52,7 @@ namespace CLI.Model
             this.broj_licne_karte = broj_licne_karte;
             this.zvanje = zvanje;
             this.godine_staza = godine_staza;
+            predmeti_predaje = new List<Predmet>();
         }
         public Profesor(string prezime, string ime, DateOnly datum_rodjenja, string adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
@@ -60,6 +65,7 @@ namespace CLI.Model
             this.broj_licne_karte = broj_licne_karte;
             this.zvanje = zvanje;
             this.godine_staza = godine_staza;
+            predmeti_predaje = new List<Predmet>();
         }
 
         public override string ToString()
@@ -77,7 +83,7 @@ namespace CLI.Model
             email = vrednost[6];
             broj_licne_karte = vrednost[7];
             zvanje = vrednost[8];
-            godine_staza = int.Parse(vrednost[9]);  
+            godine_staza = int.Parse(vrednost[9]); 
 
 
         }
