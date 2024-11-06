@@ -13,7 +13,7 @@ namespace CLI.Model
         public int studentId {  get; set; } //DAO
         public string prezime { get; set; }
         public string ime { get; set; }
-        public DateTime datumRodjenja { get; set; }
+        public DateOnly datumRodjenja { get; set; }
 
         public string adresa { get; set; }
 
@@ -45,7 +45,7 @@ namespace CLI.Model
             spisakPolozenihIspita = new List<Predmet>();
             spisakNepolozenihIspita = new List<Predmet>();
         }
-        public Student(int studentId, string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena, Status status)
+        public Student(int studentId, string prezime, string ime, DateOnly datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena, Status status)
         {
             this.studentId = studentId;
             this.prezime = prezime;
@@ -62,7 +62,7 @@ namespace CLI.Model
             spisakNepolozenihIspita = new List<Predmet>();
         }
 
-        public Student(string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena,Status status)
+        public Student(string prezime, string ime, DateOnly datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena,Status status)
         {
             this.prezime = prezime;
             this.ime = ime;
@@ -101,7 +101,7 @@ namespace CLI.Model
             studentId = int.Parse(values[0]);
             prezime = values[1];
             ime = values[2];
-            datumRodjenja = DateTime.Parse(values[3]);
+            datumRodjenja = DateOnly.Parse(values[3]);
             adresa = values[4];
             kontaktTelefon = values[5];
             emailadresa = values[6];

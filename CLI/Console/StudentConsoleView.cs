@@ -92,7 +92,7 @@ namespace CLI.Console
             string ime = System.Console.ReadLine() ?? string.Empty;
             
             System.Console.WriteLine("Enter birth date: ");
-            DateTime datumRodjenja = DateTime.Parse(System.Console.ReadLine() ?? throw new ArgumentNullException());
+            DateOnly datumRodjenja = DateOnly.Parse(System.Console.ReadLine() ?? throw new ArgumentNullException());
             
             System.Console.WriteLine("Enter address: ");
             string adresa = System.Console.ReadLine() ?? string.Empty;
