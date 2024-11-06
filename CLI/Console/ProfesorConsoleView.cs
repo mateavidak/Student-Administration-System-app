@@ -115,6 +115,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite godine staza profesora: ");
             int staz = ConsoleViewUtils.SafeInputInt();
 
+          
             return new Profesor(prezime, ime, datum, adresa, telefon, email, licna_karta, zvanje, staz);
 
         }
