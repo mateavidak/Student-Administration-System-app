@@ -23,12 +23,13 @@ namespace CLI.Model
 
         public OcenaNaIspitu() { }
 
-        public OcenaNaIspitu(string studentKojiJePolozioIspit, string predmet, int brojcanaVrijednostOcjene, DateOnly datumPolaganjaIspita)
+        public OcenaNaIspitu(string studentKojiJePolozioIspit, string predmet, int brojcanaVrijednostOcjene, DateOnly datumPolaganjaIspita, Ocjene ocena)
         {
             this.studentKojiJePolozioIspit = studentKojiJePolozioIspit;
             this.predmet = predmet;
             this.brojcanaVrijednostOcjene = brojcanaVrijednostOcjene;
             this.datumPolaganjaIspita = datumPolaganjaIspita;
+            this.ocjene = ocena;
         }
 
         public string[] ToCSV()

@@ -47,8 +47,7 @@ namespace CLI.Console
             System.Console.WriteLine("3: Subjects");
             System.Console.WriteLine("4: Index");
             System.Console.WriteLine("5: Departments");
-            System.Console.WriteLine("6: ExamGrades");
-            System.Console.WriteLine("7: Grades");
+            System.Console.WriteLine("6: Grades");
             System.Console.WriteLine("0: Close");
         }
         private void HandleMenuInput(string input)
@@ -67,10 +66,19 @@ namespace CLI.Console
                     PredmetConsolleView predView = new PredmetConsolleView(_predmetDao);
                     predView.RunMenu();
                     break;
+                case "4":
+                    IndeksConsolleView indeksView = new IndeksConsolleView(_indeksDao);
+                    indeksView.RunMenu();
+                    break;
                 case "5":
                     KatedraConsoleView katedraView = new KatedraConsoleView(_katedraDao);
                     katedraView.RunMenu();
                     break;
+                case "6":
+                    OcenaConsolleView oceneView = new OcenaConsolleView(_ocenaNaIspituDao);
+                    oceneView.RunMenu();
+                    break;
+
 
 
             }
