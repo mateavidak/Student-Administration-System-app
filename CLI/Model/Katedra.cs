@@ -67,7 +67,7 @@ namespace CLI.Model
         {
 
 
-            return "...";
+            return $"Id: {katedraId,5} | Sifra katedre: {sifraKatedra,10} | Naiv katedre: {nazivKatedre,20} | Sef katedre: {sefKatedre,30} |";
 
 
         }

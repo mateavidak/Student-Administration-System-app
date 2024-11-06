@@ -51,5 +51,10 @@ namespace CLI.Model
             brojcanaVrijednostOcjene = int.Parse(values[3]);
             datumPolaganjaIspita = DateOnly.Parse(values[4]);
             }
+
+        public override string ToString()
+        {
+            return $"Id: {ocjenaId,5} | Student koji je polozio ispit: {studentKojiJePolozioIspit,20} | Predmet: {predmet,20} | Brojcana vrednost ocene: {brojcanaVrijednostOcjene,2} | Datum polaganja ispita: {datumPolaganjaIspita,15} |";
+        }
     }
 }
