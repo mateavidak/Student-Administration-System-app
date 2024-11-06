@@ -24,12 +24,12 @@ namespace CLI.Console
             return input;
         }
 
-        public static DateTime SafeInputDate()     
+        public static DateOnly SafeInputDate()     
         {
-            DateTime input;
+            DateOnly input;
             string rawInput = System.Console.ReadLine() ?? string.Empty;
 
-            while (!DateTime.TryParse(rawInput, out input))
+            while (!DateOnly.TryParse(rawInput, out input))
             {
                 System.Console.WriteLine("Not a valid date, try again: ");
 
