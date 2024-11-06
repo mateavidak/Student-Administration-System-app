@@ -15,9 +15,11 @@ namespace CLI.Model
         public string sefKatedre { get; set; }
         public List<Profesor> spisakProfesora { get; set; }
 
-        public Katedra() { }
+        public Katedra() {
+            spisakProfesora = new List<Profesor>();
+        }
 
-        public Katedra(int katedraId,int sifraKatedra, string nazivKatedre, string sefKatedre, List<Profesor> spisakProfesora)
+        public Katedra(int katedraId,int sifraKatedra, string nazivKatedre, string sefKatedre)
         {
             this.katedraId = katedraId;
             this.sifraKatedra = sifraKatedra;
@@ -26,20 +28,14 @@ namespace CLI.Model
             this.spisakProfesora = spisakProfesora;
         }
 
-        public Katedra(int sifraKatedra, string nazivKatedre, string sefKatedre, List<Profesor> spisakProfesora)
-        {
-            this.sifraKatedra = sifraKatedra;
-            this.nazivKatedre = nazivKatedre;
-            this.sefKatedre = sefKatedre;
-            this.spisakProfesora = spisakProfesora;
-        }
+        
 
         public Katedra(int sifraKatedra, string nazivKatedre, string sefKatedre)
         {
             this.sifraKatedra = sifraKatedra;
             this.nazivKatedre = nazivKatedre;
             this.sefKatedre = sefKatedre;
-          
+            this.spisakProfesora = spisakProfesora;
         }
 
 
@@ -67,7 +63,7 @@ namespace CLI.Model
         {
 
 
-            return $"Id: {katedraId,5} | Sifra katedre: {sifraKatedra,10} | Naiv katedre: {nazivKatedre,20} | Sef katedre: {sefKatedre,30} |";
+            return $"Katedra Id: {katedraId,5} | Sifra katedre: {sifraKatedra,5} | Naziv katedre: {nazivKatedre,2} | Sef katedre: {sefKatedre,20} ";
 
 
         }

@@ -73,6 +73,8 @@ namespace CLI.Model
         public override string ToString()
         {
             return $"Id: {profId,5} | Prezime: {prezime,2} | Ime: {ime,2} | Datum rodjenja: {datum_rodjenja,2} | Broj telefona: {telefon,2} | Email: {email,2} | Broj licne karte: {broj_licne_karte,2} | Zvanje: {zvanje,2} | Godine staza: {godine_staza,2} | Adresa: {adresa, 20} |";
+       
+        
         }
         public void FromCSV(string[] vrednost)
         {

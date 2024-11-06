@@ -122,6 +122,8 @@ namespace CLI.Model
         public override string ToString()
         {
             return $"Student id: {studentId,6} | Prezime: {prezime,21} | Ime: {ime,21} | Datum rodjenja: {datumRodjenja,20} | Adresa {adresa,30} | Kontakt telefon: {kontaktTelefon,20} | Email adresa {emailadresa,30} | Broj indeksa {brojIndeksa,23} | Trenutna godina studija {trenutnaGodinaStudija,1} | Prosjecna ocjena {prosjecnaOcjena,5} | Status {status,1} |"; 
+        
+        
         }
 
 

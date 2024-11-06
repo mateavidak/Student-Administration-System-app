@@ -66,6 +66,8 @@ namespace CLI.Model
 
         public override string ToString() {
             return $"Id: {predmetId,5} | Naizv: {naziv,10} | Semestar: {semestar,10} | Godina izvodjenja predmeta: {godina_izvodjenja_predmeta,2} | Profesor: {profesor,30} | Espb: {espb,2} |";
+        
+        
         }
 
         public string[] ToCSV()
