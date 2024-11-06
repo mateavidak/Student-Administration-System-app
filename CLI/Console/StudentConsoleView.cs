@@ -110,7 +110,7 @@ namespace CLI.Console
             int trenutnaGodinaStudija = int.Parse(System.Console.ReadLine() ?? "0");
 
             System.Console.WriteLine("Enter average grade: ");
-            int prosjecnaOcjena = int.Parse(System.Console.ReadLine() ?? string.Empty ?? "0");
+            double prosjecnaOcjena = float.Parse(System.Console.ReadLine() ?? string.Empty ?? "0");
 
             System.Console.WriteLine("Enter status (B/S): ");
             string akojestatus = System.Console.ReadLine() ?? string.Empty;
@@ -125,7 +125,7 @@ namespace CLI.Console
                 status = Status.B;
             }
 
-            return new Student(prezime, ime, datumRodjenja, adresa, kontaktTelefon, emailadresa, brojIndeksa, trenutnaGodinaStudija, prosjecnaOcjena);
+            return new Student(prezime, ime, datumRodjenja, adresa, kontaktTelefon, emailadresa, brojIndeksa, trenutnaGodinaStudija, prosjecnaOcjena,status);
 
         }
 

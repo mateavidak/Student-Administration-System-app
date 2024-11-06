@@ -17,13 +17,13 @@ namespace CLI.Model
         public string predmet { get; set; }
         public int brojcanaVrijednostOcjene { get; set; }  //od 6 do 10
 
-        public DateTime datumPolaganjaIspita { get; set; }
+        public DateOnly datumPolaganjaIspita { get; set; }
 
         public Ocjene ocjene {  get; set; } 
 
         public OcenaNaIspitu() { }
 
-        public OcenaNaIspitu(string studentKojiJePolozioIspit, string predmet, int brojcanaVrijednostOcjene, DateTime datumPolaganjaIspita)
+        public OcenaNaIspitu(string studentKojiJePolozioIspit, string predmet, int brojcanaVrijednostOcjene, DateOnly datumPolaganjaIspita)
         {
             this.studentKojiJePolozioIspit = studentKojiJePolozioIspit;
             this.predmet = predmet;
@@ -49,7 +49,7 @@ namespace CLI.Model
             studentKojiJePolozioIspit=values[1];
             predmet=values[2];
             brojcanaVrijednostOcjene = int.Parse(values[3]);
-            datumPolaganjaIspita = DateTime.Parse(values[4]);
+            datumPolaganjaIspita = DateOnly.Parse(values[4]);
             }
     }
 }

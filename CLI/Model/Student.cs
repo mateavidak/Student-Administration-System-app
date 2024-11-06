@@ -27,21 +27,25 @@ namespace CLI.Model
 
         //enum dodati
 
-        public int prosjecnaOcjena { get; set; }
+        public double prosjecnaOcjena { get; set; }
 
         public Status status { get; set; }
 
 
-        // public List<Ocjena> spisakPolozenihIspita 
-        // public List<Nepolozeni mzd ili kao isto ocjene pa akoje nema
-        //kasnije cu ovo, kad dodam te klase
+         public List<Predmet> spisakPolozenihIspita { get; set; }
+         public List<Predmet> spisakNepolozenihIspita { get; set; }
 
 
         //implementirati konstrukture
 
-        public Student() { }
+        
 
-        public Student(int studentId, string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, int prosjecnaOcjena, Status status)
+        public Student()
+        {
+            spisakPolozenihIspita = new List<Predmet>();
+            spisakNepolozenihIspita = new List<Predmet>();
+        }
+        public Student(int studentId, string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena, Status status)
         {
             this.studentId = studentId;
             this.prezime = prezime;
@@ -54,9 +58,11 @@ namespace CLI.Model
             this.trenutnaGodinaStudija = trenutnaGodinaStudija;
             this.prosjecnaOcjena = prosjecnaOcjena;
             this.status = status;
+            spisakPolozenihIspita = new List<Predmet>();
+            spisakNepolozenihIspita = new List<Predmet>();
         }
 
-        public Student(string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, int prosjecnaOcjena)
+        public Student(string prezime, string ime, DateTime datumRodjenja, string adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena,Status status)
         {
             this.prezime = prezime;
             this.ime = ime;
@@ -67,6 +73,9 @@ namespace CLI.Model
             this.brojIndeksa = brojIndeksa;
             this.trenutnaGodinaStudija = trenutnaGodinaStudija;
             this.prosjecnaOcjena = prosjecnaOcjena;
+            this.status = status;
+            spisakPolozenihIspita = new List<Predmet>();
+            spisakNepolozenihIspita = new List<Predmet>();
         }
 
         public string[] ToCSV()
@@ -98,7 +107,7 @@ namespace CLI.Model
             emailadresa = values[6];
             brojIndeksa = int.Parse(values[7]);
             trenutnaGodinaStudija = int.Parse(values[8]);
-            prosjecnaOcjena = int.Parse(values[9]);
+            prosjecnaOcjena = float.Parse(values[9]);
             if (values[10].Equals("B"))
             {
                 status = Status.B; 
