@@ -9,10 +9,20 @@ namespace CLI.Model
 {
     public class Indeks : ISerializable
     {
+        public int indeksId { get; set; }
         public string oznakaSmjera {  get; set; }   
         public int brojUpisa { get; set; }
         public int godinaUpisa {  get; set; }   
         public Indeks() { } 
+
+
+        public Indeks(int indeksId, string oznakaSmjera, int brojUpisa, int godinaUpisa)
+        {
+            this.indeksId = indeksId;
+            this.oznakaSmjera = oznakaSmjera;
+            this.brojUpisa = brojUpisa;
+            this.godinaUpisa = godinaUpisa;
+        }
 
         public Indeks(string oznakaSmjera, int brojUpisa, int godinaUpisa)
         {
@@ -25,6 +35,7 @@ namespace CLI.Model
         {
             string[] csvValues =
             {
+                indeksId.ToString(),
                 oznakaSmjera,
                 brojUpisa.ToString(),
                 godinaUpisa.ToString()
@@ -34,9 +45,10 @@ namespace CLI.Model
 
         public void FromCSV(string[] values)
         {
-            oznakaSmjera = values[0];
-            brojUpisa = int.Parse(values[1]);
-            godinaUpisa = int.Parse(values[2]);
+            indeksId = int.Parse(values[0]);
+            oznakaSmjera = values[1];
+            brojUpisa = int.Parse(values[2]);
+            godinaUpisa = int.Parse(values[3]);
 
         }
 
