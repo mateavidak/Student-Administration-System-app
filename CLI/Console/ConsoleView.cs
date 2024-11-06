@@ -63,7 +63,15 @@ namespace CLI.Console
                     ProfesorConsoleView profView = new ProfesorConsoleView(_profesorDao);
                     profView.RunMenu();
                     break;
-                
+                case "3":
+                    PredmetConsolleView predView = new PredmetConsolleView(_predmetDao);
+                    predView.RunMenu();
+                    break;
+                case "5":
+                    KatedraConsoleView katedraView = new KatedraConsoleView(_katedraDao);
+                    katedraView.RunMenu();
+                    break;
+
 
             }
         }
