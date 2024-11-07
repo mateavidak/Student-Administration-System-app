@@ -111,7 +111,7 @@ namespace CLI.Console
                 return;
             }
 
-            System.Console.WriteLine("Adresa updated!");
+            System.Console.WriteLine("Adresa ažurirana!");
 
         }
 

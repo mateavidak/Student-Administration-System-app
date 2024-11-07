@@ -64,8 +64,8 @@ namespace CLI.Model
             this.nisu_polozili = nisu_polozili;
         }
 
-        public override string ToString() {
-            return $"\nId: {predmetId} | Naizv: {naziv} | Semestar: {semestar} | Godina izvodjenja predmeta: {godina_izvodjenja_predmeta,1} | Profesor: {profesor} | Espb: {espb,2} |";
+        public override string ToString() { 
+            return $"\nId: {predmetId} | Sifra: {sifra} |  Naziv: {naziv} | Semestar: {semestar} | Godina izvodjenja predmeta: {godina_izvodjenja_predmeta,1} | Profesor: {profesor} | Espb: {espb,2} |";
         
         
         }

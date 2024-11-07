@@ -77,7 +77,7 @@ namespace CLI.Console
         {
             Student student = InputStudent();
             _studentDao.AddStudent(student);
-            System.Console.WriteLine("Student added");
+            System.Console.WriteLine("Student dodat");
         }
 
         private Student InputStudent()
@@ -169,16 +169,16 @@ namespace CLI.Console
             Student? updatedStudent = _studentDao.UpdateStudent(student);
             if (updatedStudent == null)
             {
-                System.Console.WriteLine("Student not found");
+                System.Console.WriteLine("Student nije pronađen");
                 return;
             }
 
-            System.Console.WriteLine("Student updated");
+            System.Console.WriteLine("Student ažuriran");
         }
 
         private int InputId()
         {
-            System.Console.WriteLine("Enter student id: ");
+            System.Console.WriteLine("Unesi student id: ");
             return ConsoleViewUtils.SafeInputInt();
         }
 
@@ -188,11 +188,11 @@ namespace CLI.Console
             Student? removedStudent = _studentDao.RemoveStudent(id);
             if (removedStudent is null)
             {
-                System.Console.WriteLine("Student not found");
+                System.Console.WriteLine("Student nije pronađen");
                 return;
             }
 
-            System.Console.WriteLine("Student removed");
+            System.Console.WriteLine("Student uklonjen!");
         }
     }
 }

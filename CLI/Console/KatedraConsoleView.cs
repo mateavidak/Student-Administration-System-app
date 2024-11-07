@@ -76,7 +76,7 @@ namespace CLI.Console
         {
             Katedra katedra = InputKatedra();
             _katedraDao.AddKatedra(katedra);
-            System.Console.WriteLine("Katedra added");
+            System.Console.WriteLine("Katedra dodana");
         }
 
         private Katedra InputKatedra()
@@ -101,16 +101,16 @@ namespace CLI.Console
             Katedra? updatedKatedra = _katedraDao.UpdateKatedra(katedra);
             if (updatedKatedra == null)
             {
-                System.Console.WriteLine("Katedra not found");
+                System.Console.WriteLine("Katedra nije pronađena");
                 return;
             }
 
-            System.Console.WriteLine("Katedra updated");
+            System.Console.WriteLine("Katedra ažurirana");
         }
 
         private int InputId()
         {
-            System.Console.WriteLine("Enter katedra id: ");
+            System.Console.WriteLine("Unesi katedra id: ");
             return ConsoleViewUtils.SafeInputInt();
         }
 
@@ -120,11 +120,11 @@ namespace CLI.Console
             Katedra? removedKatedra = _katedraDao.RemoveKatedra(id);
             if (removedKatedra is null)
             {
-                System.Console.WriteLine("Katedra not found");
+                System.Console.WriteLine("Katedra nije pronađena");
                 return;
             }
 
-            System.Console.WriteLine("Katedra removed");
+            System.Console.WriteLine("Katedra uklonjena!");
         }
     }
 }
