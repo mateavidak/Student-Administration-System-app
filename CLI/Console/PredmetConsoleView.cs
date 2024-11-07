@@ -34,11 +34,11 @@ namespace CLI.Console
         private void ShowMenu()
         {
             System.Console.WriteLine("\nIzaberite opciju: ");
-            System.Console.WriteLine("1: Prikaži sve profesore");
-            System.Console.WriteLine("2: Dodaj profesor");
-            System.Console.WriteLine("3: Ažuriraj profesor");
-            System.Console.WriteLine("4: Izbriši profesor");
-            System.Console.WriteLine("5: Prikaži i sortiraj profesore");
+            System.Console.WriteLine("1: Prikaži sve predmete");
+            System.Console.WriteLine("2: Dodaj predmet");
+            System.Console.WriteLine("3: Ažuriraj predmet");
+            System.Console.WriteLine("4: Izbriši predmet");
+            System.Console.WriteLine("5: Prikaži i sortiraj predmete");
             System.Console.WriteLine("0: Zatvori");
         }
 
@@ -100,14 +100,30 @@ namespace CLI.Console
             string akojesemestar = System.Console.ReadLine() ?? string.Empty;
             Semestar semestar;
 
-            if (akojesemestar == "Letnji")
+            if (!Enum.TryParse(akojesemestar, out Semestar semestri))
             {
-                semestar = Semestar.Letnji;
+                System.Console.WriteLine("Greska: Uneli ste nevzacu vrednost semestra");
+                throw new ArgumentException("Greska");
+            }
+            else if (int.TryParse(akojesemestar, out _))
+            {
+               
+                System.Console.WriteLine("Greska: Semestar moze biti samo Letnji ili Zimski");
+                throw new ArgumentException("Greska");
             }
             else
             {
-                semestar =Semestar.Zimski;
+
+                if (akojesemestar == "Letnji")
+                {
+                    semestar = Semestar.Letnji;
+                }
+                else
+                {
+                    semestar = Semestar.Zimski;
+                }
             }
+
             System.Console.WriteLine("Unesite godinu izvodjenja predmeta: ");
             int god = ConsoleViewUtils.SafeInputInt();
 
