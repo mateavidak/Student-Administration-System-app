@@ -122,9 +122,9 @@ namespace CLI.Model
             int brojUpisa =int.Parse( values[11]);
             int godinaUpisa = int.Parse(values[12]);
             indeks = new Indeks(oznakaSmjera,brojUpisa,godinaUpisa);
-            trenutnaGodinaStudija = int.Parse(values[11]);
-            prosjecnaOcjena = double.Parse(values[12]);
-            if (values[13].Equals("B"))
+            trenutnaGodinaStudija = int.Parse(values[13]);
+            prosjecnaOcjena = double.Parse(values[14]);
+            if (values[15].Equals("B"))
             {
                 status = Status.B; 
             }
