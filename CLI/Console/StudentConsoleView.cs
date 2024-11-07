@@ -118,8 +118,17 @@ namespace CLI.Console
             System.Console.WriteLine("Enter email: ");
             string emailadresa = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Enter index number: ");
-            int brojIndeksa = int.Parse(System.Console.ReadLine() ?? "0");
+            System.Console.WriteLine("Enter index : ");
+            System.Console.WriteLine("Unesite oznaku smera: ");
+            string oznaka = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj upisa: ");
+            int brUpisa = ConsoleViewUtils.SafeInputInt();
+
+            System.Console.WriteLine("Unesite godinu upisa: ");
+            int godUpisa = ConsoleViewUtils.SafeInputInt();
+
+            Indeks indeks= new Indeks(oznaka, brUpisa, godUpisa);
 
             System.Console.WriteLine("Enter study year: ");
             int trenutnaGodinaStudija = int.Parse(System.Console.ReadLine() ?? "0");
@@ -140,7 +149,7 @@ namespace CLI.Console
                 status = Status.B;
             }
 
-            return new Student(prezime, ime, datumRodjenja, adresa, kontaktTelefon, emailadresa, brojIndeksa, trenutnaGodinaStudija, prosjecnaOcjena,status);
+            return new Student(prezime, ime, datumRodjenja, adresa, kontaktTelefon, emailadresa, indeks, trenutnaGodinaStudija, prosjecnaOcjena,status);
 
         }
 
