@@ -51,7 +51,7 @@ namespace CLI.Model
             this.prezime = prezime;
             this.ime = ime;
             this.datumRodjenja = datumRodjenja;
-            this.Adresa = Adresa;
+            this.adresa = adresa;
             this.kontaktTelefon = kontaktTelefon;
             this.emailadresa = emailadresa;
             this.brojIndeksa = brojIndeksa;
@@ -67,7 +67,7 @@ namespace CLI.Model
             this.prezime = prezime;
             this.ime = ime;
             this.datumRodjenja = datumRodjenja;
-            this.Adresa = Adresa;
+            this.adresa = adresa;
             this.kontaktTelefon = kontaktTelefon;
             this.emailadresa = emailadresa;
             this.brojIndeksa = brojIndeksa;

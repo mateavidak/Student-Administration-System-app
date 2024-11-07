@@ -101,8 +101,7 @@ namespace CLI.Console
 
 
             System.Console.WriteLine("Enter address: ");
-            System.Console.WriteLine("Enter id: ");
-            int adresaid = ConsoleViewUtils.SafeInputInt();
+            
             System.Console.WriteLine("Enter state: ");
             string drzava = System.Console.ReadLine();
             System.Console.WriteLine("Enter city: ");
@@ -112,7 +111,7 @@ namespace CLI.Console
             System.Console.WriteLine("Enter address(number): ");
             int broj = ConsoleViewUtils.SafeInputInt();
 
-            Adresa adresa = new Adresa(adresaid, ulica, broj, grad, drzava);
+            Adresa adresa = new Adresa(ulica, broj, grad, drzava);
             System.Console.WriteLine("Unesite broj telefona profesora: ");
             string telefon = System.Console.ReadLine() ?? string.Empty;
 

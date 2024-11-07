@@ -20,7 +20,7 @@ namespace CLI.Model
 
         public DateOnly datum_rodjenja { get; set; }
 
-       public Adresa Adresa { get; set; }
+       public Adresa adresa { get; set; }
 
         public string telefon { get; set; }
 
@@ -42,13 +42,13 @@ namespace CLI.Model
         }
 
 
-        public Profesor(int profId, string prezime, string ime, DateOnly datum_rodjenja, Adresa Adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        public Profesor(int profId, string prezime, string ime, DateOnly datum_rodjenja, Adresa adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.profId = profId;
             this.prezime = prezime;
             this.ime = ime;
             this.datum_rodjenja = datum_rodjenja;
-            this.Adresa = Adresa;
+            this.adresa = adresa;
             this.telefon = telefon;
             this.email = email;
             this.broj_licne_karte = broj_licne_karte;
@@ -56,12 +56,12 @@ namespace CLI.Model
             this.godine_staza = godine_staza;
             predmeti_predaje = new List<Predmet>();
         }
-        public Profesor(string prezime, string ime, DateOnly datum_rodjenja, Adresa Adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
+        public Profesor(string prezime, string ime, DateOnly datum_rodjenja, Adresa adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.prezime = prezime;
             this.ime = ime;
             this.datum_rodjenja = datum_rodjenja;
-            this.Adresa = Adresa;
+            this.adresa = adresa;
             this.telefon = telefon;
             this.email = email;
             this.broj_licne_karte = broj_licne_karte;
@@ -72,7 +72,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"Id: {profId,5} | Prezime: {prezime,2} | Ime: {ime,2} | Datum rodjenja: {datum_rodjenja,2} | Broj telefona: {telefon,2} | Email: {email,2} | Broj licne karte: {broj_licne_karte,2} | Zvanje: {zvanje,2} | Godine staza: {godine_staza,2} | Adresa: {Adresa, 20} |";
+            return $"Id: {profId,5} | Prezime: {prezime,2} | Ime: {ime,2} | Datum rodjenja: {datum_rodjenja,2} | Broj telefona: {telefon,2} | Email: {email,2} | Broj licne karte: {broj_licne_karte,2} | Zvanje: {zvanje,2} | Godine staza: {godine_staza,2} | Adresa: {adresa} |";
        
         
         }
@@ -82,7 +82,11 @@ namespace CLI.Model
             prezime = vrednost[1];
             ime = vrednost[2];
             datum_rodjenja = DateOnly.Parse(vrednost[3]);
-            Adresa = new Adresa(int.Parse(vrednost[4]), vrednost[5], int.Parse(vrednost[6]), vrednost[7], vrednost[8]);
+            string ulica = vrednost[4];
+            int broj = int.Parse(vrednost[5]);
+            string grad = vrednost[6];
+            string drzava = vrednost[7];
+            adresa = new Adresa(ulica, broj, grad, drzava);
             telefon = vrednost[9];
             email = vrednost[10];
             broj_licne_karte = vrednost[11];
@@ -99,7 +103,7 @@ namespace CLI.Model
                 prezime.ToString(),
                 ime.ToString(),
                 datum_rodjenja.ToString(),
-                Adresa.ToString(),
+                adresa.ToString(),
                 telefon.ToString(),
                 email.ToString(),
                 broj_licne_karte.ToString(),

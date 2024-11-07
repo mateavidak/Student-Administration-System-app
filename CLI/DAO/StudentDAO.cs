@@ -44,7 +44,7 @@ namespace CLI.DAO
             oldStudent.ime = student.ime;
             oldStudent.prezime = student.prezime;
             oldStudent.datumRodjenja=student.datumRodjenja;
-            oldStudent.Adresa = student.Adresa;
+            oldStudent.adresa = student.adresa;
             oldStudent.kontaktTelefon = student.kontaktTelefon;
             oldStudent.emailadresa = student.emailadresa;
             oldStudent.brojIndeksa = student.brojIndeksa;
