@@ -140,6 +140,18 @@ namespace CLI.Console
             string akojestatus = System.Console.ReadLine() ?? string.Empty;
             Status status;
 
+            if (!Enum.TryParse(akojestatus, out Status statusi))
+            {
+                System.Console.WriteLine("Greska: Uneli ste nevzacu vrednost statusa");
+                throw new ArgumentException("Greska");
+            }
+            else if (int.TryParse(akojestatus, out _))
+            {
+
+                System.Console.WriteLine("Greska: Status moze biti samo B ili S");
+                throw new ArgumentException("Greska");
+            }
+
             if (akojestatus == "S")
             {
                 status = Status.S;
