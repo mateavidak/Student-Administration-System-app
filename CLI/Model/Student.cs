@@ -98,7 +98,7 @@ namespace CLI.Model
             indeks.brojUpisa.ToString(),
             indeks.godinaUpisa.ToString(),
             trenutnaGodinaStudija.ToString(),
-            prosjecnaOcjena.ToString(),
+            (prosjecnaOcjena = Math.Round(prosjecnaOcjena, 2)).ToString(),
             status.ToString()
             };
             return csvValues;
