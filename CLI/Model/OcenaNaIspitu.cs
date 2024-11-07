@@ -66,7 +66,7 @@ namespace CLI.Model
             {
                 ocjene = Ocjene.devet;
             }
-            else 
+            else if (values[3].Equals(10))
             {
                 ocjene = Ocjene.deset;
             }

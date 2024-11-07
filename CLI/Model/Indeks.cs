@@ -54,7 +54,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $" Oznaka smera: {oznakaSmjera,3} | Broj upisa: {brojUpisa, 4} | Godina upisa: {godinaUpisa,4} |";
+            return $" Oznaka smera: {oznakaSmjera} | Broj upisa: {brojUpisa} | Godina upisa: {godinaUpisa,1} |";
         
         
         }
