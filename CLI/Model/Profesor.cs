@@ -72,7 +72,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"Id: {profId,5} | Prezime: {prezime,2} | Ime: {ime,2} | Datum rodjenja: {datum_rodjenja,2} | Broj telefona: {telefon,2} | Email: {email,2} | Broj licne karte: {broj_licne_karte,2} | Zvanje: {zvanje,2} | Godine staza: {godine_staza,2} | Adresa: {adresa} |";
+            return $"Id: {profId} | Prezime: {prezime} | Ime: {ime} | Datum rodjenja: {datum_rodjenja} | Broj telefona: {telefon,10} | Email: {email} | Broj licne karte: {broj_licne_karte,10} | Zvanje: {zvanje} | Godine staza: {godine_staza,2} | Adresa: {adresa} |";
        
         
         }

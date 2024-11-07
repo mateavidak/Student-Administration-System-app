@@ -72,7 +72,7 @@ namespace CLI.Console
 
         private void PrintProfesors(List<Profesor> profesori)
         {
-            System.Console.WriteLine("Profesors: ");
+            System.Console.WriteLine("Profesori: ");
             foreach (Profesor p in profesori)
             {
                 System.Console.WriteLine(p);
@@ -145,7 +145,7 @@ namespace CLI.Console
                 return;
             }
 
-            System.Console.WriteLine("Profesor updated!");
+            System.Console.WriteLine("Profesor azuriran!");
 
         }
 
