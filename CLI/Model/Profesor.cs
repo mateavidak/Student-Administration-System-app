@@ -87,11 +87,11 @@ namespace CLI.Model
             string grad = vrednost[6];
             string drzava = vrednost[7];
             adresa = new Adresa(ulica, broj, grad, drzava);
-            telefon = vrednost[9];
-            email = vrednost[10];
-            broj_licne_karte = vrednost[11];
-            zvanje = vrednost[12];
-            godine_staza = int.Parse(vrednost[13]); 
+            telefon = vrednost[8];
+            email = vrednost[9];
+            broj_licne_karte = vrednost[10];
+            zvanje = vrednost[11];
+            godine_staza = int.Parse(vrednost[12]); 
 
 
         }
