@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using CLI.Serialization;
 
+//korišæen šablon-materijal sa vježbi
 
 namespace CLI.Storage;
 

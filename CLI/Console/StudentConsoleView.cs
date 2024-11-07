@@ -31,7 +31,7 @@ namespace CLI.Console
 
         private void ShowMenu()
         {
-            System.Console.WriteLine("\nChoose an option: ");
+            System.Console.WriteLine("\nIzaberite opciju: ");
             System.Console.WriteLine("1: Prikaži sve studente");
             System.Console.WriteLine("2: Dodaj studenta");
             System.Console.WriteLine("3: Ažuriraj studenta");
@@ -86,39 +86,39 @@ namespace CLI.Console
 
         private Student InputStudent()
         {
-            System.Console.WriteLine("Enter student last name: ");
+            System.Console.WriteLine("Unesite prezime: ");
             string prezime = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Enter name: ");
+            System.Console.WriteLine("Unesite ime: ");
             string ime = System.Console.ReadLine() ?? string.Empty;
             
-            System.Console.WriteLine("Enter birth date: ");
+            System.Console.WriteLine("Unesite datum rođenja: ");
             DateOnly datumRodjenja = DateOnly.Parse(System.Console.ReadLine() ?? throw new ArgumentNullException());
 
-            System.Console.WriteLine("Enter address:");
+            System.Console.WriteLine("Unesite adresu:");
 
-            System.Console.Write("Street: ");
+            System.Console.WriteLine("Unesite ulicu: ");
             string ulica = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.Write("Number: ");
-            int broj = int.Parse(System.Console.ReadLine() ?? "0");
+            System.Console.WriteLine("Unesite broj: ");
+            int broj = ConsoleViewUtils.SafeInputInt();
 
-            System.Console.Write("City: ");
+            System.Console.WriteLine("Unesite grad: ");
             string grad = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.Write("Country: ");
+            System.Console.WriteLine("Unesite drzavu: ");
             string drzava = System.Console.ReadLine() ?? string.Empty;
 
             // Kreiranje objekta klase Adresa
             Adresa adresa = new Adresa(ulica, broj, grad, drzava);
 
-            System.Console.WriteLine("Enter phone: ");
+            System.Console.WriteLine("Unesite kontak telefon: ");
             string kontaktTelefon = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Enter email: ");
             string emailadresa = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Enter index : ");
+            System.Console.WriteLine("Unesite indeks : ");
             System.Console.WriteLine("Unesite oznaku smera: ");
             string oznaka = System.Console.ReadLine() ?? string.Empty;
 
@@ -130,13 +130,13 @@ namespace CLI.Console
 
             Indeks indeks= new Indeks(oznaka, brUpisa, godUpisa);
 
-            System.Console.WriteLine("Enter study year: ");
+            System.Console.WriteLine("Unesite trenutnu godinu studiranja: ");
             int trenutnaGodinaStudija = int.Parse(System.Console.ReadLine() ?? "0");
 
-            System.Console.WriteLine("Enter average grade: ");
+            System.Console.WriteLine("Unesite prosečnu ocenu: ");
             double prosjecnaOcjena = float.Parse(System.Console.ReadLine() ?? string.Empty ?? "0");
 
-            System.Console.WriteLine("Enter status (B/S): ");
+            System.Console.WriteLine("Unesite status (B/S): ");
             string akojestatus = System.Console.ReadLine() ?? string.Empty;
             Status status;
 

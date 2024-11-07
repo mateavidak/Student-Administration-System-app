@@ -96,7 +96,7 @@ namespace CLI.Console
 
 
 
-            System.Console.WriteLine("Unesite ocenu (sest/sedam/osam/devet/deset): ");
+            System.Console.WriteLine("Unesite ocenu (6-10): ");
             int akojeocena = ConsoleViewUtils.SafeInputInt();
             Ocjene ocena;
 
@@ -133,7 +133,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite datum polaganja ispita: ");
             DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
-            return new OcenaNaIspitu(student, predmet, ocena, datum);
+           // return new OcenaNaIspitu(student, predmet, ocena, datum);
             
         }
 

@@ -85,17 +85,16 @@ namespace CLI.Console
 
         private Katedra InputKatedra()
         {
-            System.Console.WriteLine("Enter sifru katedre: ");
+            System.Console.WriteLine("Unesite sifru katedre: ");
             int sifraKatedre = int.Parse(System.Console.ReadLine() ?? "0");
 
-            System.Console.WriteLine("Enter naziv katedre: ");
+            System.Console.WriteLine("Unesite naziv katedre: ");
             string nazivKatedre = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Enter sefa katedre: ");
+            System.Console.WriteLine("Unesite sefa katedre: ");
             string sefKatedre = System.Console.ReadLine() ?? string.Empty;
 
             return new Katedra(sifraKatedre,nazivKatedre,sefKatedre);
-            //bez liste trenutno 
         }
 
         private void UpdateKatedra()
