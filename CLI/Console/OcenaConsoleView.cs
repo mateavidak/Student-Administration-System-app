@@ -2,6 +2,7 @@
 using CLI.Model;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -103,29 +104,37 @@ namespace CLI.Console
             string akojeocena = System.Console.ReadLine() ?? string.Empty;
             Ocjene ocena;
 
-            if (akojeocena == "sest")
+            if (!Enum.TryParse(akojeocena, out Ocjene ocene))
             {
-                ocena = Ocjene.sest;
-            }
-            else if (akojeocena == "sedam")
-            {
-                ocena = Ocjene.sedam;
-            }
-            else if (akojeocena == "osam")
-            {
-                ocena = Ocjene.osam;
-            }
-            else if (akojeocena == "devet")
-            {
-                ocena = Ocjene.devet;
+                System.Console.WriteLine("Error!");
+                throw new ArgumentException("Uneli ste nevažeću vrednost ocene.");
             }
             else
             {
-                ocena = Ocjene.deset;
+                if (akojeocena == "sest")
+                {
+                    ocena = Ocjene.sest;
+                }
+                else if (akojeocena == "sedam")
+                {
+                    ocena = Ocjene.sedam;
+                }
+                else if (akojeocena == "osam")
+                {
+                    ocena = Ocjene.osam;
+                }
+                else if (akojeocena == "devet")
+                {
+                    ocena = Ocjene.devet;
+                }
+                else
+                {
+                    ocena = Ocjene.deset;
+                }
             }
 
-            return new OcenaNaIspitu(student, predmet, vrednost, datum, ocena);
-
+                return new OcenaNaIspitu(student, predmet, vrednost, datum, ocena);
+            
         }
 
         private void UpdateOcena()
