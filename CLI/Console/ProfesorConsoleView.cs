@@ -92,7 +92,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite datum rodjenja profesora: ");
             DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
-            System.Console.WriteLine("Unesite adresu  profesora: ");
+            //System.Console.WriteLine("Unesite adresu  profesora: ");
 
 
             System.Console.WriteLine("Unesite ulicu: ");

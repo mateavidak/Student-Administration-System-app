@@ -91,7 +91,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite datum rođenja: ");
             DateOnly datumRodjenja = DateOnly.Parse(System.Console.ReadLine() ?? throw new ArgumentNullException());
 
-            System.Console.WriteLine("Unesite adresu:");
+            //System.Console.WriteLine("Unesite adresu:");
 
             System.Console.WriteLine("Unesite ulicu: ");
             string ulica = System.Console.ReadLine() ?? string.Empty;
@@ -114,7 +114,7 @@ namespace CLI.Console
             System.Console.WriteLine("Enter email: ");
             string emailadresa = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Unesite indeks : ");
+            //System.Console.WriteLine("Unesite indeks : ");
             System.Console.WriteLine("Unesite oznaku smera: ");
             string oznaka = System.Console.ReadLine() ?? string.Empty;
 
