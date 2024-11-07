@@ -94,46 +94,39 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite predmet: ");
             string predmet = System.Console.ReadLine() ?? string.Empty;
 
-            System.Console.WriteLine("Unesite brojcanu vrednost ocene: ");
-            int vrednost = ConsoleViewUtils.SafeInputInt();
 
-            System.Console.WriteLine("Unesite datum polaganja ispita: ");
-            DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
             System.Console.WriteLine("Unesite ocenu (sest/sedam/osam/devet/deset): ");
-            string akojeocena = System.Console.ReadLine() ?? string.Empty;
+            int akojeocena = ConsoleViewUtils.SafeInputInt();
             Ocjene ocena;
 
-            if (!Enum.TryParse(akojeocena, out Ocjene ocene))
-            {
-                System.Console.WriteLine("Error!");
-                throw new ArgumentException("Uneli ste nevažeću vrednost ocene.");
-            }
-            else
-            {
-                if (akojeocena == "sest")
+            
+                if (akojeocena == 6)
                 {
                     ocena = Ocjene.sest;
                 }
-                else if (akojeocena == "sedam")
+                else if (akojeocena == 7)
                 {
                     ocena = Ocjene.sedam;
                 }
-                else if (akojeocena == "osam")
+                else if (akojeocena == 8)
                 {
                     ocena = Ocjene.osam;
                 }
-                else if (akojeocena == "devet")
+                else if (akojeocena == 9)
                 {
                     ocena = Ocjene.devet;
                 }
-                else
+                else if (akojeocena==10)
                 {
                     ocena = Ocjene.deset;
                 }
-            }
+                
+            
+            System.Console.WriteLine("Unesite datum polaganja ispita: ");
+            DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
-                return new OcenaNaIspitu(student, predmet, vrednost, datum, ocena);
+            return new OcenaNaIspitu(student, predmet, ocena, datum);
             
         }
 

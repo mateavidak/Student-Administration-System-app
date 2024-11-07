@@ -43,7 +43,7 @@ namespace CLI.DAO
             oldOcjena.ocjenaId = ocjena.ocjenaId;
             oldOcjena.studentKojiJePolozioIspit = ocjena.studentKojiJePolozioIspit;
             oldOcjena.predmet = ocjena.predmet;
-            oldOcjena.brojcanaVrijednostOcjene = ocjena.brojcanaVrijednostOcjene;
+            oldOcjena.ocjene = ocjena.ocjene;
             _storage.Save(_ocjene);
             return oldOcjena;
         }
