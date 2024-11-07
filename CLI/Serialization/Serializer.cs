@@ -5,6 +5,7 @@ using System.Security.AccessControl;
 using System.Text;
 using System.Threading.Tasks;
 
+//korišćen šablon-materijal sa vježbi
 namespace CLI.Serialization
 {
 
