@@ -126,7 +126,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite datum polaganja ispita: ");
             DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
-            return new OcenaNaIspitu(student, predmet, ocena, datum);
+           // return new OcenaNaIspitu(student, predmet, ocena, datum);
             
         }
 

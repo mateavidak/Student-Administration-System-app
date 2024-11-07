@@ -31,7 +31,7 @@ namespace CLI.Console
 
         private void ShowMenu()
         {
-            System.Console.WriteLine("\nChoose an option: ");
+            System.Console.WriteLine("\nIzaberite opciju: ");
             System.Console.WriteLine("1: Prikaži sve studente");
             System.Console.WriteLine("2: Dodaj studenta");
             System.Console.WriteLine("3: Ažuriraj studenta");
