@@ -41,14 +41,14 @@ namespace CLI.Console
 
         private void ShowMenu()
         {
-            System.Console.WriteLine("\nChoose an option: ");
-            System.Console.WriteLine("1: Students");
-            System.Console.WriteLine("2: Professors");
-            System.Console.WriteLine("3: Subjects");
-            System.Console.WriteLine("4: Index");
-            System.Console.WriteLine("5: Departments");
-            System.Console.WriteLine("6: Grades");
-            System.Console.WriteLine("0: Close");
+            System.Console.WriteLine("\nIzaberite opciju: ");
+            System.Console.WriteLine("1: Studenti");
+            System.Console.WriteLine("2: Profesori");
+            System.Console.WriteLine("3: Predmeti");
+            System.Console.WriteLine("4: Indeksi");
+            System.Console.WriteLine("5: Katedre");
+            System.Console.WriteLine("6: Ocjene");
+            System.Console.WriteLine("0: Zatvori");
         }
         private void HandleMenuInput(string input)
         {

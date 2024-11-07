@@ -32,12 +32,12 @@ namespace CLI.Console
         private void ShowMenu()
         {
             System.Console.WriteLine("\nChoose an option: ");
-            System.Console.WriteLine("1: Show All students");
-            System.Console.WriteLine("2: Add student");
-            System.Console.WriteLine("3: Update student");
-            System.Console.WriteLine("4: Remove student");
-            System.Console.WriteLine("5: Show and sort students");
-            System.Console.WriteLine("0: Close");
+            System.Console.WriteLine("1: Prikaži sve studente");
+            System.Console.WriteLine("2: Dodaj studenta");
+            System.Console.WriteLine("3: Ažuriraj studenta");
+            System.Console.WriteLine("4: Izbriši studenta");
+            System.Console.WriteLine("5: Prikaži i sortiraj studente");
+            System.Console.WriteLine("0: Zatvori");
         }
 
         private void HandleMenuInput(string input)

@@ -30,13 +30,13 @@ namespace CLI.Console
 
         private void ShowMenu()
         {
-            System.Console.WriteLine("\nChoose an option: ");
-            System.Console.WriteLine("1: Show All katedra");
-            System.Console.WriteLine("2: Add katedra");
-            System.Console.WriteLine("3: Update katedra");
-            System.Console.WriteLine("4: Remove katedra");
-            System.Console.WriteLine("5: Show and sort katedra");
-            System.Console.WriteLine("0: Close");
+            System.Console.WriteLine("\nIzaberite opciju: ");
+            System.Console.WriteLine("1: Prikaži sve katedre");
+            System.Console.WriteLine("2: Dodaj katedru");
+            System.Console.WriteLine("3: Ažuriraj katedru");
+            System.Console.WriteLine("4: Izbriši katedru");
+            System.Console.WriteLine("5: Prikaži i sortiraj katedre");
+            System.Console.WriteLine("0: Zatvori");
         }
 
         private void HandleMenuInput(string input)

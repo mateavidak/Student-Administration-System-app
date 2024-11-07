@@ -31,13 +31,13 @@ namespace CLI.Console
 
         private void ShowMenu()
         {
-            System.Console.WriteLine("\nChoose an option: ");
-            System.Console.WriteLine("1: Show All indeksi");
-            System.Console.WriteLine("2: Add indeks");
-            System.Console.WriteLine("3: Update indeks");
-            System.Console.WriteLine("4: Remove indeks");
-            System.Console.WriteLine("5: Show and sort indeksi");
-            System.Console.WriteLine("0: Close");
+            System.Console.WriteLine("\nIzaberite opciju: ");
+            System.Console.WriteLine("1: Prikaži sve indekse");
+            System.Console.WriteLine("2: Dodaj indeks");
+            System.Console.WriteLine("3: Ažuriraj indeks");
+            System.Console.WriteLine("4: Izbriši indeks");
+            System.Console.WriteLine("5: Prikaži i sortiraj indekse");
+            System.Console.WriteLine("0: Zatvori");
         }
 
 

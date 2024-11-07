@@ -31,13 +31,13 @@ namespace CLI.Console
 
         private void ShowMenu()
         {
-            System.Console.WriteLine("\nChoose an option: ");
-            System.Console.WriteLine("1: Show All ocene");
-            System.Console.WriteLine("2: Add ocena");
-            System.Console.WriteLine("3: Update ocena");
-            System.Console.WriteLine("4: Remove ocena");
-            System.Console.WriteLine("5: Show and sort ocena");
-            System.Console.WriteLine("0: Close");
+            System.Console.WriteLine("\nIzaberite opciju: ");
+            System.Console.WriteLine("1: Prikaži sve ocene");
+            System.Console.WriteLine("2: Dodaj ocenu");
+            System.Console.WriteLine("3: Ažuriraj ocenu");
+            System.Console.WriteLine("4: Izbriši ocenu");
+            System.Console.WriteLine("5: Prikaži i sortiraj ocene");
+            System.Console.WriteLine("0: Zatvori");
         }
 
 

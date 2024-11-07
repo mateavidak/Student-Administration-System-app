@@ -33,13 +33,13 @@ namespace CLI.Console
 
         private void ShowMenu()
         {
-            System.Console.WriteLine("\nChoose an option: ");
-            System.Console.WriteLine("1: Show All profesors");
-            System.Console.WriteLine("2: Add profesor");
-            System.Console.WriteLine("3: Update profesor");
-            System.Console.WriteLine("4: Remove profesor");
-            System.Console.WriteLine("5: Show and sort profesors");
-            System.Console.WriteLine("0: Close");
+            System.Console.WriteLine("\nIzaberite opciju: ");
+            System.Console.WriteLine("1: Prikaži sve profesore");
+            System.Console.WriteLine("2: Dodaj profesor");
+            System.Console.WriteLine("3: Ažuriraj profesor");
+            System.Console.WriteLine("4: Izbriši profesor");
+            System.Console.WriteLine("5: Prikaži i sortiraj profesore");
+            System.Console.WriteLine("0: Zatvori");
         }
 
 
