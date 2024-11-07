@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CLI.Model
 {
-    public enum Status { B,S}
+    public enum Status { B,S};
     public class Student : ISerializable
     {
         public int studentId {  get; set; } //DAO
@@ -21,7 +21,7 @@ namespace CLI.Model
 
         public string emailadresa { get; set; }
 
-        public int brojIndeksa { get; set; }
+        public Indeks indeks { get; set; }
 
         public int trenutnaGodinaStudija { get; set; }
 
@@ -54,7 +54,7 @@ namespace CLI.Model
             this.adresa = adresa;
             this.kontaktTelefon = kontaktTelefon;
             this.emailadresa = emailadresa;
-            this.brojIndeksa = brojIndeksa;
+            this.indeks = indeks;
             this.trenutnaGodinaStudija = trenutnaGodinaStudija;
             this.prosjecnaOcjena = prosjecnaOcjena;
             this.status = status;
@@ -62,7 +62,7 @@ namespace CLI.Model
             spisakNepolozenihIspita = new List<Predmet>();
         }
 
-        public Student(string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena,Status status)
+        public Student(string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, Indeks indeks, int trenutnaGodinaStudija, double prosjecnaOcjena,Status status)
         {
             this.prezime = prezime;
             this.ime = ime;
@@ -70,7 +70,7 @@ namespace CLI.Model
             this.adresa = adresa;
             this.kontaktTelefon = kontaktTelefon;
             this.emailadresa = emailadresa;
-            this.brojIndeksa = brojIndeksa;
+            this.indeks = indeks;
             this.trenutnaGodinaStudija = trenutnaGodinaStudija;
             this.prosjecnaOcjena = prosjecnaOcjena;
             this.status = status;
@@ -93,9 +93,12 @@ namespace CLI.Model
             adresa.drzava,
             kontaktTelefon,
             emailadresa,
-            brojIndeksa.ToString(),
+            indeks.oznakaSmjera,
+            indeks.brojUpisa.ToString(),
+            indeks.godinaUpisa.ToString(),
             trenutnaGodinaStudija.ToString(),
             prosjecnaOcjena.ToString(),
+            status.ToString()
             };
             return csvValues;
         }
@@ -114,7 +117,11 @@ namespace CLI.Model
 
             kontaktTelefon = values[8];
             emailadresa = values[9];
-            brojIndeksa = int.Parse(values[10]);
+
+            string oznakaSmjera = values[10];
+            int brojUpisa =int.Parse( values[11]);
+            int godinaUpisa = int.Parse(values[12]);
+            indeks = new Indeks(oznakaSmjera,brojUpisa,godinaUpisa);
             trenutnaGodinaStudija = int.Parse(values[11]);
             prosjecnaOcjena = double.Parse(values[12]);
             if (values[13].Equals("B"))
@@ -131,7 +138,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"Student id: {studentId,6} | Prezime: {prezime,21} | Ime: {ime,21} | Datum rodjenja: {datumRodjenja,20} Adresa :{adresa} | Kontakt telefon: {kontaktTelefon,20} | Email adresa {emailadresa,30} | Broj indeksa {brojIndeksa,23} | Trenutna godina studija {trenutnaGodinaStudija,1} | Prosjecna ocjena {prosjecnaOcjena,5} | Status {status,1} | "; 
+            return $"Student id: {studentId,6} | Prezime: {prezime,21} | Ime: {ime,21} | Datum rodjenja: {datumRodjenja,20} Adresa :{adresa} | Kontakt telefon: {kontaktTelefon,20} | Email adresa {emailadresa,30} | Indeks:  {indeks} | Trenutna godina studija {trenutnaGodinaStudija,1} | Prosjecna ocjena {prosjecnaOcjena,5} | Status {status,1} | "; 
         }
 
 

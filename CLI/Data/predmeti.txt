@@ -1,2 +1,6 @@
+<<<<<<< HEAD
 0|323|ca|Zimski|4| vfd|33
 1|55|yuy|Zimski|6|vj|3
+=======
+0|54|dfd|Letnji|5|fdf|43
+>>>>>>> fa0fead3ec29d1a299ffca894da3062186522393
