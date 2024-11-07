@@ -139,7 +139,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"\nStudent id: {studentId} | Prezime: {prezime} | Ime: {ime} | Datum rodjenja: {datumRodjenja} Adresa-->{adresa} | Kontakt telefon: {kontaktTelefon,10} | Email adresa {emailadresa} | Indeks-->  {indeks} | Trenutna godina studija {trenutnaGodinaStudija,1} | Prosjecna ocjena: { prosjecnaOcjena,4}  | Status {status} | "; 
+            return $"\nStudent id: {studentId} | Prezime: {prezime} | Ime: {ime} | Datum rodjenja: {datumRodjenja} \nAdresa-->{adresa} \nKontakt telefon: {kontaktTelefon,10} | Email adresa {emailadresa}  \nIndeks-->  {indeks} \nTrenutna godina studija {trenutnaGodinaStudija,1} | Prosjecna ocjena: { prosjecnaOcjena,4}  | Status {status} | "; 
         }
 
 
