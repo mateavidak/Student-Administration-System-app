@@ -46,9 +46,9 @@ namespace CLI.Model
         public void FromCSV(string[] values)
         {
             //indeksId = int.Parse(values[0]);
-            oznakaSmjera = values[1];
-            brojUpisa = int.Parse(values[2]);
-            godinaUpisa = int.Parse(values[3]);
+            oznakaSmjera = values[0];
+            brojUpisa = int.Parse(values[1]);
+            godinaUpisa = int.Parse(values[2]);
 
         }
 

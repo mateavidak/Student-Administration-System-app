@@ -37,7 +37,6 @@ namespace CLI.Console
             System.Console.WriteLine("2: Dodaj profesor");
             System.Console.WriteLine("3: Ažuriraj profesor");
             System.Console.WriteLine("4: Izbriši profesor");
-            System.Console.WriteLine("5: Prikaži i sortiraj profesore");
             System.Console.WriteLine("0: Zatvori");
         }
 
@@ -58,10 +57,6 @@ namespace CLI.Console
                 case "4":
                     RemoveProfesor();
                     break;
-                case "5":
-                    ShowAndSortProfesors();
-                    break;
-
             }
         }
 
@@ -166,22 +161,6 @@ namespace CLI.Console
             }
 
             System.Console.WriteLine("Profesor uklonjen!");
-        }
-
-
-        private void ShowAndSortProfesors()
-        {
-            System.Console.WriteLine("\nEnter page: ");
-            int page = ConsoleViewUtils.SafeInputInt();
-            System.Console.WriteLine("\nEnter page size: ");
-            int pageSize = ConsoleViewUtils.SafeInputInt();
-            System.Console.WriteLine("\nEnter sort criteria: ");
-            string sortCriteria = System.Console.ReadLine() ?? string.Empty;
-            System.Console.WriteLine("\nEnter 0 for ascending, any key for descending: ");
-            int sortDirectionInput = ConsoleViewUtils.SafeInputInt();
-            SortDirection sortDirection = sortDirectionInput == 0 ? SortDirection.Ascending : SortDirection.Descending;
-
-            PrintProfesors(_profesorDao.DobaviSveProfesore(page, pageSize, sortCriteria, sortDirection));
         }
     }
 

@@ -76,36 +76,6 @@ namespace CLI.DAO
         {
             return _profesori;
         }
-
-        public List<Profesor> DobaviSveProfesore(int page, int pageSize, string sortCriteria, SortDirection sortDirection)
-        {
-            IEnumerable<Profesor> profesori = _profesori;
-
-            
-            switch (sortCriteria)
-            {
-                case "ProfId":
-                    profesori = _profesori.OrderBy(x => x.profId);
-                    break;
-                case "Ime":
-                    profesori = _profesori.OrderBy(x => x.ime);
-                    break;
-                case "Prezime":
-                    profesori = _profesori.OrderBy(x => x.prezime);
-                    break;
-                case "Godine staza":
-                    profesori = _profesori.OrderBy(x => x.godine_staza);
-                    break;
-            }
-
-            
-            if (sortDirection == SortDirection.Descending)
-                profesori = profesori.Reverse();
-
-            profesori = profesori.Skip((page - 1) * pageSize).Take(pageSize);
-
-            return profesori.ToList();
-        }
     }
 }
 

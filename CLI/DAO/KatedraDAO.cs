@@ -70,28 +70,5 @@ namespace CLI.DAO
             return _katedre;
         }
 
-        public List<Katedra> GetAllKatedra(int page, int pageSize, string sortCriteria, SortDirection sortDirection)
-        {
-            IEnumerable<Katedra> katedra = _katedre;
-
-            switch (sortCriteria)
-            {
-                case "Id":
-                    katedra = _katedre.OrderBy(x => x.katedraId);
-                    break;
-                case "Sef":
-                    katedra = _katedre.OrderBy(x => x.sefKatedre);
-                    break;
-                
-            }
-
-            if (sortDirection == SortDirection.Descending)
-                    katedra = katedra.Reverse();
-
-           
-            katedra = katedra.Skip((page - 1) * pageSize).Take(pageSize);
-
-            return katedra.ToList();
-        }
     }
 }

@@ -48,6 +48,7 @@ namespace CLI.Console
             System.Console.WriteLine("4: Indeksi");
             System.Console.WriteLine("5: Katedre");
             System.Console.WriteLine("6: Ocjene");
+            System.Console.WriteLine("7: Adrese");
             System.Console.WriteLine("0: Zatvori");
         }
         private void HandleMenuInput(string input)
@@ -77,6 +78,10 @@ namespace CLI.Console
                 case "6":
                     OcenaConsolleView oceneView = new OcenaConsolleView(_ocenaNaIspituDao);
                     oceneView.RunMenu();
+                    break;
+                case "7":
+                    AdresaConsolleView adresaView = new AdresaConsolleView(_adresaDao);
+                    adresaView.RunMenu();
                     break;
 
 

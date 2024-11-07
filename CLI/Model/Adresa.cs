@@ -62,10 +62,10 @@ namespace CLI.Model
         public void FromCSV(string[] vrednosti)
         {
           //  adresaId = int.Parse(vrednosti[0]);
-            ulica = vrednosti[1];
-            broj = int.Parse(vrednosti[2]);
-            grad = vrednosti[3];
-            drzava = vrednosti[4];
+            ulica = vrednosti[0];
+            broj = int.Parse(vrednosti[1]);
+            grad = vrednosti[2];
+            drzava = vrednosti[3];
         }
 
 

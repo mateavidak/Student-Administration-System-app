@@ -71,28 +71,5 @@ namespace CLI.DAO
         {
             return _adrese;
         }
-
-        public List<Adresa> DobaviSveAdrese(int page, int pageSize, string sortCriteria, SortDirection sortDirection)
-        {
-            IEnumerable<Adresa> adrese = _adrese;
-
-            switch (sortCriteria)
-            {
-                case "AdresaId":
-                    adrese = _adrese.OrderBy(x => x.adresaId);
-                    break;
-
-            }
-
-            if (sortDirection == SortDirection.Descending)
-            {
-                adrese = adrese.Reverse();
-            }
-
-            adrese = adrese.Skip((page - 1) * pageSize).Take(pageSize);
-
-            return adrese.ToList();
-        }
-
     }
 }

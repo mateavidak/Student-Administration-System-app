@@ -67,28 +67,5 @@ namespace CLI.DAO
         {
             return _ocjene;
         }
-
-        public List<OcenaNaIspitu> GetAllOcjena(int page, int pageSize, string sortCriteria, SortDirection sortDirection)
-        {
-            IEnumerable<OcenaNaIspitu> ocjena = _ocjene;
-
-            
-            switch (sortCriteria)
-            {
-                case "Id":
-                    ocjena = _ocjene.OrderBy(x => x.ocjenaId);
-                    break;
-                
-            }
-
-            // promeni redosled ukoliko ima potrebe za tim
-            if (sortDirection == SortDirection.Descending)
-                ocjena = ocjena.Reverse();
-
-            // paginacija
-            ocjena = ocjena.Skip((page - 1) * pageSize).Take(pageSize);
-
-            return ocjena.ToList();
-        }
     }
 }

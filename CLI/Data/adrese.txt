@@ -1,0 +1,2 @@
+Zeleznicka|12|Novi Sad|Srbija
+Bulevar Patrijarha Pavla|20|Novi Sad|Srbija

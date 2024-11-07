@@ -79,34 +79,5 @@ namespace CLI.DAO
         {
             return _studenti;
         }
-
-        public List<Student> GetAllStudent(int page, int pageSize, string sortCriteria, SortDirection sortDirection)
-        {
-            IEnumerable<Student> studenti = _studenti;
-
-            switch (sortCriteria)
-            {
-                case "Id":
-                    studenti = _studenti.OrderBy(x => x.studentId);
-                    break;
-                case "Ime":
-                    studenti = _studenti.OrderBy(x => x.ime);
-                    break;
-                case "Prezime":
-                   studenti = _studenti.OrderBy(x => x.prezime);
-                    break;
-                case "Trenutna godina studija":
-                    studenti = _studenti.OrderBy(x=>x.trenutnaGodinaStudija);
-                    break;
-            }
-
-            
-            if (sortDirection == SortDirection.Descending)
-                studenti= studenti.Reverse();
-
-            studenti = studenti.Skip((page - 1) * pageSize).Take(pageSize);
-
-            return studenti.ToList();
-        }
     }
 }

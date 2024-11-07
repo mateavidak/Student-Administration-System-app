@@ -1,0 +1,2 @@
+0|1234|Katedra za elektroniku|Marko Markovic
+1|4467|Katedra za racunarske komunikacije|Jovana Jovanovic

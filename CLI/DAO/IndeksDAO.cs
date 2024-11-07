@@ -71,26 +71,5 @@ namespace CLI.DAO
             return _indeksi;
         }
 
-        public List<Indeks> DobaviSveIndekse(int page, int pageSize, string sortCriteria, SortDirection sortDirection)
-        {
-            IEnumerable<Indeks> indeksi = _indeksi;
-
-            switch(sortCriteria)
-            {
-                case "Indeks id":
-                    indeksi = _indeksi.OrderBy(x => x.indeksId);
-                break;
-            }
-
-            if(sortDirection == SortDirection.Descending)
-            {
-                indeksi = indeksi.Reverse();
-            }
-
-            indeksi = indeksi.Skip((page - 1) * pageSize).Take(pageSize);
-
-            return indeksi.ToList();
-        }
-
     }
 }

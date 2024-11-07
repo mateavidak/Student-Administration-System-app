@@ -75,39 +75,5 @@ namespace CLI.DAO
         {
             return _predmeti;
         }
-
-        public List<Predmet> DobaviSvePredmete(int page, int pageSize, string sortCriteria, SortDirection sortDirection)
-        {
-            IEnumerable<Predmet> predmeti = _predmeti;
-
-            switch (sortCriteria)
-            {
-                case "PredmetId":
-                    predmeti = _predmeti.OrderBy(x => x.predmetId);
-                    break;
-                case "Sifra Predmeta":
-                    predmeti = _predmeti.OrderBy(x => x.sifra);
-                    break;
-
-                case "Naziv Predmeta":
-                    predmeti = _predmeti.OrderBy(x => x.naziv);
-                    break;
-                case "Broj espb bodova":
-                    predmeti = _predmeti.OrderBy(x => x.espb);
-                    break;
-                case "Semestar":
-                    predmeti = _predmeti.OrderBy(x => x.semestar);
-                    break;
-
-            }
-
-            if (sortDirection == SortDirection.Descending)
-                predmeti = predmeti.Reverse();
-
-            predmeti = predmeti.Skip((page - 1) * pageSize).Take(pageSize);
-
-            return predmeti.ToList();
-
-        }
     }
 }

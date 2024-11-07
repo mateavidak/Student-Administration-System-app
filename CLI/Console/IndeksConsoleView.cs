@@ -36,7 +36,6 @@ namespace CLI.Console
             System.Console.WriteLine("2: Dodaj indeks");
             System.Console.WriteLine("3: Ažuriraj indeks");
             System.Console.WriteLine("4: Izbriši indeks");
-            System.Console.WriteLine("5: Prikaži i sortiraj indekse");
             System.Console.WriteLine("0: Zatvori");
         }
 
@@ -57,9 +56,7 @@ namespace CLI.Console
                 case "4":
                     RemoveIndeks();
                     break;
-                case "5":
-                    ShowAndSortIndeksi();
-                    break;
+                
 
             }
         }
@@ -133,22 +130,6 @@ namespace CLI.Console
             }
 
             System.Console.WriteLine("Indeks uklonjen!");
-        }
-
-
-        private void ShowAndSortIndeksi()
-        {
-            System.Console.WriteLine("\nEnter page: ");
-            int page = ConsoleViewUtils.SafeInputInt();
-            System.Console.WriteLine("\nEnter page size: ");
-            int pageSize = ConsoleViewUtils.SafeInputInt();
-            System.Console.WriteLine("\nEnter sort criteria: ");
-            string sortCriteria = System.Console.ReadLine() ?? string.Empty;
-            System.Console.WriteLine("\nEnter 0 for ascending, any key for descending: ");
-            int sortDirectionInput = ConsoleViewUtils.SafeInputInt();
-            SortDirection sortDirection = sortDirectionInput == 0 ? SortDirection.Ascending : SortDirection.Descending;
-
-            PrintIndeks(_indeksDao.DobaviSveIndekse(page, pageSize, sortCriteria, sortDirection));
         }
     }
 

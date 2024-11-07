@@ -37,7 +37,6 @@ namespace CLI.Console
             System.Console.WriteLine("2: Dodaj ocenu");
             System.Console.WriteLine("3: Ažuriraj ocenu");
             System.Console.WriteLine("4: Izbriši ocenu");
-            System.Console.WriteLine("5: Prikaži i sortiraj ocene");
             System.Console.WriteLine("0: Zatvori");
         }
 
@@ -57,9 +56,6 @@ namespace CLI.Console
                     break;
                 case "4":
                     RemoveOcena();
-                    break;
-                case "5":
-                    ShowAndSortOcene();
                     break;
 
             }
@@ -170,22 +166,6 @@ namespace CLI.Console
             }
 
             System.Console.WriteLine("Ocena uklonjena!");
-        }
-
-
-        private void ShowAndSortOcene()
-        {
-            System.Console.WriteLine("\nEnter page: ");
-            int page = ConsoleViewUtils.SafeInputInt();
-            System.Console.WriteLine("\nEnter page size: ");
-            int pageSize = ConsoleViewUtils.SafeInputInt();
-            System.Console.WriteLine("\nEnter sort criteria: ");
-            string sortCriteria = System.Console.ReadLine() ?? string.Empty;
-            System.Console.WriteLine("\nEnter 0 for ascending, any key for descending: ");
-            int sortDirectionInput = ConsoleViewUtils.SafeInputInt();
-            SortDirection sortDirection = sortDirectionInput == 0 ? SortDirection.Ascending : SortDirection.Descending;
-
-            PrintOcene(_ocenaDao.GetAllOcjena(page, pageSize, sortCriteria, sortDirection));
         }
     }
 
