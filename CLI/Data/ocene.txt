@@ -1,2 +1,2 @@
-0|Janko Jankovic|Matematicka analiza 1|osam|1/20/2023
+0|Janko Jankovic|Matematicka analiza 1|osam|1/1/2023
 1|Pera Peric|Matematicka analiza 2|devet|6/6/2024

@@ -65,7 +65,7 @@ namespace CLI.Model
         }
 
         public override string ToString() {
-            return $"Id: {predmetId} | Naizv: {naziv} | Semestar: {semestar} | Godina izvodjenja predmeta: {godina_izvodjenja_predmeta,1} | Profesor: {profesor} | Espb: {espb,2} |";
+            return $"\nId: {predmetId} | Naizv: {naziv} | Semestar: {semestar} | Godina izvodjenja predmeta: {godina_izvodjenja_predmeta,1} | Profesor: {profesor} | Espb: {espb,2} |";
         
         
         }

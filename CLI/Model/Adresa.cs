@@ -42,7 +42,7 @@ namespace CLI.Model
         }
 
         public override string ToString() {
-            return $"Ulica: {ulica} | Broj: {broj,3} | Grad: {grad} | Drzava: {drzava} |";
+            return $"Ulica: {ulica} | Broj: {broj,3} | Grad: {grad} | Drzava: {drzava} ";
         }
 
         public string[] ToCSV()

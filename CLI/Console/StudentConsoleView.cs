@@ -65,7 +65,7 @@ namespace CLI.Console
 
         private void PrintStudents(List<Student> students)
         {
-            System.Console.WriteLine("Students: ");
+            System.Console.WriteLine("Studenti: ");
     
             foreach (Student s in students)
             {
