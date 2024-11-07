@@ -55,7 +55,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"Id: {ocjenaId,5} | Student koji je polozio ispit: {studentKojiJePolozioIspit,20} | Predmet: {predmet,20} | Brojcana vrednost ocene: {brojcanaVrijednostOcjene,2} | Datum polaganja ispita: {datumPolaganjaIspita,15} |";
+            return $"Id: {ocjenaId,5} | Student koji je polozio ispit: {studentKojiJePolozioIspit,20} | Predmet: {predmet,20} | Brojcana vrednost ocene: {brojcanaVrijednostOcjene,2} | Ocena: {ocjene, 10}| Datum polaganja ispita: {datumPolaganjaIspita,15} |";
         }
     }
 }
