@@ -40,14 +40,14 @@ namespace CLI.Model
         }
 
         public override string ToString() {
-            return "..."; //kasnije
+            return $"Ulica: {ulica,20} | Broj: {broj,3} | Grad: {grad,20} | Drzava: {drzava,20} |";
         }
 
         public string[] ToCSV()
         {
             string[] csvVrednosti = 
             {
-                adresaId.ToString(),
+                //adresaId.ToString(),
                 ulica,
                 broj.ToString(),
                 grad,
@@ -59,7 +59,7 @@ namespace CLI.Model
 
         public void FromCSV(string[] vrednosti)
         {
-            adresaId = int.Parse(vrednosti[0]);
+          //  adresaId = int.Parse(vrednosti[0]);
             ulica = vrednosti[1];
             broj = int.Parse(vrednosti[2]);
             grad = vrednosti[3];

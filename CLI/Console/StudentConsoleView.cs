@@ -93,9 +93,23 @@ namespace CLI.Console
             
             System.Console.WriteLine("Enter birth date: ");
             DateOnly datumRodjenja = DateOnly.Parse(System.Console.ReadLine() ?? throw new ArgumentNullException());
-            
-            System.Console.WriteLine("Enter address: ");
-            string adresa = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Enter address:");
+
+            System.Console.Write("Street: ");
+            string ulica = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.Write("Number: ");
+            int broj = int.Parse(System.Console.ReadLine() ?? "0");
+
+            System.Console.Write("City: ");
+            string grad = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.Write("Country: ");
+            string drzava = System.Console.ReadLine() ?? string.Empty;
+
+            // Kreiranje objekta klase Adresa
+            Adresa adresa = new Adresa(ulica, broj, grad, drzava);
 
             System.Console.WriteLine("Enter phone: ");
             string kontaktTelefon = System.Console.ReadLine() ?? string.Empty;
