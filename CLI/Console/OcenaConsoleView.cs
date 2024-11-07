@@ -96,7 +96,7 @@ namespace CLI.Console
 
 
 
-            System.Console.WriteLine("Unesite ocenu (sest/sedam/osam/devet/deset): ");
+            System.Console.WriteLine("Unesite ocenu (6-10): ");
             int akojeocena = ConsoleViewUtils.SafeInputInt();
             Ocjene ocena;
 

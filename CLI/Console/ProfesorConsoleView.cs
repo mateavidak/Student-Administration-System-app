@@ -100,16 +100,17 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite adresu  profesora: ");
 
 
-            System.Console.WriteLine("Enter address: ");
-            
-            System.Console.WriteLine("Enter state: ");
-            string drzava = System.Console.ReadLine();
-            System.Console.WriteLine("Enter city: ");
-            string grad = System.Console.ReadLine();
-            System.Console.WriteLine("Enter street: ");
-            string ulica = System.Console.ReadLine();
-            System.Console.WriteLine("Enter address(number): ");
+            System.Console.WriteLine("Unesite ulicu: ");
+            string ulica = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj: ");
             int broj = ConsoleViewUtils.SafeInputInt();
+
+            System.Console.WriteLine("Unesite grad: ");
+            string grad = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite drzavu: ");
+            string drzava = System.Console.ReadLine() ?? string.Empty;
 
             Adresa adresa = new Adresa(ulica, broj, grad, drzava);
             System.Console.WriteLine("Unesite broj telefona profesora: ");
