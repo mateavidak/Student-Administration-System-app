@@ -1,6 +1,7 @@
 ﻿using CLI.Serialization;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -123,7 +124,8 @@ namespace CLI.Model
             int godinaUpisa = int.Parse(values[12]);
             indeks = new Indeks(oznakaSmjera,brojUpisa,godinaUpisa);
             trenutnaGodinaStudija = int.Parse(values[13]);
-            prosjecnaOcjena = double.Parse(values[14]);
+            //prosjecnaOcjena = double.Parse(values[14]);
+            prosjecnaOcjena = double.Parse(values[14], System.Globalization.CultureInfo.InvariantCulture);
             if (values[15].Equals("B"))
             {
                 status = Status.B; 
@@ -138,7 +140,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"Student id: {studentId} | Prezime: {prezime} | Ime: {ime} | Datum rodjenja: {datumRodjenja} Adresa :{adresa} | Kontakt telefon: {kontaktTelefon,10} | Email adresa {emailadresa} | Indeks:  {indeks} | Trenutna godina studija {trenutnaGodinaStudija,1} | Prosjecna ocjena: {String.Format("{0:0.00}", prosjecnaOcjena),4}  | Status {status} | "; 
+            return $"Student id: {studentId} | Prezime: {prezime} | Ime: {ime} | Datum rodjenja: {datumRodjenja} Adresa :{adresa} | Kontakt telefon: {kontaktTelefon,10} | Email adresa {emailadresa} | Indeks:  {indeks} | Trenutna godina studija {trenutnaGodinaStudija,1} | Prosjecna ocjena: { prosjecnaOcjena,4}  | Status {status} | "; 
         }
 
 
