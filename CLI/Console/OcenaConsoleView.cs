@@ -100,7 +100,14 @@ namespace CLI.Console
             int akojeocena = ConsoleViewUtils.SafeInputInt();
             Ocjene ocena;
 
-            
+
+            if (!Enum.IsDefined(typeof(Ocjene), akojeocena))
+            {
+                System.Console.WriteLine("Greska: Uneli ste nevzacu vrednost ocene");
+                throw new ArgumentException("Greska");
+            }
+            else
+            {
                 if (akojeocena == 6)
                 {
                     ocena = Ocjene.sest;
@@ -117,11 +124,11 @@ namespace CLI.Console
                 {
                     ocena = Ocjene.devet;
                 }
-                else if (akojeocena==10)
+                else 
                 {
                     ocena = Ocjene.deset;
                 }
-                
+            }  
             
             System.Console.WriteLine("Unesite datum polaganja ispita: ");
             DateOnly datum = ConsoleViewUtils.SafeInputDate();
