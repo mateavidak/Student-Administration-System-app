@@ -11,30 +11,30 @@ namespace CLI.Model
     public enum Status { B,S};
     public class Student : ISerializable
     {
-        public int studentId {  get; set; } //DAO
-        public string prezime { get; set; }
-        public string ime { get; set; }
-        public DateOnly datumRodjenja { get; set; }
+        public int StudentId {  get; set; } //DAO
+        public string Prezime { get; set; }
+        public string Ime { get; set; }
+        public DateOnly DatumRodjenja { get; set; }
 
-        public Adresa adresa { get; set; }
+        public Adresa Adresa { get; set; }
 
-        public string kontaktTelefon { get; set; }
+        public string KontaktTelefon { get; set; }
 
-        public string emailadresa { get; set; }
+        public string EmailAdresa { get; set; }
 
-        public Indeks indeks { get; set; }
+        public Indeks Indeks { get; set; }
 
-        public int trenutnaGodinaStudija { get; set; }
+        public int TrenutnaGodinaStudija { get; set; }
 
         //enum dodati
 
-        public double prosjecnaOcjena { get; set; }
+        public double ProsjecnaOcjena { get; set; }
 
-        public Status status { get; set; }
+        public Status Status { get; set; }
 
 
-         public List<Predmet> spisakPolozenihIspita { get; set; }
-         public List<Predmet> spisakNepolozenihIspita { get; set; }
+         public List<Predmet> SpisakPolozenihIspita { get; set; }
+         public List<Predmet> SpisakNepolozenihIspita { get; set; }
 
 
         //implementirati konstrukture
@@ -43,40 +43,40 @@ namespace CLI.Model
 
         public Student()
         {
-            spisakPolozenihIspita = new List<Predmet>();
-            spisakNepolozenihIspita = new List<Predmet>();
+            SpisakPolozenihIspita = new List<Predmet>();
+            SpisakNepolozenihIspita = new List<Predmet>();
         }
-        public Student(int studentId, string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, int brojIndeksa, int trenutnaGodinaStudija, double prosjecnaOcjena, Status status)
+        public Student(int studentId, string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, Indeks indeks, int trenutnaGodinaStudija, double prosjecnaOcjena, Status status)
         {
-            this.studentId = studentId;
-            this.prezime = prezime;
-            this.ime = ime;
-            this.datumRodjenja = datumRodjenja;
-            this.adresa = adresa;
-            this.kontaktTelefon = kontaktTelefon;
-            this.emailadresa = emailadresa;
-            this.indeks = indeks;
-            this.trenutnaGodinaStudija = trenutnaGodinaStudija;
-            this.prosjecnaOcjena = prosjecnaOcjena;
-            this.status = status;
-            spisakPolozenihIspita = new List<Predmet>();
-            spisakNepolozenihIspita = new List<Predmet>();
+            this.StudentId = studentId;
+            this.Prezime = prezime;
+            this.Ime = ime;
+            this.DatumRodjenja = datumRodjenja;
+            this.Adresa = adresa;
+            this.KontaktTelefon = kontaktTelefon;
+            this.EmailAdresa = emailadresa;
+            this.Indeks = indeks;
+            this.TrenutnaGodinaStudija = trenutnaGodinaStudija;
+            this.ProsjecnaOcjena = prosjecnaOcjena;
+            this.Status = status;
+            SpisakPolozenihIspita = new List<Predmet>();
+            SpisakNepolozenihIspita = new List<Predmet>();
         }
 
         public Student(string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, Indeks indeks, int trenutnaGodinaStudija, double prosjecnaOcjena,Status status)
         {
-            this.prezime = prezime;
-            this.ime = ime;
-            this.datumRodjenja = datumRodjenja;
-            this.adresa = adresa;
-            this.kontaktTelefon = kontaktTelefon;
-            this.emailadresa = emailadresa;
-            this.indeks = indeks;
-            this.trenutnaGodinaStudija = trenutnaGodinaStudija;
-            this.prosjecnaOcjena = prosjecnaOcjena;
-            this.status = status;
-            spisakPolozenihIspita = new List<Predmet>();
-            spisakNepolozenihIspita = new List<Predmet>();
+            this.Prezime = prezime;
+            this.Ime = ime;
+            this.DatumRodjenja = datumRodjenja;
+            this.Adresa = adresa;
+            this.KontaktTelefon = kontaktTelefon;
+            this.EmailAdresa = emailadresa;
+            this.Indeks = indeks;
+            this.TrenutnaGodinaStudija = trenutnaGodinaStudija;
+            this.ProsjecnaOcjena = prosjecnaOcjena;
+            this.Status = status;
+            SpisakPolozenihIspita = new List<Predmet>();
+            SpisakNepolozenihIspita = new List<Predmet>();
         }
 
         public string[] ToCSV()
@@ -84,54 +84,54 @@ namespace CLI.Model
             
             string[] csvValues =
             {
-            studentId.ToString(),
-            prezime,
-            ime,
-            datumRodjenja.ToString(),
-            adresa.ulica, 
-            adresa.broj.ToString(),
-            adresa.grad,
-            adresa.drzava,
-            kontaktTelefon,
-            emailadresa,
-            indeks.oznakaSmjera,
-            indeks.brojUpisa.ToString(),
-            indeks.godinaUpisa.ToString(),
-            trenutnaGodinaStudija.ToString(),
-            (prosjecnaOcjena = Math.Round(prosjecnaOcjena, 2)).ToString(), //provera
-            status.ToString()
+            StudentId.ToString(),
+            Prezime,
+            Ime,
+            DatumRodjenja.ToString(),
+            Adresa.ulica, 
+            Adresa.broj.ToString(),
+            Adresa.grad,
+            Adresa.drzava,
+            KontaktTelefon,
+            EmailAdresa,
+            Indeks.OznakaSmjera,
+            Indeks.BrojUpisa.ToString(),
+            Indeks.GodinaUpisa.ToString(),
+            TrenutnaGodinaStudija.ToString(),
+            (ProsjecnaOcjena = Math.Round(ProsjecnaOcjena, 2)).ToString(), //provera
+            Status.ToString()
             };
             return csvValues;
         }
 
         public void FromCSV(string[] values)
         {
-            studentId = int.Parse(values[0]);
-            prezime = values[1];
-            ime = values[2];
-            datumRodjenja = DateOnly.Parse(values[3]);
+            StudentId = int.Parse(values[0]);
+            Prezime = values[1];
+            Ime = values[2];
+            DatumRodjenja = DateOnly.Parse(values[3]);
             string ulica = values[4];
             int broj = int.Parse(values[5]);
             string grad = values[6];
             string drzava = values[7];
-            adresa = new Adresa(ulica, broj, grad, drzava);
+            Adresa = new Adresa(ulica, broj, grad, drzava);
 
-            kontaktTelefon = values[8];
-            emailadresa = values[9];
+            KontaktTelefon = values[8];
+            EmailAdresa = values[9];
 
             string oznakaSmjera = values[10];
             int brojUpisa =int.Parse( values[11]);
             int godinaUpisa = int.Parse(values[12]);
-            indeks = new Indeks(oznakaSmjera,brojUpisa,godinaUpisa);
-            trenutnaGodinaStudija = int.Parse(values[13]);
-            prosjecnaOcjena = double.Parse(values[14]);
+            Indeks = new Indeks(oznakaSmjera,brojUpisa,godinaUpisa);
+            TrenutnaGodinaStudija = int.Parse(values[13]);
+            ProsjecnaOcjena = double.Parse(values[14]);
             if (values[15].Equals("B"))
             {
-                status = Status.B; 
+                Status = Status.B; 
             }
             else
             {
-                status = Status.S;
+                Status = Status.S;
             }
             
 
@@ -139,7 +139,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"\nStudent id: {studentId} | Prezime: {prezime} | Ime: {ime} | Datum rodjenja: {datumRodjenja} \nAdresa-->{adresa} \nKontakt telefon: {kontaktTelefon,10} | Email adresa: {emailadresa}  \nIndeks-->  {indeks} \nTrenutna godina studija: {trenutnaGodinaStudija,1} | Prosjecna ocjena: { prosjecnaOcjena,4}  | Status: {status} | "; 
+            return $"\nStudent id: {StudentId} | Prezime: {Prezime} | Ime: {Ime} | Datum rodjenja: {DatumRodjenja} \nAdresa-->{Adresa} \nKontakt telefon: {KontaktTelefon,10} | Email adresa: {EmailAdresa}  \nIndeks-->  {Indeks} \nTrenutna godina studija: {TrenutnaGodinaStudija,1} | Prosjecna ocjena: { ProsjecnaOcjena,4}  | Status: {Status} | "; 
         }
 
 

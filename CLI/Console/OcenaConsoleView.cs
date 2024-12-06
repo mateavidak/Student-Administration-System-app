@@ -137,7 +137,7 @@ namespace CLI.Console
         {
             int id = InputId();
             OcenaNaIspitu ocena = InputOcena();
-            ocena.ocjenaId = id;
+            ocena.OcjenaId = id;
             OcenaNaIspitu? updatedOcena = _ocenaDao.UpdateOcjena(ocena);
             if (updatedOcena == null)
             {

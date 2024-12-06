@@ -101,7 +101,7 @@ namespace CLI.Console
         {
             int id = InputId();
             Indeks indeks = InputIndeks();
-            indeks.indeksId = id;
+            indeks.IndeksId = id;
             Indeks? updatedIndeks = _indeksDao.UpdateIndeks(indeks);
             if (updatedIndeks == null)
             {

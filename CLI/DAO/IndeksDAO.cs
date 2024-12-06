@@ -24,12 +24,12 @@ namespace CLI.DAO
         private int GenerateId()
         {
             if (_indeksi.Count == 0) return 0;
-            return _indeksi[^1].indeksId + 1;
+            return _indeksi[^1].IndeksId + 1;
         }
         
         public Indeks AddIndeks(Indeks indeks)
         {
-            indeks.indeksId = GenerateId();
+            indeks.IndeksId = GenerateId();
             _indeksi.Add(indeks);
             _storage.Save(_indeksi);
             return indeks;
@@ -37,13 +37,13 @@ namespace CLI.DAO
 
         public Indeks? UpdateIndeks(Indeks indeks)
         {
-            Indeks? stariIndeks = GetIndeksById(indeks.indeksId);
+            Indeks? stariIndeks = GetIndeksById(indeks.IndeksId);
             if(stariIndeks is null) return null;
 
-            stariIndeks.indeksId = indeks.indeksId;
-            stariIndeks.oznakaSmjera = indeks.oznakaSmjera;
-            stariIndeks.brojUpisa = indeks.brojUpisa;
-            stariIndeks.godinaUpisa = indeks.godinaUpisa;
+            stariIndeks.IndeksId = indeks.IndeksId;
+            stariIndeks.OznakaSmjera = indeks.OznakaSmjera;
+            stariIndeks.BrojUpisa = indeks.BrojUpisa;
+            stariIndeks.GodinaUpisa = indeks.GodinaUpisa;
 
             _storage.Save(_indeksi);
 
@@ -63,7 +63,7 @@ namespace CLI.DAO
 
         private Indeks? GetIndeksById(int id)
         {
-            return _indeksi.Find(i => i.indeksId == id);
+            return _indeksi.Find(i => i.IndeksId == id);
         }
 
         public List<Indeks> DobaviSveIndekse()

@@ -9,26 +9,26 @@ namespace CLI.Model
 {
     public class Indeks : ISerializable
     {
-        public int indeksId { get; set; }
-        public string oznakaSmjera {  get; set; }   
-        public int brojUpisa { get; set; }
-        public int godinaUpisa {  get; set; }   
+        public int IndeksId { get; set; }
+        public string OznakaSmjera {  get; set; }   
+        public int BrojUpisa { get; set; }
+        public int GodinaUpisa {  get; set; }   
         public Indeks() { } 
 
 
         public Indeks(int indeksId, string oznakaSmjera, int brojUpisa, int godinaUpisa)
         {
-            this.indeksId = indeksId;
-            this.oznakaSmjera = oznakaSmjera;
-            this.brojUpisa = brojUpisa;
-            this.godinaUpisa = godinaUpisa;
+            this.IndeksId = indeksId;
+            this.OznakaSmjera = oznakaSmjera;
+            this.BrojUpisa = brojUpisa;
+            this.GodinaUpisa = godinaUpisa;
         }
 
         public Indeks(string oznakaSmjera, int brojUpisa, int godinaUpisa)
         {
-            this.oznakaSmjera = oznakaSmjera;
-            this.brojUpisa = brojUpisa;
-            this.godinaUpisa = godinaUpisa;
+            this.OznakaSmjera = oznakaSmjera;
+            this.BrojUpisa = brojUpisa;
+            this.GodinaUpisa = godinaUpisa;
         }
 
         public string[] ToCSV()
@@ -36,9 +36,9 @@ namespace CLI.Model
             string[] csvValues =
             {
                 //indeksId.ToString(),
-                oznakaSmjera,
-                brojUpisa.ToString(),
-                godinaUpisa.ToString()
+                OznakaSmjera,
+                BrojUpisa.ToString(),
+                GodinaUpisa.ToString()
             };
             return csvValues;
         }
@@ -46,15 +46,15 @@ namespace CLI.Model
         public void FromCSV(string[] values)
         {
             //indeksId = int.Parse(values[0]);
-            oznakaSmjera = values[0];
-            brojUpisa = int.Parse(values[1]);
-            godinaUpisa = int.Parse(values[2]);
+            OznakaSmjera = values[0];
+            BrojUpisa = int.Parse(values[1]);
+            GodinaUpisa = int.Parse(values[2]);
 
         }
 
         public override string ToString()
         {
-            return $"\nOznaka smera: {oznakaSmjera} | Broj upisa: {brojUpisa} | Godina upisa: {godinaUpisa,1} |";
+            return $"\nOznaka smera: {OznakaSmjera} | Broj upisa: {BrojUpisa} | Godina upisa: {GodinaUpisa,1} |";
         
         
         }

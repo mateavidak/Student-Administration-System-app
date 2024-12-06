@@ -165,7 +165,7 @@ namespace CLI.Console
         {
             int id = InputId();
             Student student = InputStudent();
-            student.studentId = id;
+            student.StudentId = id;
             Student? updatedStudent = _studentDao.UpdateStudent(student);
             if (updatedStudent == null)
             {

@@ -10,15 +10,15 @@ namespace CLI.Model
     public enum Ocjene {sest=6,sedam=7,osam=8,devet=9,deset=10}
     public class OcenaNaIspitu : ISerializable
     {
-        public int ocjenaId {  get; set; }
+        public int OcjenaId {  get; set; }
 
         
-        public string studentKojiJePolozioIspit { get; set; } 
-        public string predmet { get; set; }
+        public string StudentKojiJePolozioIspit { get; set; } 
+        public string Predmet { get; set; }
 
        
-        public Ocjene ocjene { get; set; } //od 6 do 10
-        public DateOnly datumPolaganjaIspita { get; set; }
+        public Ocjene Ocjene { get; set; } //od 6 do 10
+        public DateOnly DatumPolaganjaIspita { get; set; }
 
         
 
@@ -26,10 +26,10 @@ namespace CLI.Model
 
         public OcenaNaIspitu(string studentKojiJePolozioIspit, string predmet,Ocjene ocjene,  DateOnly datumPolaganjaIspita)
         {
-            this.studentKojiJePolozioIspit = studentKojiJePolozioIspit;
-            this.predmet = predmet;
-            this.ocjene = ocjene;
-            this.datumPolaganjaIspita = datumPolaganjaIspita;
+            this.StudentKojiJePolozioIspit = studentKojiJePolozioIspit;
+            this.Predmet = predmet;
+            this.Ocjene = ocjene;
+            this.DatumPolaganjaIspita = datumPolaganjaIspita;
            
         }
 
@@ -37,45 +37,45 @@ namespace CLI.Model
         {
             string[] csvValues =
             {
-                ocjenaId.ToString(),
-                studentKojiJePolozioIspit,
-                predmet,
-                ocjene.ToString(),
-                datumPolaganjaIspita.ToString()
+                OcjenaId.ToString(),
+                StudentKojiJePolozioIspit,
+                Predmet,
+                Ocjene.ToString(),
+                DatumPolaganjaIspita.ToString()
             };
             return csvValues;
         }
 
         public void FromCSV(string[] values){
-            ocjenaId = int.Parse(values[0]);
-            studentKojiJePolozioIspit=values[1];
-            predmet=values[2];
+            OcjenaId = int.Parse(values[0]);
+            StudentKojiJePolozioIspit=values[1];
+            Predmet=values[2];
             if (values[3].Equals(6))
             {
-                ocjene = Ocjene.sest;
+                Ocjene = Ocjene.sest;
             }
             else if (values[3].Equals(7))
             {
-                ocjene = Ocjene.sedam;
+                Ocjene = Ocjene.sedam;
             }
             else if (values[3].Equals(8))
             {
-                ocjene = Ocjene.osam;
+                Ocjene = Ocjene.osam;
             }
             else if (values[3].Equals(9))
             {
-                ocjene = Ocjene.devet;
+                Ocjene = Ocjene.devet;
             }
             else if (values[3].Equals(10))
             {
-                ocjene = Ocjene.deset;
+                Ocjene = Ocjene.deset;
             }
-            datumPolaganjaIspita = DateOnly.Parse(values[4]);
+            DatumPolaganjaIspita = DateOnly.Parse(values[4]);
             }
 
         public override string ToString()
         {
-            return $"\nId: {ocjenaId} | Student koji je polozio ispit: {studentKojiJePolozioIspit} | Predmet: {predmet} | Ocjena: {ocjene} | Datum polaganja ispita: {datumPolaganjaIspita} |";
+            return $"\nId: {OcjenaId} | Student koji je polozio ispit: {StudentKojiJePolozioIspit} | Predmet: {Predmet} | Ocjena: {Ocjene} | Datum polaganja ispita: {DatumPolaganjaIspita} |";
         }
     }
 }

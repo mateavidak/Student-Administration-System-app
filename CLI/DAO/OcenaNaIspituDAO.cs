@@ -24,12 +24,12 @@ namespace CLI.DAO
         private int GenerateId()
         {
             if (_ocjene.Count == 0) return 0;
-            return _ocjene[^1].ocjenaId + 1;
+            return _ocjene[^1].OcjenaId + 1;
         }
 
         public OcenaNaIspitu AddOcjena(OcenaNaIspitu ocjena)
         {
-            ocjena.ocjenaId = GenerateId();
+            ocjena.OcjenaId = GenerateId();
             _ocjene.Add(ocjena);
             _storage.Save(_ocjene);
             return ocjena;
@@ -37,13 +37,13 @@ namespace CLI.DAO
 
         public OcenaNaIspitu? UpdateOcjena(OcenaNaIspitu ocjena)
         {
-            OcenaNaIspitu? oldOcjena = GetOcjenaById(ocjena.ocjenaId);
+            OcenaNaIspitu? oldOcjena = GetOcjenaById(ocjena.OcjenaId);
             if (oldOcjena is null) return null;
 
-            oldOcjena.ocjenaId = ocjena.ocjenaId;
-            oldOcjena.studentKojiJePolozioIspit = ocjena.studentKojiJePolozioIspit;
-            oldOcjena.predmet = ocjena.predmet;
-            oldOcjena.ocjene = ocjena.ocjene;
+            oldOcjena.OcjenaId = ocjena.OcjenaId;
+            oldOcjena.StudentKojiJePolozioIspit = ocjena.StudentKojiJePolozioIspit;
+            oldOcjena.Predmet = ocjena.Predmet;
+            oldOcjena.Ocjene = ocjena.Ocjene;
             _storage.Save(_ocjene);
             return oldOcjena;
         }
@@ -60,7 +60,7 @@ namespace CLI.DAO
 
         private OcenaNaIspitu? GetOcjenaById(int id)
         {
-            return _ocjene.Find(o => o.ocjenaId == id);
+            return _ocjene.Find(o => o.OcjenaId == id);
         }
 
         public List<OcenaNaIspitu> GetAllOcjenaNaIspitu()
