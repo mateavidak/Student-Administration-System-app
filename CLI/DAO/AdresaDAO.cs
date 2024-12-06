@@ -24,12 +24,12 @@ namespace CLI.DAO
         private int GenerateId()
         {
             if (_adrese.Count == 0) return 0;
-            return _adrese[^1].adresaId + 1;
+            return _adrese[^1].AdresaId + 1;
         }
 
         public Adresa AddAdresa(Adresa adresa)
         {
-            adresa.adresaId = GenerateId();
+            adresa.AdresaId = GenerateId();
             _adrese.Add(adresa);
             _storage.Save(_adrese);
             return adresa;
@@ -37,14 +37,14 @@ namespace CLI.DAO
 
         public Adresa? UpdateAdresa(Adresa adresa)
         {
-            Adresa? staraAdresa = GetAdresaById(adresa.adresaId);
+            Adresa? staraAdresa = GetAdresaById(adresa.AdresaId);
             if (staraAdresa is null) return null;
 
-            staraAdresa.adresaId = adresa.adresaId;
-            staraAdresa.ulica = adresa.ulica;
-            staraAdresa.broj = adresa.broj;
-            staraAdresa.grad = adresa.grad;
-            staraAdresa.drzava = adresa.drzava;
+            staraAdresa.AdresaId = adresa.AdresaId;
+            staraAdresa.Ulica = adresa.Ulica;
+            staraAdresa.Broj = adresa.Broj;
+            staraAdresa.Grad = adresa.Grad;
+            staraAdresa.Drzava = adresa.Drzava;
 
             _storage.Save(_adrese);
 
@@ -64,7 +64,7 @@ namespace CLI.DAO
 
         private Adresa? GetAdresaById(int id)
         {
-            return _adrese.Find(a => a.adresaId == id);
+            return _adrese.Find(a => a.AdresaId == id);
         }
 
         public List<Adresa> DobaviSveAdrese()

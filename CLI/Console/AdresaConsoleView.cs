@@ -103,7 +103,7 @@ namespace CLI.Console
         {
             int id = InputId();
             Adresa adresa = InputAdresa();
-            adresa.adresaId = id;
+            adresa.AdresaId = id;
             Adresa? updatedAdresa = _adresaDao.UpdateAdresa(adresa);
             if (updatedAdresa== null)
             {

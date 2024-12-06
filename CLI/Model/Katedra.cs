@@ -9,33 +9,33 @@ namespace CLI.Model
 {
     public class Katedra:ISerializable
     {
-        public int katedraId {  get; set; } 
-        public int sifraKatedra {  get; set; }
-        public string nazivKatedre {  get; set; }
-        public string sefKatedre { get; set; }
-        public List<Profesor> spisakProfesora { get; set; }
+        public int KatedraId {  get; set; } 
+        public int SifraKatedre {  get; set; }
+        public string NazivKatedre {  get; set; }
+        public string SefKatedre { get; set; }
+        public List<Profesor> SpisakProfesora { get; set; }
 
         public Katedra() {
-            spisakProfesora = new List<Profesor>();
+            SpisakProfesora = new List<Profesor>();
         }
 
         public Katedra(int katedraId,int sifraKatedra, string nazivKatedre, string sefKatedre)
         {
-            this.katedraId = katedraId;
-            this.sifraKatedra = sifraKatedra;
-            this.nazivKatedre = nazivKatedre;
-            this.sefKatedre = sefKatedre;
-            this.spisakProfesora = spisakProfesora;
+            this.KatedraId = katedraId;
+            this.SifraKatedre = sifraKatedra;
+            this.NazivKatedre = nazivKatedre;
+            this.SefKatedre = sefKatedre;
+            this.SpisakProfesora = SpisakProfesora;
         }
 
         
 
         public Katedra(int sifraKatedra, string nazivKatedre, string sefKatedre)
         {
-            this.sifraKatedra = sifraKatedra;
-            this.nazivKatedre = nazivKatedre;
-            this.sefKatedre = sefKatedre;
-            this.spisakProfesora = spisakProfesora;
+            this.SifraKatedre = sifraKatedra;
+            this.NazivKatedre = nazivKatedre;
+            this.SefKatedre = sefKatedre;
+            this.SpisakProfesora = SpisakProfesora;
         }
 
 
@@ -43,27 +43,27 @@ namespace CLI.Model
         {
             string[] csvValues =
             {
-                katedraId.ToString(),
-                sifraKatedra.ToString(),
-                nazivKatedre,
-                sefKatedre
+                KatedraId.ToString(),
+                SifraKatedre.ToString(),
+                NazivKatedre,
+                SefKatedre
             };
             return csvValues;
         }
 
         public void FromCSV(string[] values)
         {
-            katedraId = int.Parse(values[0]);
-            sifraKatedra = int.Parse(values[1]);
-            nazivKatedre = values[2];
-            sefKatedre = values[3];
+            KatedraId = int.Parse(values[0]);
+            SifraKatedre = int.Parse(values[1]);
+            NazivKatedre = values[2];
+            SefKatedre = values[3];
         }
 
         public override string ToString()
         {
 
 
-            return $"\nKatedra Id: {katedraId} | Sifra katedre: {sifraKatedra} | Naziv katedre: {nazivKatedre} | Sef katedre: {sefKatedre} ";
+            return $"\nKatedra Id: {KatedraId} | Sifra katedre: {SifraKatedre} | Naziv katedre: {NazivKatedre} | Sef katedre: {SefKatedre} ";
 
 
         }

@@ -123,8 +123,44 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite godinu izvodjenja predmeta: ");
             int god = ConsoleViewUtils.SafeInputInt();
 
-            System.Console.WriteLine("Unesite profesora koji predaje predmet: ");
-            string profesor = System.Console.ReadLine() ?? string.Empty;
+            System.Console.WriteLine("Unesite prezime koji predaje predmet: ");
+            string Prezime = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite ime koji predaje predmet: ");
+            string Ime = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite datum rodjenja profesora: ");
+            DateOnly Datum = ConsoleViewUtils.SafeInputDate();
+
+            System.Console.WriteLine("Unesite ulicu: ");
+            string Ulica = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj: ");
+            int Broj = ConsoleViewUtils.SafeInputInt();
+
+            System.Console.WriteLine("Unesite grad: ");
+            string Grad = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite drzavu: ");
+            string Drzava = System.Console.ReadLine() ?? string.Empty;
+
+            Adresa Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
+            System.Console.WriteLine("Unesite broj telefona profesora: ");
+            string Telefon = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite email profesora: ");
+            string Email = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite broj licne karte profesora: ");
+            string LicnaKarta = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite zvanje profesora: ");
+            string Zvanje = System.Console.ReadLine() ?? string.Empty;
+
+            System.Console.WriteLine("Unesite godine staza profesora: ");
+            int Staz = ConsoleViewUtils.SafeInputInt();
+
+            Profesor profesor = new Profesor(Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz);
 
             System.Console.WriteLine("Unesite espb bodove za predmet: ");
             int espb = ConsoleViewUtils.SafeInputInt();
@@ -138,7 +174,7 @@ namespace CLI.Console
         {
             int id = InputId();
             Predmet predmet = InputPredmet();
-            predmet.predmetId = id;
+            predmet.PredmetId = id;
             Predmet? updatedPredmet = _predmetDao.UpdatePredmet(predmet);
             if (updatedPredmet == null)
             {

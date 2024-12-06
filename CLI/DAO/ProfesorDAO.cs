@@ -25,12 +25,12 @@ namespace CLI.DAO
         private int GenerateId()
         {
             if (_profesori.Count == 0) return 0;
-            return _profesori[^1].profId + 1;
+            return _profesori[^1].ProfId + 1;
         }
 
         public Profesor AddProfesor(Profesor profesor)
         {
-            profesor.profId = GenerateId();
+            profesor.ProfId = GenerateId();
             _profesori.Add(profesor);
             _storage.Save(_profesori);
             return profesor;
@@ -38,20 +38,20 @@ namespace CLI.DAO
 
         public Profesor? UpdateProfesor(Profesor profesor)
         {
-            Profesor? stariProfesor = GetProfesorById(profesor.profId);
+            Profesor? stariProfesor = GetProfesorById(profesor.ProfId);
             if (stariProfesor is null) return null;
 
-            stariProfesor.profId = profesor.profId;
-            stariProfesor.prezime = profesor.prezime;
-            stariProfesor.ime = profesor.ime;
-            stariProfesor.datum_rodjenja = profesor.datum_rodjenja;
-            stariProfesor.adresa = profesor.adresa;
-            stariProfesor.telefon = profesor.telefon;
-            stariProfesor.email = profesor.email;
-            stariProfesor.broj_licne_karte = profesor.broj_licne_karte;
-            stariProfesor.zvanje = profesor.zvanje;
-            stariProfesor.godine_staza = profesor.godine_staza;
-            stariProfesor.predmeti_predaje = profesor.predmeti_predaje;
+            stariProfesor.ProfId = profesor.ProfId;
+            stariProfesor.Prezime = profesor.Prezime;
+            stariProfesor.Ime = profesor.Ime;
+            stariProfesor.DatumRodjenja = profesor.DatumRodjenja;
+            stariProfesor.Adresa = profesor.Adresa;
+            stariProfesor.Telefon = profesor.Telefon;
+            stariProfesor.Email = profesor.Email;
+            stariProfesor.BrojLicneKarte = profesor.BrojLicneKarte;
+            stariProfesor.Zvanje = profesor.Zvanje;
+            stariProfesor.GodineStaza = profesor.GodineStaza;
+            stariProfesor.PredmetiPredaje = profesor.PredmetiPredaje;
 
             _storage.Save(_profesori);
             return stariProfesor;
@@ -69,7 +69,7 @@ namespace CLI.DAO
 
         private Profesor? GetProfesorById(int id)
         {
-            return _profesori.Find(p => p.profId == id);
+            return _profesori.Find(p => p.ProfId == id);
         }
 
         public List<Profesor> DobaviSveProfesore()

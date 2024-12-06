@@ -11,14 +11,14 @@ namespace CLI.Model
     public class Adresa : ISerializable
     {
 
-        public int adresaId {  get; set; }
-        public string ulica {  get; set; }
+        public int AdresaId {  get; set; }
+        public string Ulica {  get; set; }
 
-        public int broj {  get; set; }
+        public int Broj {  get; set; }
 
-        public string grad {  get; set; }
+        public string Grad {  get; set; }
 
-        public string drzava { get; set; }
+        public string Drzava { get; set; }
 
         public Adresa() {
            
@@ -26,23 +26,23 @@ namespace CLI.Model
 
         public Adresa(int adresaId, string ulica, int broj, string grad, string drzava)
         {
-            this.adresaId = adresaId;
-            this.ulica = ulica;
-            this.broj = broj;
-            this.grad = grad;
-            this.drzava = drzava;
+            this.AdresaId = adresaId;
+            this.Ulica = ulica;
+            this.Broj = broj;
+            this.Grad = grad;
+            this.Drzava = drzava;
         }
 
         public Adresa(string ulica, int broj, string grad, string drzava)
         {
-            this.ulica = ulica;
-            this.broj = broj;
-            this.grad = grad;
-            this.drzava = drzava;
+            this.Ulica = ulica;
+            this.Broj = broj;
+            this.Grad = grad;
+            this.Drzava = drzava;
         }
 
         public override string ToString() {
-            return $"\nUlica: {ulica} | Broj: {broj,3} | Grad: {grad} | Drzava: {drzava} |";
+            return $"\nUlica: {Ulica} | Broj: {Broj,3} | Grad: {Grad} | Drzava: {Drzava} |";
         }
 
         public string[] ToCSV()
@@ -50,10 +50,10 @@ namespace CLI.Model
             string[] csvVrednosti = 
             {
                 //adresaId.ToString(),
-                ulica,
-                broj.ToString(),
-                grad,
-                drzava
+                Ulica,
+                Broj.ToString(),
+                Grad,
+                Drzava
             };
 
             return csvVrednosti;
@@ -62,10 +62,10 @@ namespace CLI.Model
         public void FromCSV(string[] vrednosti)
         {
           //  adresaId = int.Parse(vrednosti[0]);
-            ulica = vrednosti[0];
-            broj = int.Parse(vrednosti[1]);
-            grad = vrednosti[2];
-            drzava = vrednosti[3];
+            Ulica = vrednosti[0];
+            Broj = int.Parse(vrednosti[1]);
+            Grad = vrednosti[2];
+            Drzava = vrednosti[3];
         }
 
 

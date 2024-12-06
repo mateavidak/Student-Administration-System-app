@@ -24,12 +24,12 @@ namespace CLI.DAO
         private int GenerateId()
         {
             if (_katedre.Count == 0) return 0;
-            return _katedre[^1].katedraId + 1;
+            return _katedre[^1].KatedraId + 1;
         }
 
         public Katedra AddKatedra(Katedra katedra)
         {
-            katedra.katedraId = GenerateId();
+            katedra.KatedraId = GenerateId();
             _katedre.Add(katedra);
             _storage.Save(_katedre);
             return katedra;
@@ -37,13 +37,13 @@ namespace CLI.DAO
 
         public Katedra? UpdateKatedra(Katedra katedra)
         {
-            Katedra? oldKatedra = GetKatedraById(katedra.katedraId);
+            Katedra? oldKatedra = GetKatedraById(katedra.KatedraId);
             if (oldKatedra is null) return null;
 
-            oldKatedra.katedraId = katedra.katedraId;
-            oldKatedra.nazivKatedre = katedra.nazivKatedre;
-            oldKatedra.spisakProfesora = katedra.spisakProfesora;
-            oldKatedra.sefKatedre = katedra.sefKatedre;
+            oldKatedra.KatedraId = katedra.KatedraId;
+            oldKatedra.NazivKatedre = katedra.NazivKatedre;
+            oldKatedra.SpisakProfesora = katedra.SpisakProfesora;
+            oldKatedra.SefKatedre = katedra.SefKatedre;
 
 
             _storage.Save(_katedre);
@@ -62,7 +62,7 @@ namespace CLI.DAO
 
         private Katedra? GetKatedraById(int id)
         {
-            return _katedre.Find(k => k.katedraId == id);
+            return _katedre.Find(k => k.KatedraId == id);
         }
 
         public List<Katedra> GetAllKatedra()

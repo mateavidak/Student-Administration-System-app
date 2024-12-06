@@ -84,47 +84,47 @@ namespace CLI.Console
         private Profesor InputProfesor()
         {
             System.Console.WriteLine("Unesite prezime profesora: ");
-            string prezime = System.Console.ReadLine() ?? string.Empty;
+            string Prezime = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite ime profesora: ");
-            string ime = System.Console.ReadLine() ?? string.Empty;
+            string Ime = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite datum rodjenja profesora: ");
-            DateOnly datum = ConsoleViewUtils.SafeInputDate();
+            DateOnly Datum = ConsoleViewUtils.SafeInputDate();
 
             //System.Console.WriteLine("Unesite adresu  profesora: ");
 
 
             System.Console.WriteLine("Unesite ulicu: ");
-            string ulica = System.Console.ReadLine() ?? string.Empty;
+            string Ulica = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite broj: ");
-            int broj = ConsoleViewUtils.SafeInputInt();
+            int Broj = ConsoleViewUtils.SafeInputInt();
 
             System.Console.WriteLine("Unesite grad: ");
-            string grad = System.Console.ReadLine() ?? string.Empty;
+            string Grad = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite drzavu: ");
-            string drzava = System.Console.ReadLine() ?? string.Empty;
+            string Drzava = System.Console.ReadLine() ?? string.Empty;
 
-            Adresa adresa = new Adresa(ulica, broj, grad, drzava);
+            Adresa Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
             System.Console.WriteLine("Unesite broj telefona profesora: ");
-            string telefon = System.Console.ReadLine() ?? string.Empty;
+            string Telefon = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite email profesora: ");
-            string email = System.Console.ReadLine() ?? string.Empty;
+            string Email = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite broj licne karte profesora: ");
-            string licna_karta = System.Console.ReadLine() ?? string.Empty;
+            string LicnaKarta = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite zvanje profesora: ");
-            string zvanje = System.Console.ReadLine() ?? string.Empty;
+            string Zvanje = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite godine staza profesora: ");
-            int staz = ConsoleViewUtils.SafeInputInt();
+            int Staz = ConsoleViewUtils.SafeInputInt();
 
           
-            return new Profesor(prezime, ime, datum, adresa, telefon, email, licna_karta, zvanje, staz);
+            return new Profesor(Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz);
 
         }
 
@@ -132,7 +132,7 @@ namespace CLI.Console
         {
             int id = InputId();
             Profesor profesor = InputProfesor();
-            profesor.profId = id;
+            profesor.ProfId = id;
             Profesor? updatedProfesor = _profesorDao.UpdateProfesor(profesor);
             if (updatedProfesor == null)
             {

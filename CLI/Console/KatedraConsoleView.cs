@@ -97,7 +97,7 @@ namespace CLI.Console
         {
             int id = InputId();
             Katedra katedra = InputKatedra();
-            katedra.katedraId = id;
+            katedra.KatedraId = id;
             Katedra? updatedKatedra = _katedraDao.UpdateKatedra(katedra);
             if (updatedKatedra == null)
             {

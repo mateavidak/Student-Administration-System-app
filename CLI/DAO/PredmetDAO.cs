@@ -23,12 +23,12 @@ namespace CLI.DAO
         private int GenerateId()
         {
             if (_predmeti.Count == 0) return 0;
-            return _predmeti[^1].predmetId + 1;
+            return _predmeti[^1].PredmetId + 1;
         }
 
         public Predmet AddPredmet(Predmet predmet)
         {
-            predmet.predmetId = GenerateId();
+            predmet.PredmetId = GenerateId();
             _predmeti.Add(predmet);
             _storage.Save(_predmeti);
 
@@ -37,18 +37,18 @@ namespace CLI.DAO
 
         public Predmet? UpdatePredmet(Predmet predmet)
         {
-            Predmet? stariPredmet = GetPredmetById(predmet.predmetId);
+            Predmet? stariPredmet = GetPredmetById(predmet.PredmetId);
             if (stariPredmet is null) return null;
 
-            stariPredmet.predmetId = predmet.predmetId;
-            stariPredmet.sifra = predmet.sifra;
-            stariPredmet.naziv = predmet.naziv; 
-            stariPredmet.semestar = predmet.semestar;
-            stariPredmet.godina_izvodjenja_predmeta = predmet.godina_izvodjenja_predmeta;
-            stariPredmet.profesor = predmet.profesor;
-            stariPredmet.espb = predmet.espb;
-            stariPredmet.polozili = predmet.polozili;
-            stariPredmet.nisu_polozili = predmet.nisu_polozili;
+            stariPredmet.PredmetId = predmet.PredmetId;
+            stariPredmet.Sifra = predmet.Sifra;
+            stariPredmet.Naziv = predmet.Naziv; 
+            stariPredmet.Semestar = predmet.Semestar;
+            stariPredmet.GodinaIzvodjenjaPredmeta = predmet.GodinaIzvodjenjaPredmeta;
+            stariPredmet.Profesor = predmet.Profesor;
+            stariPredmet.Espb = predmet.Espb;
+            stariPredmet.Polozili = predmet.Polozili;
+            stariPredmet.NisuPolozili = predmet.NisuPolozili;
 
             _storage.Save(_predmeti);
 
@@ -68,7 +68,7 @@ namespace CLI.DAO
 
         public Predmet? GetPredmetById(int id)
         {
-            return _predmeti.Find(p => p.predmetId == id);
+            return _predmeti.Find(p => p.PredmetId == id);
         }
 
         public List<Predmet> DobaviSvePredmete()
