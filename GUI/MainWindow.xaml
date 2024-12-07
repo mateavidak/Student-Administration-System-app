@@ -5,8 +5,52 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Studentska služba" Height="450" Width="800">
+<DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                
+            </MenuItem>
+        </Menu>
+<!--
+        <TabControl>
+            <TabItem Header="Bar">
+                <DataGrid Height="350"
+                  AutoGenerateColumns="False"
+                  x:Name="VehiclesDataGrid"
+                  ItemsSource="{Binding Vehicles, UpdateSourceTrigger=PropertyChanged}"
+                  SelectedItem="{Binding SelectedVehicle, UpdateSourceTrigger=PropertyChanged}"
+                  SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Studenti" Binding="{Binding Student}"/>
+                        <DataGridTextColumn Header="Profesori" Binding="{Binding Profesor}"/>
+                        <DataGridTextColumn Header="Predmeti" Binding="{Binding Predmet}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+-->
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button Content="Dodaj" />
+                <Button Content="Izmeni" />
+                <Button Content="Obriši" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="440,0,0,0" 
+                         VerticalAlignment="Top" />
+                 
 
-    </Grid>
+                    <!-- Dugme za pretragu-->
+                    <Button Content="Pretraži"/>
+                    <!--="SearchButton_Click" /> -->
+                </StackPanel>
+            </ToolBar>
+        </ToolBarTray>
+
+        <StatusBar  Height="20" VerticalAlignment="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="Studentska služba" />
+            </StatusBarItem>
+        </StatusBar>
+    </DockPanel>
 </Window>
