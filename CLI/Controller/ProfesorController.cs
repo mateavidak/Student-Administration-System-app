@@ -1,0 +1,35 @@
+﻿using CLI.Observer;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using CLI.DAO;
+using CLI.Model;
+namespace CLI.Controller
+{
+    public class ProfesorController
+    {
+        private readonly ProfesorDAO _profesori;
+
+        public ProfesorController()
+        {
+            _profesori = new ProfesorDAO();
+        }
+
+        public List<Profesor> GetAllProfesori()
+        {
+            return _profesori.DobaviSveProfesore();
+        }
+
+        public void Add(Profesor profesor)
+        {
+            _profesori.AddProfesor(profesor);
+        }
+
+        public void Delete(int profId)
+        {
+            _profesori.RemoveProfesor(profId);
+        }
+    }
+}
