@@ -289,7 +289,7 @@ namespace GUI.DTO
 
         public Profesor ToProfesor()
         {
-            return new Profesor(ProfId, prezime, ime, DateOnly.Parse(datumRodjenja), adresa, telefon, email, brojLicneKarte, zvanje, godineStaza);
+            return new Profesor(ProfId, prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza);
         }
 
         public ProfesorDTO() { }
@@ -301,7 +301,7 @@ namespace GUI.DTO
             ProfId = profesor.ProfId;
             prezime = profesor.Prezime;
             ime = profesor.Ime;
-            datumRodjenja = profesor.DatumRodjenja.ToString();
+            datumRodjenja = profesor.DatumRodjenja;
             adresa = profesor.Adresa;
             telefon = profesor.Telefon;
             email = profesor.Email;
