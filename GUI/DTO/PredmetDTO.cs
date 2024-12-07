@@ -109,10 +109,6 @@ namespace GUI.DTO
             }
         }
 
-        public string Error => null;
-
-        private readonly string[] _validatedProperties = { "Sifra", "Naziv", "Semestar", "Godina Izvodjenja Predmeta", "Profesor", "Espb" };
-
 
         public Predmet ToPredmet()
         {
