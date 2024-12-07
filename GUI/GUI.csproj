@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="DTO\OceneNaIspitu.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="Images\add.png" />
     <None Remove="Images\delete.png" />
     <None Remove="Images\edit.png" />
