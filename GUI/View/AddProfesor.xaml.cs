@@ -14,6 +14,8 @@ using System.Windows.Shapes;
 
 using GUI.DTO;
 using CLI.Controller;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace GUI.View
 {
@@ -46,6 +48,18 @@ namespace GUI.View
             {
                 MessageBox.Show("Profesor ne moze biti kreiran -> nisu sva polja validna.");
             }
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            profesorController.Delete(Profesor.ProfId);
+            Close();
+        }
+
+        private void Update_Click(object sender, RoutedEventArgs e)
+        {
+            profesorController.Update(Profesor.ToProfesor());
+            Close();
         }
     }
 }
