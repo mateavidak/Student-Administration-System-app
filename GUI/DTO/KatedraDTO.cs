@@ -1,0 +1,93 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using CLI.Model;
+using System.ComponentModel;
+
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
+
+namespace GUI.DTO
+{
+    public class KatedraDTO:INotifyPropertyChanged
+    {
+
+        public int KatedraId { get; set; }
+
+        private int sifraKatedre;
+        public int SifraKatedre
+        {
+            get { return sifraKatedre; }
+            set
+            {
+                if (sifraKatedre != value)
+                    sifraKatedre = value;
+                OnPropertyChanged("SifraKatedre");
+            }
+
+        }
+
+
+        private string nazivKatedre;
+        public string NazivKatedre
+        {
+            get
+            {
+                return nazivKatedre;
+            }
+            set
+            {
+                if (nazivKatedre != value)
+                    nazivKatedre = value;
+                OnPropertyChanged("Naziv katedre");
+            }
+
+        }
+
+        private string sefKatedre;
+        public string SefKatedre
+        {
+            get { return sefKatedre; }
+            set
+            {
+                if (sefKatedre != value)
+                    sefKatedre = value;
+                OnPropertyChanged("Sef katedre");
+            }
+        }
+
+
+
+
+      
+
+
+        public Katedra ToKatedra()
+        {
+            return new Katedra(sifraKatedre,nazivKatedre, sefKatedre);
+        }
+
+        public KatedraDTO() { }
+
+        public KatedraDTO(Katedra katedra)
+        {
+            KatedraId = katedra.KatedraId;
+            sifraKatedre = katedra.SifraKatedre;
+            nazivKatedre = katedra.NazivKatedre;
+            sefKatedre = katedra.SefKatedre;
+
+        }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+}
