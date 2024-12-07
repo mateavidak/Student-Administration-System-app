@@ -9,8 +9,8 @@
 <DockPanel>
 
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="File">
-                <MenuItem Header="New" Click="New_Click" ></MenuItem>
+            <MenuItem Header="File"/>
+            <!--  <MenuItem Header="New" Click="New_Click" ></MenuItem>
                 <MenuItem Header="Save" Click="Save_Click"></MenuItem>
                 <MenuItem Header="Open" Click="Open_Click">
                     <MenuItem Header="Studenti" Click="Studenti_Click"></MenuItem>
@@ -28,8 +28,7 @@
 
             </MenuItem>
             <MenuItem Header="Help" Click="Help_Click"></MenuItem>
-
-
+-->
         </Menu>
         <!--
         <TabControl>
@@ -51,16 +50,32 @@
 -->
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
-                <Button Content="Dodaj" />
-                <Button Content="Izmeni" />
-                <Button Content="Obriši" />
+                <Button Name="Dodaj">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/add.png" Width="16" Height="16" />
+                    </StackPanel>
+                </Button>
+                <Button Name="Izmeni">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/edit.png" Width="25" Height="25" />
+                    </StackPanel>
+                </Button>
+                <Button Name="Obriši">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/delete.png" Width="20" Height="20" />
+                    </StackPanel>
+                </Button>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="440,0,0,0" 
+                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="490,0,0,0" 
                          VerticalAlignment="Top" />
                  
 
                     <!-- Dugme za pretragu-->
-                    <Button Content="Pretraži"/>
+                    <Button Name="PretražiDugme">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="Images/search.png" Width="25" Height="25" />
+                        </StackPanel>
+                    </Button>
                     <!--="SearchButton_Click" /> -->
                 </StackPanel>
             </ToolBar>
