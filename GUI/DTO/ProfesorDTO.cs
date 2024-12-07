@@ -3,10 +3,319 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using CLI.Model;
+using System.Text.RegularExpressions;
 
 namespace GUI.DTO
 {
-    internal class ProfesorDTO
+    public class ProfesorDTO : INotifyPropertyChanged
     {
+        public int ProfId {  get; set; }
+
+        private string prezime;
+
+        public string Prezime
+        {
+            get { return prezime; }
+
+            set
+            {
+                if (prezime != value)
+                {
+                    prezime = value;
+                    OnPropertyChanged("Prezime");
+                }
+            }
+        }
+
+        private string ime;
+        public string Ime
+        {
+
+            get { return ime; }
+            set
+            {
+                if (value != ime)
+                {
+                    ime = value;
+                    OnPropertyChanged("Ime");
+                }
+            }
+        }
+        private DateOnly datumRodjenja;
+     
+       
+        public DateOnly DatumRodjenja
+        {
+            get
+            {
+                return datumRodjenja;
+            }
+            set
+            {
+                if (value != datumRodjenja)
+                {
+                    datumRodjenja = value;
+                    OnPropertyChanged("DatumRodjenja");
+                }
+            }
+        }
+
+        private string telefon;
+        public string Telefon
+        {
+            get
+            {
+                return telefon;
+            }
+            set
+            {
+                if (value != telefon)
+                {
+                    telefon = value;
+                    OnPropertyChanged("Telefon");
+                }
+            }
+        }
+        private string email;
+        public string Email
+        {
+            get
+            {
+                return email;
+            }
+            set
+            {
+                if (email != value)
+                {
+                    email = value;
+                    OnPropertyChanged("Email");
+                }
+            }
+        }
+        private string brojLicneKarte;
+        public string BrojLicneKarte
+        {
+            get
+            {
+                return brojLicneKarte;
+            }
+            set
+            {
+                if (value != brojLicneKarte)
+                {
+                    brojLicneKarte = value;
+                    OnPropertyChanged("BrojLicneKarte");
+                }
+            }
+
+        }
+        private string zvanje;
+        public string Zvanje
+
+        {
+            get
+            {
+                return zvanje;
+
+            }
+            set
+            {
+                if (zvanje != value)
+                {
+                    zvanje = value;
+                    OnPropertyChanged("Zvanje");
+                }
+            }
+
+        }
+        private int godineStaza;
+
+        public int GodineStaza
+        {
+            get
+            {
+                return godineStaza;
+            }
+            set
+            {
+                if (godineStaza != value)
+                {
+                    godineStaza = value;
+                    OnPropertyChanged("GodineStaza");
+                }
+            }
+        }
+        private Adresa adresa;
+
+        public Adresa Adresa
+        {
+            get
+            {
+                return adresa;
+            }
+            set
+            {
+                if (adresa != value)
+                {
+                    adresa = value;
+                    OnPropertyChanged("Adresa");
+                }
+            }
+        }
+
+
+
+        public string Error => null;
+       
+
+        private Regex _TekstRegex = new Regex("[A - Za - z]+");
+
+        private Regex _TelefonIdRegex = new Regex("[0-9]+");
+
+        private Regex _EmailRegex = new Regex("^[a-zA-Z.]+[0-9]*@uns\\.ac\\.rs$");
+
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == "Prezime")
+                {
+                    if (string.IsNullOrEmpty(Prezime))
+                        return "Surname is required";
+
+                    Match match = _TekstRegex.Match(Prezime);
+                    if (!match.Success)
+                        return "Format not good. Try again";
+
+                }
+                else if (columnName == "Ime")
+                {
+                    if (string.IsNullOrEmpty(Ime))
+                        return "Name is required";
+
+                    Match match = _TekstRegex.Match(Ime);
+                    if (!match.Success)
+                        return "Format not good. Try again";
+
+
+                }
+
+                else if (columnName == "Datum rodjenja")
+                {
+                    if (string.IsNullOrEmpty(datumRodjenja.ToString()))
+                        return "Date is required ";
+
+
+
+
+                }
+                else if (columnName == "Telefon")
+                {
+
+                    if (string.IsNullOrEmpty(Telefon))
+                        return "Telephone is required";
+
+                    Match match = _TelefonIdRegex.Match(Telefon);
+                    if (!match.Success)
+                        return "Format not good. Try again";
+
+
+                }
+
+                else if (columnName == "Email")
+                {
+                    if (string.IsNullOrEmpty(Email))
+                        return "Email is required";
+                    Match match = _EmailRegex.Match(Email);
+                    if (!match.Success)
+                        return "Format not good. Try again";
+                }
+
+                else if (columnName == "Broj licne karte")
+                {
+                    if (string.IsNullOrEmpty(BrojLicneKarte))
+                        return "ID number is required";
+                    Match match = _TelefonIdRegex.Match(BrojLicneKarte);
+                    if (!match.Success)
+                        return "Format not good. Try again";
+                }
+
+                else if (columnName == "Zvanje")
+                {
+                    if (string.IsNullOrEmpty(Zvanje))
+                        return "Degree is required";
+                    Match match = _TekstRegex.Match(Zvanje);
+                    if (!match.Success)
+                        return "Format not good. Try again";
+                }
+
+                else if (columnName == "Godine staza")
+                {
+
+                    if (GodineStaza < 0)
+                        return "Work years must be non-negative ";
+
+
+                }
+
+                return null;
+            }
+
+        }
+
+
+        private readonly string[] _validatedProperties = { "Prezime", "Ime", "Datum rodjenja", "Adresa", "Telefon", "Email", "Broj licne karte", "Zvanje", "Godine staza" };
+
+        public bool IsValid
+        {
+            get
+            {
+                foreach (var property in _validatedProperties)
+                {
+                    if (this[property] != null)
+                    {
+
+                        return false;
+                    }
+                }
+                return true;
+
+            }
+        }
+
+
+        public Profesor ToProfesor()
+        {
+            return new Profesor(ProfId, prezime, ime, DateOnly.Parse(datumRodjenja), adresa, telefon, email, brojLicneKarte, zvanje, godineStaza);
+        }
+
+        public ProfesorDTO() { }
+
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public ProfesorDTO(Profesor profesor)
+        {
+            ProfId = profesor.ProfId;
+            prezime = profesor.Prezime;
+            ime = profesor.Ime;
+            datumRodjenja = profesor.DatumRodjenja.ToString();
+            adresa = profesor.Adresa;
+            telefon = profesor.Telefon;
+            email = profesor.Email;
+            brojLicneKarte = profesor.BrojLicneKarte;
+            zvanje = profesor.Zvanje;
+            godineStaza = profesor.GodineStaza;
+        }
+
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
 }
