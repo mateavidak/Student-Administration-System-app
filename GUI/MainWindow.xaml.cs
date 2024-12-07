@@ -25,19 +25,64 @@ namespace GUI
             InitializeComponent();
         }
 
-        private void Add_Click(object sender, RoutedEventArgs e)
+        private void New_Click(object sender, RoutedEventArgs e) //add, dodavanje
         {
             
         }
 
-        public void Update()
+        private void Save_Click() 
         {
 
         }
 
-        private void Delete_Click(object sender, RoutedEventArgs e)
+        private void Open_Click()
         {
 
         }
+
+        private void Studenti_Click()
+        {
+
+        }
+
+        private void Predmeti_Click()
+        {
+
+        }
+
+        private void Profesori_Click()
+        {
+
+        }
+
+        private void Katedre_Click()
+        {
+
+        }
+
+        private void Close_Click()
+        {
+
+        }
+
+        private void Edit_Click()
+        {
+
+        }
+
+        private void Delete_Click()
+        {
+
+        }
+
+        private void Help_Click()
+        {
+
+        }
+
+
+
+
+
     }
 }
