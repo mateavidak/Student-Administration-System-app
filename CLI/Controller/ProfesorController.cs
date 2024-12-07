@@ -27,6 +27,10 @@ namespace CLI.Controller
             _profesori.AddProfesor(profesor);
         }
 
+        public void Update(Profesor profesor)
+        {
+            _profesori.UpdateProfesor(profesor);
+        }
         public void Delete(int profId)
         {
             _profesori.RemoveProfesor(profId);
