@@ -1,0 +1,80 @@
+﻿<Window x:Class="GUI.View.UpdatePredmet"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        mc:Ignorable="d"
+        Title="UpdatePredmet" Height="450" Width="800">
+    
+    
+    <TabControl x:Name="TabControl_IzmenaProfesora">
+        <TabItem Header="Informacije" Margin="-2,-4,-2,0">
+
+
+
+            <Grid Margin="30,0,10,0">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+
+                </Grid.RowDefinitions>
+
+
+                <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Sifra predmeta"></Label>
+                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"  Content="Naziv predmeta"></Label>
+                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Semestar"></Label>
+                <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Godina izvodjenja"></Label>
+                <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Content="Predmetni profesor"></Label>
+                <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Content="Espb"></Label>
+
+
+                <TextBox Grid.Row="0" Grid.Column="1"
+                Text="{Binding Path=Predmet.SifraPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Margin="6,10,10,10">
+                </TextBox>
+
+                <TextBox Grid.Row="1" Grid.Column="1"
+                Text="{Binding Path=Predmet.NazivPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Margin="6,10,10,10">
+                </TextBox>
+
+                <ComboBox Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar, UpdateSourceTrigger=PropertyChanged}" Margin="6,5,10,20">
+                </ComboBox>
+
+                <TextBox Grid.Row="3" Grid.Column="1"
+                Text="{Binding Path=Predmet.GodinaIzvodjenja,  ValidatesOnDataErrors=True}"
+                Margin="6,10,10,10">
+                </TextBox>
+
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="TextBoxPredmetniProf"
+                Text="{Binding Path=Predmet.PredmetniProf, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Margin="6,10,90,10">
+
+                </TextBox>
+
+
+                <TextBox Grid.Row="5" Grid.Column="1"
+                Text="{Binding Path=Predmet.Espb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Margin="6,10,10,10">
+                </TextBox>
+
+                <Button Grid.Row="6" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Sacuvaj</Button>
+                <Button Grid.Row="6" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="37,13,0,8" Grid.Column="1">Ponisti</Button>
+
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

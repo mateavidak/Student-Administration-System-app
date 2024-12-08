@@ -37,6 +37,8 @@ namespace GUI.View
 
         }
 
+        public List<string> Zvanja { get; set; } = new List<string> { "Redovan", "Vanredan" }; //za realizaciju comboboxa
+
         private void Add_Click(object sender, RoutedEventArgs e)
         {
             if (Profesor.IsValid)
@@ -59,6 +61,11 @@ namespace GUI.View
         private void Update_Click(object sender, RoutedEventArgs e)
         {
             profesorController.Update(Profesor.ToProfesor());
+            Close();
+        }
+
+        public void Cancel_Click(object sender, RoutedEventArgs e)
+        {
             Close();
         }
     }

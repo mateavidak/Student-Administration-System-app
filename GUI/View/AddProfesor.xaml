@@ -78,17 +78,24 @@
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
-        <TextBox Grid.Row="7" Grid.Column="1"
+        <!--<TextBox Grid.Row="7" Grid.Column="1"
           Text="{Binding Path=Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
-        </TextBox>
+        </TextBox> -->
+
+        <ComboBox Grid.Row="7" Grid.Column="2" ItemsSource="{Binding Zvanja}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
+        </ComboBox>
+
         <TextBox Grid.Row="8" Grid.Column="1"
           Text="{Binding Path=Profesor.GodineStaza, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
-        <Button Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Add_Click">Add</Button>
+
+
+        <Button Grid.Row="9" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
+        <Button Grid.Row="9" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>
     </Grid>
 </Window>
 

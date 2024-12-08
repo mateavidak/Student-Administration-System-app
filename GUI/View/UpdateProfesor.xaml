@@ -44,7 +44,7 @@
                     </Grid.RowDefinitions>
 
 
-                    <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"  Content="Ime" Margin="0,0,0,41" Grid.RowSpan="2"></Label>
+                    <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"  Content="Ime" Margin="0,0,0,2" Grid.RowSpan="2"></Label>
                     <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Content="Prezime" Margin="0,0,0,40" Grid.RowSpan="2"></Label>
                     <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="Datum rodjenja"></Label>
                     <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="Adresa" Margin="0,40,0,0" Grid.RowSpan="2"></Label>
@@ -53,45 +53,35 @@
                     <Label Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Content="Broj licne karte" Margin="0,0,0,40" Grid.RowSpan="2"></Label>
                     <Label Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Content="Zvanje"></Label>
                     <Label Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Content="Godine staza" Margin="0,40,0,0" Grid.RowSpan="2"></Label>
-                    <Button Content="Edit" HorizontalAlignment="Left" Margin="48,0,0,0" Grid.Row="9" VerticalAlignment="Center" Height="22"  Click="SaveChanges_Click" RenderTransformOrigin="0.5,0.5" Width="60" Grid.ColumnSpan="2" Grid.Column="1">
-                        <Button.RenderTransform>
-                            <TransformGroup>
-                                <ScaleTransform/>
-                                <SkewTransform/>
-                                <RotateTransform Angle="0.129"/>
-                                <TranslateTransform/>
-                            </TransformGroup>
-                        </Button.RenderTransform>
-                    </Button>
 
                     <TextBox Grid.Row="0" Grid.Column="1"
-     Text="{Binding Path=Profesor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-     Margin="6,10,10,10">
+                    Text="{Binding Path=Profesor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,10,10,10">
                     </TextBox>
 
                     <TextBox Grid.Row="1" Grid.Column="1"
-     Text="{Binding Path=Profesor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-     Margin="6,10,10,10">
+                    Text="{Binding Path=Profesor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,10,10,10">
                     </TextBox>
 
                     <TextBox Grid.Row="2" Grid.Column="1"
-     Text="{Binding Path=Profesor.DatumRodjenja, ValidatesOnDataErrors=True}"
-     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-     Margin="6,10,10,10">
+                    Text="{Binding Path=Profesor.DatumRodjenja, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,10,10,10">
                     </TextBox>
 
                     <TextBox Grid.Row="3" Grid.Column="1"
-     Text="{Binding Path=Profesor.AdresaStanovanja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-     Margin="6,10,10,10">
+                    Text="{Binding Path=Profesor.AdresaStanovanja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,10,10,10">
                     </TextBox>
 
                     <TextBox Grid.Row="4" Grid.Column="1"
-     Text="{Binding Path=Profesor.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-     Margin="6,10,10,10">
+                    Text="{Binding Path=Profesor.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,10,10,10">
                     </TextBox>
 
                     <TextBox Grid.Row="5" Grid.Column="1"
@@ -106,20 +96,24 @@
                          Margin="6,10,10,10">
                     </TextBox>
 
-                    <TextBox Grid.Row="7" Grid.Column="2"
+                    <!--
+                <TextBox Grid.Row="7" Grid.Column="2"
                      Text="{Binding Path=Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                         Margin="6,10,10,10">
-                    </TextBox>
+                    </TextBox> -->
 
-                    <!-- <ComboBox Grid.Row="7" Grid.Column="1" ItemsSource="{Binding Zvanja}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="6,10,9,10">
-                    </ComboBox>-->
+                    <ComboBox Grid.Row="7" Grid.Column="1" ItemsSource="{Binding Zvanja}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="6,10,9,10">
+                    </ComboBox>
 
                     <TextBox Grid.Row="8" Grid.Column="1"
-     Text="{Binding Path=Profesor.GodineStaza, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-     Margin="6,10,10,10">
+                    Text="{Binding Path=Profesor.GodineStaza, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,10,10,10">
                     </TextBox>
+
+                    <Button Grid.Row="9" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Sacuvaj</Button>
+                    <Button Grid.Row="9" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="37,13,0,8" Grid.Column="1">Ponisti</Button>
 
                 </Grid>
             </TabItem>

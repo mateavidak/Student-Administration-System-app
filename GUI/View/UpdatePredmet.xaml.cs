@@ -1,0 +1,70 @@
+﻿using CLI.Controller;
+using GUI.DTO;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+using CLI.Observer;
+
+using CLI.Model;
+using CLI.DAO;
+using GUI.View;
+using System.Diagnostics;
+using System.Collections.ObjectModel;
+
+
+namespace GUI.View
+{
+    /// <summary>
+    /// Interaction logic for UpdatePredmet.xaml
+    /// </summary>
+    public partial class UpdatePredmet : Window, INotifyPropertyChanged
+    {
+
+        public List<string> Semestri { get; set; } = new List<string> { "Letnji", "Zimski" };
+
+        public PredmetDTO Predmet { get; set; }
+        private PredmetController predmetController;
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected virtual void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+
+
+
+        public UpdatePredmet(PredmetDTO selectedPredmet)
+        {
+            InitializeComponent();
+            DataContext = this;
+            Predmet = selectedPredmet;
+            predmetController = new PredmetController();
+           
+        }
+
+        private void SaveChanges_Click(object sender, RoutedEventArgs e)
+        {
+            predmetController.Update(Predmet.ToPredmet());
+
+            Close();
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+    }
+}
