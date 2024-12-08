@@ -125,11 +125,7 @@ namespace GUI
                 ViewModel.CurrentTab = selectedTab.Header.ToString();
             }
         }
-        private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje
-        {
-
-        }
-
+       
         private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje za NEWW
         {
             

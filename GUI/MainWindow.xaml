@@ -45,8 +45,8 @@
                     <MenuItem Header="Profesor" ></MenuItem>
                     <MenuItem Header="Predmet" ></MenuItem>
                 </MenuItem>
-                <MenuItem Header=" Delete" Click="Delete_Click">
-                    
+                <MenuItem Header=" Delete">
+
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="Help">
