@@ -54,15 +54,11 @@ namespace GUI.View
         }
 
 
-        private void Delete_Click(object sender, RoutedEventArgs e)
-        {
-            studentController.Delete(Student.Id);
-            Close();
-        }
+       
 
-        private void Update_Click(object sender, RoutedEventArgs e)
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
         {
-            studentController.Update(Student.ToStudent());
             Close();
         }
 

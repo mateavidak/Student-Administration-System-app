@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using CLI.Model;
+using CLI.Observer;
 using CLI.Storage;
 
 namespace CLI.DAO
@@ -14,11 +15,15 @@ namespace CLI.DAO
         private readonly List<Student> _studenti;
         private readonly Storage<Student> _storage;
 
+        public Subject StudentSubject;
 
         public StudentDAO()
         {
             _storage = new Storage<Student>("student.txt");
             _studenti = _storage.Load();
+
+            StudentSubject = new Subject();
+
         }
 
         private int GenerateId()
@@ -32,6 +37,8 @@ namespace CLI.DAO
             student.StudentId = GenerateId();
             _studenti.Add(student);
             _storage.Save(_studenti);
+            StudentSubject.NotifyObservers();
+
             return student;
         }
 
@@ -56,6 +63,8 @@ namespace CLI.DAO
             
 
             _storage.Save(_studenti);
+            StudentSubject.NotifyObservers();
+
             return oldStudent;
 
         }
@@ -67,6 +76,8 @@ namespace CLI.DAO
 
             _studenti.Remove(student);
             _storage.Save(_studenti);
+            StudentSubject.NotifyObservers();
+
             return student;
         }
 
@@ -78,6 +89,12 @@ namespace CLI.DAO
         public List<Student> GetAllStudent()
         {
             return _studenti;
+        }
+
+
+        public void Save()
+        {
+            _storage.Save(_studenti);
         }
     }
 }

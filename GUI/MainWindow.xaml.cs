@@ -26,17 +26,22 @@ namespace GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window,IObserver
     {
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
         public ObservableCollection<StudentDTO> Studenti { get; set; }
+        public ObservableCollection<PredmetDTO> Predemti { get; set; }
 
-        public ProfesorDTO SelectedProfesor { get; set; }
-        public StudentDTO SelectedStudent { get; set; }
+        public ProfesorDTO? SelectedProfesor { get; set; }
+        public StudentDTO?SelectedStudent { get; set; }
+
+        public PredmetDTO? SelectedPredmet { get; set; }
 
         private ProfesorController ProfesorController { get; set; }
         private StudentController StudentController { get; set; }
+        private PredmetController PredmetController { get; set; }
 
+        private StudentDAO studentDao { get; set; }
 
 
         public MainWindow()
@@ -45,76 +50,72 @@ namespace GUI
             DataContext = this;
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
-            ProfesorController=new ProfesorController();
-            StudentController = new StudentController();
+            //ProfesorController=new ProfesorController();
+            //StudentController = new StudentController();
+           // studentDao = new StudentDAO();
+           // studentDao.StudentSubject.Subscribe(this);
+           Update();
         }
 
-        private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje
+        public void Update()
         {
-            ;
+
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje za NEWW
+        {
+            
             if (TabControl.Name == "ProfesoriDataGrid")
             {
                 AddProfesor addProfessorWindow = new AddProfesor(ProfesorController);
-                addProfessorWindow.ShowDialog();
+                addProfessorWindow.Show();
             }
             else if (TabControl.Name == "StudentiDataGrid")
             {
                 AddStudent addStudent = new AddStudent(StudentController);
-                addStudent.ShowDialog();
+                addStudent.Show();
+            }else if (TabControl.Name =="PredmetiDataGrid")
+            {
+                AddPredmet addPredmet = new AddPredmet(PredmetController);
+                addPredmet.Show();
             }
             
 
         }
 
-        private void Save_Click() 
+
+        private void Save_Click(object sender, RoutedEventArgs e) 
         {
+            StudentController.Save();
+           // ProfesorController.Save();
+           // PredmetController.Save();
 
         }
 
-        private void Open_Click()
-        {
 
-        }
 
-        private void Studenti_Click()
-        {
+     
 
-        }
+   
 
-        private void Predmeti_Click()
-        {
+     
 
-        }
-
-        private void Profesori_Click()
-        {
-
-        }
-
-        private void Katedre_Click()
-        {
-
-        }
+       
+       
 
         private void Close_Click()
         {
 
         }
 
-        private void Edit_Click()
-        {
-
-        }
+   
 
         private void Delete_Click()
         {
 
         }
 
-        private void Help_Click()
-        {
-
-        }
+       
 
        
 

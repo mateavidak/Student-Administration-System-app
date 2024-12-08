@@ -40,8 +40,20 @@ namespace CLI.Controller
         }
         //studentsubject i za id mzd
 
+        public void Subscribe(IObserver observer)
+        {
+            {
+                _students.StudentSubject.Subscribe(observer);
+            }
+        }
 
-        
+
+        public void Save()
+        {
+            _students.Save();
+        }
+
+
 
     }
 }
