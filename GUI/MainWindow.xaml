@@ -6,11 +6,50 @@
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
         Title="Studentska služba" Height="450" Width="800">
-<DockPanel>
+    <DockPanel>
 
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="File"/>
-            <!--  <MenuItem Header="New" Click="New_Click" ></MenuItem>
+            <MenuItem Header="File">
+                <MenuItem Header ="New">
+                   
+                    <MenuItem Header="Student" ></MenuItem>
+                    <MenuItem Header="Profesor" ></MenuItem>
+                    <MenuItem Header="Predmet" ></MenuItem>
+                </MenuItem>
+                <MenuItem Header="Save"></MenuItem>
+                <MenuItem Header="Open">
+                    <MenuItem Header="Student"></MenuItem>
+                    <MenuItem Header="Profesor"></MenuItem>
+                    <MenuItem Header="Predmet"></MenuItem>
+                    <MenuItem Header="Katedre"></MenuItem>
+                    <MenuItem Header="Close"></MenuItem>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem Header="Update">
+                    
+                    <MenuItem Header="Student" ></MenuItem>
+                    <MenuItem Header="Profesor" ></MenuItem>
+                    <MenuItem Header="Predmet" ></MenuItem>
+                </MenuItem>
+                <MenuItem Header=" Delete">
+                    <MenuItem Header="Student" ></MenuItem>
+                    <MenuItem Header="Profesor"></MenuItem>
+                    <MenuItem Header="Predmet"></MenuItem>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About"></MenuItem>
+            </MenuItem>
+           
+        </Menu>
+
+        <!--
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="New" Click="Add_Click"></MenuItem>
+            </MenuItem>
+             <MenuItem Header="New" Click="New_Click" ></MenuItem>
                 <MenuItem Header="Save" Click="Save_Click"></MenuItem>
                 <MenuItem Header="Open" Click="Open_Click">
                     <MenuItem Header="Studenti" Click="Studenti_Click"></MenuItem>
@@ -28,26 +67,84 @@
 
             </MenuItem>
             <MenuItem Header="Help" Click="Help_Click"></MenuItem>
+
 -->
-        </Menu>
-        <!--
-        <TabControl>
-            <TabItem Header="Bar">
+
+
+
+
+        <TabControl x:Name="TabControl"  Margin="0,30,0,0" >
+            <TabItem Header="Profesori">
                 <DataGrid Height="350"
-                  AutoGenerateColumns="False"
-                  x:Name="VehiclesDataGrid"
-                  ItemsSource="{Binding Vehicles, UpdateSourceTrigger=PropertyChanged}"
-                  SelectedItem="{Binding SelectedVehicle, UpdateSourceTrigger=PropertyChanged}"
-                  SelectionMode="Single" IsReadOnly="True">
+           AutoGenerateColumns ="False"
+           x:Name="ProfesoriDataGrid"
+           ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
+           SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
+           SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Studenti" Binding="{Binding Student}"/>
-                        <DataGridTextColumn Header="Profesori" Binding="{Binding Profesor}"/>
-                        <DataGridTextColumn Header="Predmeti" Binding="{Binding Predmet}"/>
+
+                        <DataGridTextColumn Header="Ime" Width="100" Binding="{Binding Ime}"/>
+                        <DataGridTextColumn Header="Prezime" Width="100" Binding="{Binding Prezime}"/>
+                        <DataGridTextColumn Header="Zvanje" Width="100" Binding="{Binding Zvanje}"/>
+                        <DataGridTextColumn Header="Email"  Width="280" Binding="{Binding EmailAdresa}"/>
+
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
+
+            <TabItem Header="Predmeti">
+                <DataGrid Height="350"
+AutoGenerateColumns ="False"
+x:Name="PredmetiDataGrid"
+ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
+SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Sifra_predmeta" Binding="{Binding SifraPredmeta}"/>
+                        <DataGridTextColumn Header="Naziv_predmeta" Width="140" Binding="{Binding NazivPredmeta}"/>
+                        <DataGridTextColumn Header="Espb" Binding="{Binding Espb}"/>
+                        <DataGridTextColumn Header="Godina izvodjenja" Binding="{Binding GodinaIzvodjenja}"/>
+                        <DataGridTextColumn Header="Semestar" Width="215" Binding="{Binding Semestar}"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Studenti">
+                <DataGrid Height="350"
+     AutoGenerateColumns ="False"
+     x:Name="StudentiDataGrid"
+     ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
+     SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+     SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Indeks" Binding="{Binding BrojIndeksa}"/>
+                        <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
+                        <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodStudija}"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+                        <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding Prosek}"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Katedre">
+                <DataGrid Height="350"
+             AutoGenerateColumns ="False"
+             x:Name="KatedreDataGrid"
+             ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
+             SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
+             SelectionMode="Single" IsReadOnly="True" Margin="150,0,189,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID_katedre" Width="*" Binding="{Binding KatedraId}"/>
+                        <DataGridTextColumn Header="Naziv katedre" Width="*" Binding="{Binding NazivKatedre}"/>
+                        <DataGridTextColumn Header="Sef katedre" Width="*" Binding="{Binding  SefKatedre}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
         </TabControl>
--->
+
+
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar>
                 <Button Name="Dodaj">

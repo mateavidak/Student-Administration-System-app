@@ -25,8 +25,9 @@ namespace GUI
             InitializeComponent();
         }
 
-        private void New_Click(object sender, RoutedEventArgs e) //add, dodavanje
+        private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje
         {
+            
             
         }
 
@@ -80,7 +81,7 @@ namespace GUI
 
         }
 
-
+       
 
 
 
