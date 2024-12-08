@@ -88,7 +88,7 @@ namespace GUI
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window,IObserver
     {
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
         public ObservableCollection<StudentDTO> Studenti { get; set; }
@@ -121,6 +121,20 @@ namespace GUI
             PredmetController=new PredmetController();  
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
+
+
+            StudentController.Subscribe(this);
+            ProfesorController.Subscribe(this);
+            //za predmet
+
+            Update();
+
+
+        }
+
+        public void Update()
+        {
+
         }
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -160,34 +174,121 @@ namespace GUI
         private void Save_Click(object sender, RoutedEventArgs e) 
         {
             StudentController.Save();
-           // ProfesorController.Save();
+            ProfesorController.Save();
            // PredmetController.Save();
 
         }
 
 
 
-     
+        //open
 
-   
-
-     
-
-       
-       
-
-        private void Close_Click()
+        private void Close_Click(object sender, RoutedEventArgs e)
         {
-
+            Close();
         }
 
    
+        //update
+        private void Delete_Click(object sender, RoutedEventArgs e)
 
-        private void Delete_Click()
         {
 
+            if (TabControl.SelectedItem is TabItem selectedTab)
+            {
+
+               if (selectedTab.Header.ToString() == "Profesori")
+                {
+                    if (SelectedProfesor == null)
+                    {
+
+                            MessageBox.Show("Izaberite profesora kojeg cete da obrisete!");
+                   
+                    }
+                    else
+                    {
+                        string messageprof = "";
+                        string title = "";
+                   
+                        MessageBoxResult result =
+                         MessageBox.Show(messageprof, title,
+               MessageBoxButton.OKCancel);
+
+                        if (result == MessageBoxResult.OK)
+                        {
+
+                            ProfesorController.Delete(SelectedProfesor.ProfId);
+                        }
+
+                        else
+                        { }
+
+                    }
+                }
+                else if (selectedTab.Header.ToString() == "Studenti")
+                {
+                    if (SelectedStudent == null)
+                    {
+                       
+                            MessageBox.Show("Izaberite studenta kojeg cete da obrisete!");
+                        
+                    }
+
+                    else
+                    {
+                        string message = "";
+                        string title = "";
+                        
+                            message = "Da li ste sigurni da zelite da obrisete studenta?";
+                            title = "Brisanje studenta";
+                    
+                        MessageBoxResult result =
+                             MessageBox.Show(message, title,
+                   MessageBoxButton.OKCancel);
+
+                        if (result == MessageBoxResult.OK)
+                        {
+                            StudentController.Delete(SelectedStudent.Id);
+                        }
+
+                    }
+                }
+
+                else if (selectedTab.Header.ToString() == "Predmeti")
+
+                    {
+                        if (SelectedPredmet == null)
+                    {
+                      
+                            MessageBox.Show("Izaberite predmet koji cete da obrisete!");
+                       
+                    }
+                    else
+                    {
+                        string message = "";
+                        string title = "";
+                       
+                            message = "Da li ste sigurni da zelite da obrisete predmet?";
+                            title = "Brisanje predmeta";
+                      
+
+                        MessageBoxResult result =
+                         MessageBox.Show(message, title,
+               MessageBoxButton.OKCancel);
+
+                        if (result == MessageBoxResult.OK)
+                        {
+                            PredmetController.Delete(SelectedPredmet.PredmetId);
+                        }
+
+                        else
+                        { }
+                    }
+                }
+            }
         }
 
+        //za about
        
 
        

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using CLI.Model;
 using CLI.Storage;
+using CLI.Observer;
 
 
 namespace CLI.DAO
@@ -16,10 +17,13 @@ namespace CLI.DAO
         private readonly List<Profesor> _profesori;
         private readonly Storage<Profesor> _storage;
 
+        public Subject ProfesorSubject;
+
         public ProfesorDAO()
         {
             _storage = new Storage<Profesor>("profesori.txt");
             _profesori = _storage.Load();
+            ProfesorSubject = new Subject();
         }
 
         private int GenerateId()
@@ -33,6 +37,7 @@ namespace CLI.DAO
             profesor.ProfId = GenerateId();
             _profesori.Add(profesor);
             _storage.Save(_profesori);
+            ProfesorSubject.NotifyObservers();
             return profesor;
         }
 
@@ -54,6 +59,8 @@ namespace CLI.DAO
             stariProfesor.PredmetiPredaje = profesor.PredmetiPredaje;
 
             _storage.Save(_profesori);
+            ProfesorSubject.NotifyObservers();
+
             return stariProfesor;
         }
 
@@ -64,6 +71,8 @@ namespace CLI.DAO
 
             _profesori.Remove(profesor);
             _storage.Save(_profesori);
+            ProfesorSubject.NotifyObservers();
+
             return profesor;
         }
 
@@ -75,6 +84,11 @@ namespace CLI.DAO
         public List<Profesor> DobaviSveProfesore()
         {
             return _profesori;
+        }
+
+        public void Save()
+        {
+            _storage.Save(_profesori);
         }
     }
 }

@@ -43,7 +43,6 @@
                     <MenuItem Header="Profesor"></MenuItem>
                     <MenuItem Header="Predmet"></MenuItem>
                     <MenuItem Header="Katedre"></MenuItem>
-                    <MenuItem Header="Close"></MenuItem>
                 </MenuItem>
 
                 <MenuItem Header="Close">

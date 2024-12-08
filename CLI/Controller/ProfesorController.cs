@@ -35,5 +35,18 @@ namespace CLI.Controller
         {
             _profesori.RemoveProfesor(profId);
         }
+
+        public void Subscribe(IObserver observer)
+        {
+            {
+                _profesori.ProfesorSubject.Subscribe(observer);
+            }
+        }
+
+
+        public void Save()
+        {
+            _profesori.Save();
+        }
     }
 }
