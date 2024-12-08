@@ -6,13 +6,50 @@
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
         Title="Studentska služba" Height="450" Width="800">
-<DockPanel>
+    <DockPanel>
 
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header ="New">
+                   
+                    <MenuItem Header="Student" ></MenuItem>
+                    <MenuItem Header="Profesor" ></MenuItem>
+                    <MenuItem Header="Predmet" ></MenuItem>
+                </MenuItem>
+                <MenuItem Header="Save"></MenuItem>
+                <MenuItem Header="Open">
+                    <MenuItem Header="Student"></MenuItem>
+                    <MenuItem Header="Profesor"></MenuItem>
+                    <MenuItem Header="Predmet"></MenuItem>
+                    <MenuItem Header="Katedre"></MenuItem>
+                    <MenuItem Header="Close"></MenuItem>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Edit">
+                <MenuItem Header="Update">
+                    
+                    <MenuItem Header="Student" ></MenuItem>
+                    <MenuItem Header="Profesor" ></MenuItem>
+                    <MenuItem Header="Predmet" ></MenuItem>
+                </MenuItem>
+                <MenuItem Header=" Delete">
+                    <MenuItem Header="Student" ></MenuItem>
+                    <MenuItem Header="Profesor"></MenuItem>
+                    <MenuItem Header="Predmet"></MenuItem>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About"></MenuItem>
+            </MenuItem>
+           
+        </Menu>
+
+        <!--
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="File">
                 <MenuItem Header="New" Click="Add_Click"></MenuItem>
             </MenuItem>
-            <!--  <MenuItem Header="New" Click="New_Click" ></MenuItem>
+             <MenuItem Header="New" Click="New_Click" ></MenuItem>
                 <MenuItem Header="Save" Click="Save_Click"></MenuItem>
                 <MenuItem Header="Open" Click="Open_Click">
                     <MenuItem Header="Studenti" Click="Studenti_Click"></MenuItem>
@@ -30,8 +67,7 @@
 
             </MenuItem>
             <MenuItem Header="Help" Click="Help_Click"></MenuItem>
--->
-        </Menu>
+        </Menu> -->
         <!--
         <TabControl>
             <TabItem Header="Bar">
