@@ -47,42 +47,42 @@
 
 
         <TextBox Grid.Row="0" Grid.Column="1"
-                 Text="{Binding Path=Student.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Text="{Binding Student.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="1" Grid.Column="1"
-                 Text="{Binding Path=Student.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Text="{Binding Student.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="2" Grid.Column="1"
-         Text="{Binding Path=Student.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="3" Grid.Column="1"
-         Text="{Binding Path=Student.Adresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.Adresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="4" Grid.Column="1"
-         Text="{Binding Path=Student.KontakTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.KontakTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="5" Grid.Column="1"
-         Text="{Binding Path=Student.EmailAdresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.EmailAdresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="6" Grid.Column="1"
-         Text="{Binding Path=Student.Indeks, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.Indeks, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="7" Grid.Column="1"
-         Text="{Binding Path=Student.TrenutnaGodinaStudija, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.TrenutnaGodinaStudija, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
@@ -93,7 +93,7 @@
          Margin="0 0 0 20">
         </TextBox>-->
         <ComboBox Height="25" Grid.Row="8" Grid.Column="1" 
-                  ItemsSource="{Binding Status}" SelectedItem="{Binding Student.Status, UpdateSourceTrigger=PropertyChanged}"
+                   SelectedItem="{Binding Student.Status, UpdateSourceTrigger=PropertyChanged}"
                   Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
         </ComboBox>
 

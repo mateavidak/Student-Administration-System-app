@@ -92,7 +92,7 @@ namespace GUI
     {
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
         public ObservableCollection<StudentDTO> Studenti { get; set; }
-        public ObservableCollection<PredmetDTO> Predemti { get; set; }
+        public ObservableCollection<PredmetDTO> Predmeti { get; set; }
 
         public ProfesorDTO? SelectedProfesor { get; set; }
         public StudentDTO?SelectedStudent { get; set; }
@@ -111,10 +111,14 @@ namespace GUI
         {
             InitializeComponent();
             DataContext = this;
+
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
-            // ProfesorController=new ProfesorController();
-            //StudentController = new StudentController();
+            Predmeti = new ObservableCollection<PredmetDTO>();
+
+            ProfesorController=new ProfesorController();
+            StudentController = new StudentController();
+            PredmetController=new PredmetController();  
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
         }
@@ -128,22 +132,27 @@ namespace GUI
        
         private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje za NEWW
         {
-            
-            if (TabControl.Name == "ProfesoriDataGrid")
+            if (TabControl.SelectedItem is TabItem selectedTab)
             {
-                AddProfesor addProfessorWindow = new AddProfesor(ProfesorController);
-                addProfessorWindow.Show();
+                // U zavisnosti od selektovanog taba, otvori odgovarajući prozor
+                if (selectedTab.Header.ToString() == "Studenti")
+                {
+                    AddStudent addStudentWindow = new AddStudent(StudentController);
+                    addStudentWindow.Show();
+                }
+                else if (selectedTab.Header.ToString() == "Profesori")
+                {
+                    AddProfesor addProfesorWindow = new AddProfesor(ProfesorController);
+                    addProfesorWindow.Show();   
+                }
+                else if (selectedTab.Header.ToString() == "Predmeti")
+                {
+                    AddPredmet addPredmetWindow = new AddPredmet(PredmetController);
+                    addPredmetWindow.Show();    
+
+                }
             }
-            else if (TabControl.Name == "StudentiDataGrid")
-            {
-                AddStudent addStudent = new AddStudent(StudentController);
-                addStudent.Show();
-            }else if (TabControl.Name =="PredmetiDataGrid")
-            {
-                AddPredmet addPredmet = new AddPredmet(PredmetController);
-                addPredmet.Show();
-            }
-            
+
 
         }
 
