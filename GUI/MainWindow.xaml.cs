@@ -19,6 +19,10 @@ using CLI.Observer;
 using GUI.DTO;
 using CLI.Model;
 using CLI.DAO;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Windows.Threading;
+using System.ComponentModel;
 
 
 namespace GUI
@@ -26,7 +30,65 @@ namespace GUI
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window,IObserver
+    
+    public class MainViewModel : INotifyPropertyChanged
+    {
+        private string _currentTime;
+        private DispatcherTimer _timer;
+
+        public string CurrentTime
+        {
+            get => _currentTime;
+            set
+            {
+                _currentTime = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string _currentTab;
+
+        public string CurrentTab
+        {
+            get => _currentTab;
+            set
+            {
+                if (_currentTab != value)
+                {
+                    _currentTab = $"|   Trenutni tab -> {value}";
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public MainViewModel()
+        {
+            // Inicijalizacija tajmera
+            _timer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromSeconds(1)
+            };
+            _timer.Tick += Timer_Tick;
+            _timer.Start();
+
+            // Postavi inicijalno vreme
+            CurrentTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
+            CurrentTab = "Profesori"; // Pretpostavimo da je inicijalni tab "Profesori"
+        }
+
+        private void Timer_Tick(object sender, EventArgs e)
+        {
+            CurrentTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+    }
+    public partial class MainWindow : Window
     {
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
         public ObservableCollection<StudentDTO> Studenti { get; set; }
@@ -41,6 +103,7 @@ namespace GUI
         private StudentController StudentController { get; set; }
         private PredmetController PredmetController { get; set; }
 
+        public MainViewModel ViewModel { get; }
         private StudentDAO studentDao { get; set; }
 
 
@@ -50,14 +113,19 @@ namespace GUI
             DataContext = this;
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
-            //ProfesorController=new ProfesorController();
+            // ProfesorController=new ProfesorController();
             //StudentController = new StudentController();
-           // studentDao = new StudentDAO();
-           // studentDao.StudentSubject.Subscribe(this);
-           Update();
+            ViewModel = new MainViewModel();
+            DataContext = ViewModel;
         }
-
-        public void Update()
+        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (TabControl.SelectedItem is TabItem selectedTab)
+            {
+                ViewModel.CurrentTab = selectedTab.Header.ToString();
+            }
+        }
+        private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje
         {
 
         }
