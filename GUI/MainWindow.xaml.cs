@@ -1,5 +1,8 @@
-﻿using System;
+﻿using CLI.Controller;
+using GUI.View;
+using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,6 +15,11 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using CLI.Observer;
+using GUI.DTO;
+using CLI.Model;
+using CLI.DAO;
+
 
 namespace GUI
 {
@@ -20,15 +28,42 @@ namespace GUI
     /// </summary>
     public partial class MainWindow : Window
     {
+        public ObservableCollection<ProfesorDTO> Profesori { get; set; }
+        public ObservableCollection<StudentDTO> Studenti { get; set; }
+
+        public ProfesorDTO SelectedProfesor { get; set; }
+        public StudentDTO SelectedStudent { get; set; }
+
+        private ProfesorController ProfesorController { get; set; }
+        private StudentController StudentController { get; set; }
+
+
+
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = this;
+            Profesori = new ObservableCollection<ProfesorDTO>();
+            Studenti = new ObservableCollection<StudentDTO>();
+            ProfesorController=new ProfesorController();
+            StudentController = new StudentController();
         }
 
         private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje
         {
+            ;
+            if (TabControl.Name == "ProfesoriDataGrid")
+            {
+                AddProfesor addProfessorWindow = new AddProfesor(ProfesorController);
+                addProfessorWindow.ShowDialog();
+            }
+            else if (TabControl.Name == "StudentiDataGrid")
+            {
+                AddStudent addStudent = new AddStudent(StudentController);
+                addStudent.ShowDialog();
+            }
             
-            
+
         }
 
         private void Save_Click() 

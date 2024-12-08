@@ -10,11 +10,12 @@
 
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="File">
-                <MenuItem Header ="New">
-                   
+                <MenuItem Header ="New" Click="Add_Click">
+                   <!--
                     <MenuItem Header="Student" ></MenuItem>
                     <MenuItem Header="Profesor" ></MenuItem>
                     <MenuItem Header="Predmet" ></MenuItem>
+                    -->
                 </MenuItem>
                 <MenuItem Header="Save"></MenuItem>
                 <MenuItem Header="Open">
