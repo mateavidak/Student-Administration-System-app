@@ -5,13 +5,25 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="Studentska služba" Height="450" Width="800">
-    <DockPanel>
+        Title="Studentska služba" Height="556" Width="888">
+   <!-- <DockPanel> -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Za Menu, visina se automatski prilagođava sadržaju -->
+            <RowDefinition Height="Auto"/>
+            <!-- Za ToolBar -->
+            <RowDefinition Height="*"/>
+            <!-- Za TabControl, zauzima sav preostali prostor -->
+            <RowDefinition Height="Auto"/>
+            <!-- Za StatusBar, visina se automatski prilagođava sadržaju -->
+        </Grid.RowDefinitions>
 
-        <Menu DockPanel.Dock="Top">
+        <Menu Grid.Row="0">
+            <!-- <Menu DockPanel.Dock="Top"> -->
             <MenuItem Header="File">
                 <MenuItem Header ="New" Click="Add_Click">
-                   <!--
+                    <!--
                     <MenuItem Header="Student" ></MenuItem>
                     <MenuItem Header="Profesor" ></MenuItem>
                     <MenuItem Header="Predmet" ></MenuItem>
@@ -28,7 +40,7 @@
             </MenuItem>
             <MenuItem Header="Edit">
                 <MenuItem Header="Update">
-                    
+
                     <MenuItem Header="Student" ></MenuItem>
                     <MenuItem Header="Profesor" ></MenuItem>
                     <MenuItem Header="Predmet" ></MenuItem>
@@ -42,7 +54,7 @@
             <MenuItem Header="Help">
                 <MenuItem Header="About"></MenuItem>
             </MenuItem>
-           
+
         </Menu>
 
         <!--
@@ -72,17 +84,50 @@
 
 -->
 
+        <ToolBarTray Grid.Row="1">
+            <ToolBar Margin="0,0,0,0">
+                <Button Name="Dodaj">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source=" Images/add.png" Width="16" Height="16" />
+                    </StackPanel>
+                </Button>
+                <Button Name="Izmeni">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/edit.png" Width="25" Height="25" />
+                    </StackPanel>
+                </Button>
+                <Button Name="Obriši">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/delete.png" Width="20" Height="20" />
+                    </StackPanel>
+                </Button>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="575,0,0,0" 
+                   VerticalAlignment="Top" />
+
+
+                    <!-- Dugme za pretragu-->
+                    <Button Name="PretražiDugme">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="Images/search.png" Width="25" Height="25" />
+                        </StackPanel>
+                    </Button>
+                    <!--="SearchButton_Click" /> -->
+                </StackPanel>
+            </ToolBar>
+        </ToolBarTray>
 
 
 
-        <TabControl x:Name="TabControl"  Margin="0,30,0,0" >
+        <TabControl Grid.Row="2" x:Name="TabControl" Margin="0,5,0,0"  SelectionChanged="TabControl_SelectionChanged">
+            <!-- <TabControl DockPanel.Dock="Top" x:Name="TabControl"  Margin="0,40,0,0" > -->
             <TabItem Header="Profesori">
                 <DataGrid Height="350"
-           AutoGenerateColumns ="False"
-           x:Name="ProfesoriDataGrid"
-           ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
-           SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
-           SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
+                AutoGenerateColumns ="False"
+                x:Name="ProfesoriDataGrid"
+                ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
+                SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
+                SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
                     <DataGrid.Columns>
 
                         <DataGridTextColumn Header="Ime" Width="100" Binding="{Binding Ime}"/>
@@ -96,11 +141,11 @@
 
             <TabItem Header="Predmeti">
                 <DataGrid Height="350"
-AutoGenerateColumns ="False"
-x:Name="PredmetiDataGrid"
-ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
-SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
-SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
+                AutoGenerateColumns ="False"
+                x:Name="PredmetiDataGrid"
+                ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
+                SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+                SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Sifra_predmeta" Binding="{Binding SifraPredmeta}"/>
                         <DataGridTextColumn Header="Naziv_predmeta" Width="140" Binding="{Binding NazivPredmeta}"/>
@@ -113,11 +158,11 @@ SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
             </TabItem>
             <TabItem Header="Studenti">
                 <DataGrid Height="350"
-     AutoGenerateColumns ="False"
-     x:Name="StudentiDataGrid"
-     ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
-     SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
-     SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
+                AutoGenerateColumns ="False"
+                x:Name="StudentiDataGrid"
+                ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
+                SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+                SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Indeks" Binding="{Binding BrojIndeksa}"/>
                         <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}"/>
@@ -147,43 +192,20 @@ SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
         </TabControl>
 
 
-        <ToolBarTray DockPanel.Dock="Top">
-            <ToolBar>
-                <Button Name="Dodaj">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="Images/add.png" Width="16" Height="16" />
-                    </StackPanel>
-                </Button>
-                <Button Name="Izmeni">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="Images/edit.png" Width="25" Height="25" />
-                    </StackPanel>
-                </Button>
-                <Button Name="Obriši">
-                    <StackPanel Orientation="Horizontal">
-                        <Image Source="Images/delete.png" Width="20" Height="20" />
-                    </StackPanel>
-                </Button>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="490,0,0,0" 
-                         VerticalAlignment="Top" />
-                 
+      
 
-                    <!-- Dugme za pretragu-->
-                    <Button Name="PretražiDugme">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="Images/search.png" Width="25" Height="25" />
-                        </StackPanel>
-                    </Button>
-                    <!--="SearchButton_Click" /> -->
-                </StackPanel>
-            </ToolBar>
-        </ToolBarTray>
-
-        <StatusBar  Height="20" VerticalAlignment="Bottom">
-            <StatusBarItem>
-                <TextBlock Text="Studentska služba" />
+        <StatusBar Grid.Row="3" Height="25">
+            <!--<StatusBar DockPanel.Dock="Bottom" Margin="0" Height="25" VerticalAlignment="Bottom"> -->
+            <StatusBarItem HorizontalAlignment="Left" Margin="0">
+                <TextBlock Text="Studentska služba" HorizontalAlignment="Left" Padding="7,0,0,0" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Left">
+                <TextBlock Text="{Binding CurrentTab}" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding CurrentTime}" />
             </StatusBarItem>
         </StatusBar>
-    </DockPanel>
+    </Grid>
+    <!-- </DockPanel> -->
 </Window>
