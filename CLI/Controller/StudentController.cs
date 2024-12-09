@@ -55,5 +55,21 @@ namespace CLI.Controller
 
 
 
+        public List<Student> GetStudentByText(string searchText)
+        {
+            // Umesto direktne dodele StudentDAO objektu, pozovi metodu koja vraća listu studenata
+            var students = _students.GetAllStudent(); // Pretpostavljamo da metoda GetStudents vraća List<Student>
+
+            // Sada koristi LINQ za filtriranje studenata
+            var filteredStudents = students.Where(s =>
+                s.Ime.ToLower().Contains(searchText.ToLower()) ||
+                s.Prezime.ToLower().Contains(searchText.ToLower()) ||
+                s.EmailAdresa.ToLower().Contains(searchText.ToLower()) //ya indeks
+            ).ToList();
+
+            return filteredStudents;
+        }
+
+
     }
 }

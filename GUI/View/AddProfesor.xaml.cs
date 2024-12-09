@@ -46,7 +46,7 @@ namespace GUI.View
             profesorController.Add(Profesor.ToProfesor());
             Close();
         }
-            public void Cancel_Click(object sender, RoutedEventArgs e)
+            private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }

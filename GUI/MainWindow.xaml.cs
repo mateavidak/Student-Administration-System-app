@@ -137,7 +137,7 @@ namespace GUI
 
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
-            //za predmet
+            PredmetController.Subscribe(this);
             AdresaController.Subscribe(this);
             SetInitialWindowSize();
 
@@ -233,7 +233,7 @@ namespace GUI
         {
             StudentController.Save();
             ProfesorController.Save();
-           // PredmetController.Save();
+            PredmetController.Save();
 
         }
 
@@ -296,25 +296,25 @@ namespace GUI
                 if (SelectedStudent != null)
                 {
 
-                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent);
-                    updateStudent.Show();
+                    UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet);
+                    updatePredmet.Show();
                 }
                 else
                 {
-                    MessageBox.Show("Izaberite studenta kojeg cete da azurirate!");
+                    MessageBox.Show("Izaberite predmet kojeg cete da azurirate!");
                 }
             }
             else if (TabControl.SelectedIndex == 2)
             {
                 if (SelectedPredmet != null)
                 {
-
-                    UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet);
-                    updatePredmet.Show();
+                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent);
+                    updateStudent.Show();
+                    
                 }
                 else
                 {
-                    MessageBox.Show("Izaberite predmet koji cete da azurirate!");
+                    MessageBox.Show("Izaberite studenta koji cete da azurirate!");
                 }
             }
             
@@ -423,10 +423,103 @@ namespace GUI
             }
         }
 
-        //za about
-       
+        private void PretraziDugme_Click(object sender, RoutedEventArgs e)
+        {
+            TabItem ti = TabControl.SelectedItem as TabItem;  // Dobijamo trenutno selektovani TabItem
+            /*
+            // Ako je selektovan tab "Profesori"
+            if (ti != null && ti.Name != null && ti.Name == "Profesori")
+            {
+                if (Pretraži.Text.Length == 0)
+                {
+                    // Ako je tekst pretrage prazan, ponovo učitavamo sve profesore
+                    UpdateProfesori();  // Pozovi metodu koja učitava sve profesore
+                }
+                else
+                {
+                    Profesori.Clear();
+                    List<Profesor>? profesori = ProfesorController.GetProfessorsByText(Pretraži.Text); // Pretražujemo profesore
+                    if (profesori != null)
+                    {
+                        foreach (Profesor profesor in profesori)
+                            Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo rezultate u listu
+                    }
+                }
+            }*/
+            // Ako je selektovan tab "Studenti"
+            if (ti != null && ti.Name != null && ti.Name == "Studenti")
+            {
+                if (Pretraži.Text.Length == 0)
+                {
+                    // Ako je tekst pretrage prazan, ponovo učitavamo sve studente
+                    UpdateStudenti();  // Pozovi metodu koja učitava sve studente
+                }
+                else
+                {
+                    Studenti.Clear();
+                    List<Student>? studenti = StudentController.GetStudentByText(Pretraži.Text); // Pretražujemo studente
+                    if (studenti != null)
+                    {
+                        foreach (Student student in studenti)
+                            Studenti.Add(new StudentDTO(student));  // Dodajemo rezultate u listu
+                    }
+                }
+            }/*
+            // Ako je selektovan tab "Predmeti"
+            else if (ti != null && ti.Name != null && ti.Name == "Predmeti")
+            {
+                if (Pretraži.Text.Length == 0)
+                {
+                    // Ako je tekst pretrage prazan, ponovo učitavamo sve predmete
+                    UpdatePredmeti();  // Pozovi metodu koja učitava sve predmete
+                }
+                else
+                {
+                    Predmeti.Clear();
+                    List<Predmet>? predmeti = PredmetController.GetSubjectsByText(Pretraži.Text); // Pretražujemo predmete
+                    if (predmeti != null)
+                    {
+                        foreach (Predmet predmet in predmeti)
+                            Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo rezultate u listu
+                    }
+                }
+            }*/
+        }
 
-      
+        private void UpdateProfesori()
+        {
+            Profesori.Clear();
+            List<Profesor>? profesori = ProfesorController.GetAllProfesori(); // Metoda koja vraća sve profesore
+            if (profesori != null)
+            {
+                foreach (Profesor profesor in profesori)
+                    Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo profesore u DTO listu
+            }
+        }
+
+        private void UpdateStudenti()
+        {
+            Studenti.Clear();
+            List<Student>? studenti = StudentController.GetAllStudent(); // Metoda koja vraća sve studente
+            if (studenti != null)
+            {
+                foreach (Student student in studenti)
+                    Studenti.Add(new StudentDTO(student));  // Dodajemo studente u DTO listu
+            }
+        }
+
+        private void UpdatePredmeti()
+        {
+            Predmeti.Clear();
+            List<Predmet>? predmeti = PredmetController.GetAllPredmeti(); // Metoda koja vraća sve predmete
+            if (predmeti != null)
+            {
+                foreach (Predmet predmet in predmeti)
+                    Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo predmete u DTO listu
+            }
+        }
+
+
 
 
 

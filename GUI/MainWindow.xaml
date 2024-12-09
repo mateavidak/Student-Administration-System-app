@@ -111,7 +111,7 @@
 
 
                     <!-- Dugme za pretragu-->
-                    <Button Name="PretražiDugme">
+                    <Button Name="PretražiDugme" Click="PretraziDugme_Click">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="Images/search.png" Width="25" Height="25" />
                         </StackPanel>

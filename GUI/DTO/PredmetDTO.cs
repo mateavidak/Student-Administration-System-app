@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.ComponentModel;
 using CLI.Model;
 using System.Runtime.CompilerServices;
+using System.Reflection;
 
 namespace GUI.DTO
 {
@@ -129,12 +130,20 @@ namespace GUI.DTO
             profesor = predmet.Profesor;
             espb = predmet.Espb;
         }
-
+        /*
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
         {
             if (PropertyChanged != null)
             {
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+                PropertyChanged?.Inv(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }*/
+
+        protected virtual void OnPropertyChanged(string name)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(name));
             }
         }
     }

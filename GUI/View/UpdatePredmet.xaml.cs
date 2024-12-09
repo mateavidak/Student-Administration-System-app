@@ -55,6 +55,24 @@ namespace GUI.View
            
         }
 
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+
+            predmetController.Add(Predmet.ToPredmet());
+            Close();
+            /* ZA VALIDACIJU
+            if (Student.IsValid)
+            {
+                vehiclesController.Add(Vehicle.ToVehicle());
+                Close();
+            }
+            else
+            {
+                MessageBox.Show("Vehicle can not be created. Not all fields are valid.");
+            }*/
+        }
+
+        
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
             predmetController.Update(Predmet.ToPredmet());

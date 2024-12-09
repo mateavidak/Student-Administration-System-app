@@ -35,5 +35,18 @@ namespace CLI.Controller
         {
             _predmeti.RemovePredmet(predmetId);
         }
+
+        public void Subscribe(IObserver observer)
+        {
+            {
+                _predmeti.PredmetSubject.Subscribe(observer);
+            }
+        }
+
+
+        public void Save()
+        {
+            _predmeti.Save();
+        }
     }
 }

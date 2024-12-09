@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using CLI.Model;
 using System.Text.RegularExpressions;
+using System.Reflection;
 
 namespace GUI.DTO
 {
@@ -166,7 +167,7 @@ namespace GUI.DTO
             }
         }
 
-
+        /*
 
         public string Error => null;
        
@@ -284,15 +285,17 @@ namespace GUI.DTO
                 return true;
 
             }
-        }
+        }*/
 
 
         public Profesor ToProfesor()
         {
-            return new Profesor(ProfId, prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza);
+            return new Profesor(prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza);
         }
 
-        public ProfesorDTO() { }
+        public ProfesorDTO() {
+            adresa = new Adresa();
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -310,11 +313,11 @@ namespace GUI.DTO
             godineStaza = profesor.GodineStaza;
         }
 
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        protected virtual void OnPropertyChanged(string name)
         {
             if (PropertyChanged != null)
             {
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+                PropertyChanged(this, new PropertyChangedEventArgs(name));
             }
         }
     }
