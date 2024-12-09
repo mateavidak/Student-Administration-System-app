@@ -430,66 +430,207 @@ namespace GUI
         }
         private void PretraziDugme_Click(object sender, RoutedEventArgs e)
         {
-                TabItem ti = TabControl.SelectedItem as TabItem;  // Dobijamo trenutno selektovani TabItem
 
-            //    // Ako je selektovan tab "Profesori"
-            //    if (ti != null && ti.Name != null && ti.Name == "Profesori")
-            //    {
-            //        if (Pretraži.Text.Length == 0)
-            //        {
-            //            // Ako je tekst pretrage prazan, ponovo učitavamo sve profesore
-            //            UpdateProfesori();  // Pozovi metodu koja učitava sve profesore
-            //        }
-            //        else
-            //        {
-            //            Profesori.Clear();
-            //            List<Profesor>? profesori = ProfesorController.GetProfesorByText(Pretraži.Text); // Pretražujemo profesore
-            //            if (profesori != null)
-            //            {
-            //                foreach (Profesor profesor in profesori)
-            //                    Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo rezultate u listu
-            //            }
-            //        }
-            //    }
-               // Ako je selektovan tab "Studenti"
-                if (ti != null && ti.Name != null && ti.Name == "Studenti")
-                {
-                    if (Pretraži.Text.Length == 0)
-                    {
-                        // Ako je tekst pretrage prazan, ponovo učitavamo sve studente
-                        UpdateStudenti();  // Pozovi metodu koja učitava sve studente
-                    }
-                    else
-                    {
-                        Studenti.Clear();
-                        List<Student>? studenti = StudentController.GetStudentByText(Pretraži.Text); // Pretražujemo studente
-                        if (studenti != null)
-                        {
-                            foreach (Student student in studenti)
-                                Studenti.Add(new StudentDTO(student));  // Dodajemo rezultate u listu
-                        }
-                    }
-                }
-            //    /*
-            // Ako je selektovan tab "Predmeti"
-            /*else if (ti != null && ti.Name != null && ti.Name == "Predmeti")
+            TabItem selectedTab = TabControl.SelectedItem as TabItem;
+
+            // Pokreće se pretraga kada se pritisne dugme za pretragu
+            if (selectedTab != null)
             {
-                if (Pretraži.Text.Length == 0)
+                if (selectedTab.Header.ToString() == "Studenti" || selectedTab.Header.ToString() == "Students")
+
                 {
-                    // Ako je tekst pretrage prazan, ponovo učitavamo sve predmete
-                    UpdatePredmeti();  // Pozovi metodu koja učitava sve predmete
+                    PretraziDugmeStudent();
                 }
-                else
+
+               else if (selectedTab.Header.ToString() == "Profesori" || selectedTab.Header.ToString() == "Professors")
                 {
-                    Predmeti.Clear();
-                    List<Predmet>? predmeti = PredmetController.GetSubjectsByText(Pretraži.Text); // Pretražujemo predmete
-                    if (predmeti != null)
-                    {
-                        foreach (Predmet predmet in predmeti)
-                            Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo rezultate u listu
-                    }
+                    PretraziDugmeProfesor();
                 }
-            }*/
+                else if (selectedTab.Header.ToString() == "Predmeti" || selectedTab.Header.ToString() == "Subjects")
+                {
+                    PretraziDugmePredmet();
+                }
+            }
+
+        }
+        private void Pretrazi_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            TabItem selectedTab = TabControl.SelectedItem as TabItem;
+
+            // Prikazuje se automatska pretraga kada se tekst polja promeni
+            if (selectedTab != null)
+            {
+                if (selectedTab.Header.ToString() == "Studenti" || selectedTab.Header.ToString() == "Students")
+
+                {
+                    PretraziDugmeStudent();
+                }
+
+                else if (selectedTab.Header.ToString() == "Profesori" || selectedTab.Header.ToString() == "Professors")
+                {
+                    PretraziDugmeProfesor();
+                }
+                else if (selectedTab.Header.ToString() == "Predmeti" || selectedTab.Header.ToString() == "Subjects")
+                {
+                    PretraziDugmePredmet();
+                }
+            }
+        }
+        private void PretraziDugmeStudent()
+        {           
+            string searchText = Pretraži.Text.Trim();
+
+            // Podela unosa na reči
+            string[] searchWords = searchText.Split(',');
+
+            // Implementirajte logiku pretrage na osnovu broja unetih reči
+            if (searchWords.Length == 1)
+            {
+                // Pretraga po prezimenu
+                // Prikazivanje samo studenata čija prezimena sadrže unetu reč
+                try
+                {
+                    // Primer: Pretpostavka da imate listu objekata Student sa odgovarajućim svojstvima
+                    var result = Studenti.Where(student => student.Prezime.Contains(searchWords[0])).ToList();
+
+                    // Ažurirajte DataGrid sa rezultatima pretrage
+                    StudentiDataGrid.ItemsSource = result;
+                }
+                catch (Exception ex)
+                {
+                    // Tretirajte greške pretrage, možete prikazati poruku korisniku ili logovati grešku
+                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+            }
+            else if (searchWords.Length == 2)
+            {
+                try
+                {
+                    var result = Studenti.Where(student => student.Prezime.Contains(searchWords[0]) && student.Ime.Contains(searchWords[1])).ToList();
+
+                    StudentiDataGrid.ItemsSource = result;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else if (searchWords.Length == 3)
+            {
+                try
+                {
+                    var result = Studenti.Where(student => student.IndeksString.Contains(searchWords[0]) && student.Prezime.Contains(searchWords[1]) && student.Ime.Contains(searchWords[2])).ToList();
+
+                    StudentiDataGrid.ItemsSource = result;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show($"Greška prilikom pretrage: ", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+        }
+
+        public void PretraziDugmeProfesor()
+        {
+            string searchText = Pretraži.Text.Trim();
+
+            // Podela unosa na reči
+            string[] searchWords = searchText.Split(',');
+
+            // Implementirajte logiku pretrage na osnovu broja unetih reči
+            if (searchWords.Length == 1)
+            {
+                // Pretraga po prezimenu
+                // Prikazivanje samo studenata čija prezimena sadrže unetu reč
+                try
+                {
+                    // Primer: Pretpostavka da imate listu objekata Student sa odgovarajućim svojstvima
+                    var result = Profesori.Where(profesor => profesor.Prezime.Contains(searchWords[0])).ToList();
+
+                    // Ažurirajte DataGrid sa rezultatima pretrage
+                    ProfesoriDataGrid.ItemsSource = result;
+                }
+                catch (Exception ex)
+                {
+                    // Tretirajte greške pretrage, možete prikazati poruku korisniku ili logovati grešku
+                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+            }
+            else if (searchWords.Length == 2)
+            {
+                try
+                {
+                    var result = Profesori.Where(profesor => profesor.Prezime.Contains(searchWords[0]) && profesor.Ime.Contains(searchWords[1])).ToList();
+
+                    ProfesoriDataGrid.ItemsSource = result;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+
+            else
+            {
+                MessageBox.Show($"Greška prilikom pretrage: ", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+
+        }
+
+        public void PretraziDugmePredmet() 
+        {
+            string searchText = Pretraži.Text.Trim();
+
+            // Podela unosa na reči
+            string[] searchWords = searchText.Split(',');
+
+            // Implementirajte logiku pretrage na osnovu broja unetih reči
+            if (searchWords.Length == 1)
+            {
+                // Pretraga po prezimenu
+                // Prikazivanje samo studenata čija prezimena sadrže unetu reč
+                try
+                {
+                    // Primer: Pretpostavka da imate listu objekata Student sa odgovarajućim svojstvima
+                    var result = Predmeti.Where(predmet => predmet.Naziv.Contains(searchWords[0])).ToList();
+
+                    // Ažurirajte DataGrid sa rezultatima pretrage
+                    PredmetiDataGrid.ItemsSource = result;
+                }
+                catch (Exception ex)
+                {
+                    // Tretirajte greške pretrage, možete prikazati poruku korisniku ili logovati grešku
+                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+            }
+            else if (searchWords.Length == 2)
+            {
+                try
+                {
+                    var result = Predmeti.Where(predmet => predmet.Sifra.ToString().Contains(searchWords[0]) && predmet.Naziv.Contains(searchWords[1])).ToList();
+
+                    PredmetiDataGrid.ItemsSource = result;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+
+            else
+            {
+                MessageBox.Show($"Greška prilikom pretrage: ", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
         }
 
         private void UpdateProfesori()
