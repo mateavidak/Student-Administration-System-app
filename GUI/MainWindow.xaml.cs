@@ -94,14 +94,20 @@ namespace GUI
         public ObservableCollection<StudentDTO> Studenti { get; set; }
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
 
+        public ObservableCollection<KatedraDTO> Katedre { get; set; }
+
         public ProfesorDTO? SelectedProfesor { get; set; }
         public StudentDTO?SelectedStudent { get; set; }
 
         public PredmetDTO? SelectedPredmet { get; set; }
 
+        public KatedraDTO? SelectedKatedra { get; set; }
+
         private ProfesorController ProfesorController { get; set; }
         private StudentController StudentController { get; set; }
         private PredmetController PredmetController { get; set; }
+
+        private KatedraController KatedraController { get; set; }       
 
         public MainViewModel ViewModel { get; }
         private StudentDAO studentDao { get; set; }
@@ -134,7 +140,27 @@ namespace GUI
 
         public void Update()
         {
+            Profesori.Clear();
+            foreach (Profesor profesor in ProfesorController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(profesor));
 
+            Predmeti.Clear();
+            foreach (Predmet predmet in PredmetController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(predmet));
+
+            Studenti.Clear();
+
+
+
+            foreach (Student student in StudentController.GetAllStudent())
+            {
+              
+
+
+                Studenti.Add(new StudentDTO(student));
+
+
+            }
+           // Katedre.Clear();
+           // foreach (Katedra katedra in katedraController.GetAllKatedra()) Katedre.Add(new KatedraDTO(katedra));
         }
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -182,6 +208,34 @@ namespace GUI
 
 
         //open
+
+        private void Katedre_Open(object sender, RoutedEventArgs e)
+        {
+            KatedraProzor katedra = new KatedraProzor(KatedraController);
+            katedra.Show();
+            Update();
+        }
+
+        private void Studenti_Open(object sender, RoutedEventArgs e)
+        {
+            TabControl.SelectedItem = TabControl.Items
+         .Cast<TabItem>()
+         .FirstOrDefault(tab => tab.Header.ToString() == "Studenti");
+        }
+
+        private void Profesori_Open(object sender, RoutedEventArgs e)
+        {
+            TabControl.SelectedItem = TabControl.Items
+         .Cast<TabItem>()
+         .FirstOrDefault(tab => tab.Header.ToString() == "Profesori");
+        }
+
+        private void Predmeti_Open(object sender, RoutedEventArgs e)
+        {
+            TabControl.SelectedItem = TabControl.Items
+        .Cast<TabItem>()
+        .FirstOrDefault(tab => tab.Header.ToString() == "Predmeti");
+        }
 
         private void Close_Click(object sender, RoutedEventArgs e)
         {
@@ -291,7 +345,7 @@ namespace GUI
         //za about
        
 
-       
+      
 
 
 

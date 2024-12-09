@@ -39,13 +39,13 @@
                     <MenuItem.Icon>
                         <Image Source=" Images/open.png" Width="16" Height="16" />
                     </MenuItem.Icon>
-                    <MenuItem Header="Student"></MenuItem>
-                    <MenuItem Header="Profesor"></MenuItem>
-                    <MenuItem Header="Predmet"></MenuItem>
-                    <MenuItem Header="Katedre"></MenuItem>
+                    <MenuItem Header="Student" Click="Studenti_Open"></MenuItem>
+                    <MenuItem Header="Profesor" Click="Profesori_Open"></MenuItem>
+                    <MenuItem Header="Predmet" Click="Predmeti_Open"></MenuItem>
+                    <MenuItem Header="Katedre" Click="Katedre_Open"></MenuItem>
                 </MenuItem>
 
-                <MenuItem Header="Close">
+                <MenuItem Header="Close" Click="Close_Click">
                     <MenuItem.Icon>
                         <Image Source=" Images/close.png" Width="16" Height="16" />
                     </MenuItem.Icon>
@@ -61,7 +61,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 
-                <MenuItem Header=" Delete">
+                <MenuItem Header=" Delete" Click="Delete_Click">
                     <MenuItem.Icon>
                         <Image Source=" Images/delete.png" Width="16" Height="16" />
                     </MenuItem.Icon>
@@ -169,6 +169,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
+            <!--
             <TabItem Header="Katedre">
                 <DataGrid Height="350"
              AutoGenerateColumns ="False"
@@ -182,7 +183,7 @@
                         <DataGridTextColumn Header="Sef katedre" Width="*" Binding="{Binding  SefKatedre}"/>
                     </DataGrid.Columns>
                 </DataGrid>
-            </TabItem>
+            </TabItem>-->
 
         </TabControl>
 

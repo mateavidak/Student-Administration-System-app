@@ -41,15 +41,11 @@ namespace GUI.View
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            if (Profesor.IsValid)
-            {
+            
                 profesorController.Add(Profesor.ToProfesor());
                 Close();
-            }
-            else
-            {
-                MessageBox.Show("Profesor ne moze biti kreiran -> nisu sva polja validna.");
-            }
+            
+           
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)
