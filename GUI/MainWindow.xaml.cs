@@ -22,7 +22,7 @@ using CLI.DAO;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Threading;
-using System.ComponentModel;
+
 
 
 namespace GUI
@@ -132,10 +132,9 @@ namespace GUI
             SetInitialWindowSize();
 
             DataContext = this;
-            InitializeComponent();
-          
+            InitializeComponent();     
 
-           
+           this.Focus();
 
 
            
@@ -410,10 +409,23 @@ namespace GUI
             }
         }
 
-        //za about
        
 
-      
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.N))
+                Add_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D))
+                Delete_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.R))
+                Update_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.S))
+                Save_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.W))
+                Close_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.A))
+                About_Click(sender, e);
+        }
 
 
 

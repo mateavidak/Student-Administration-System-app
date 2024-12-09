@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.ComponentModel;
 using CLI.Model;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 
 namespace GUI.DTO
 {
@@ -108,7 +109,89 @@ namespace GUI.DTO
                 }
             }
         }
+        public string Error => null;
 
+        private Regex _NameRegex = new Regex("[A - Za - z0-9]+");
+        private Regex _NameRegex2 = new Regex("[A - Za - z]+");
+
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == "Sifra predmeta")
+                {
+                    if (Sifra < 0)
+                        return "Sifra predmeta mora biti pozitivna vrednost!";
+
+                }
+                else if (columnName == "Naziv predmeta")
+                {
+                    if (string.IsNullOrEmpty(Naziv))
+                        return "Ime predmeta je obavezno!";
+
+                    Match match2 = _NameRegex2.Match(Naziv);
+                    if (!match2.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+
+                }
+                else if (columnName == "Semestar")
+                {
+                    if (string.IsNullOrEmpty(Semestar.ToString()))
+                        return "Semseter je obavezan!";
+                    Match match2 = _NameRegex.Match(Semestar.ToString());
+
+                    if (!match2.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+
+
+                }
+                else if (columnName == "Godina izvodjenja")
+                {
+                    if (GodIzvodjenja < 0)
+
+                        return "Godina izvodjenja predmeta mora biti pozitivna vrednost! ";
+
+
+                }
+
+                else if (columnName == "Predmetni profesor")
+                {
+
+                    if (string.IsNullOrEmpty(Profesor.ToString()))
+                        return "Profesor je obavezan!";
+                    Match match2 = _NameRegex.Match(Profesor.ToString());
+
+                    if (!match2.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+                }
+
+                else if (columnName == "ESPB")
+                {
+                    if (Espb < 0)
+                        return "ESPB mora biti pozitivna vrednost";
+                }
+
+                return null;
+            }
+
+        }
+
+
+        private readonly string[] _validatedProperties = { "Sifra predmeta", "Naziv predmeta", "Semsetar", "Godina izvodjenja", "Predmetni profesor", "ESPB" };
+
+        public bool IsValid
+        {
+            get
+            {
+                foreach (var property in _validatedProperties)
+                {
+                    if (this[property] != null)
+                        return false;
+                }
+                return true;
+
+            }
+        }
 
         public Predmet ToPredmet()
         {
