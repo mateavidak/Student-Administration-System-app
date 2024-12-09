@@ -13,25 +13,6 @@ namespace GUI.DTO
 {
     public class PredmetDTO : INotifyPropertyChanged
     {
-
-        public string ProfesorString
-        {
-            get
-            {
-                return $"{Profesor.Prezime}, {Profesor.Ime}";
-
-            }
-            set
-            {
-                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length >= 3)
-                {
-                    Profesor.Prezime = parts[0].Trim();
-                    Profesor.Ime = parts[1].Trim();
-                
-                }
-            }
-        }
         public int PredmetId { get; set; }
 
         private int sifra;

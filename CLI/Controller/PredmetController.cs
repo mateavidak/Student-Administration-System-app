@@ -17,7 +17,7 @@ namespace CLI.Controller
             _predmeti = new PredmetDAO();
         }
 
-        public List<Predmet> GetAllPredmeti()
+        public List<Predmet> DobaviSvePredmete()
         {
             return _predmeti.DobaviSvePredmete();
         }

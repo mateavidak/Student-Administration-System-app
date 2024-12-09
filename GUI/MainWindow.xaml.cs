@@ -123,13 +123,14 @@ namespace GUI
             ProfesorController = new ProfesorController();
             StudentController = new StudentController();
             PredmetController = new PredmetController();
+
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
 
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
             PredmetController.Subscribe(this);
-            //AdresaController.Subscribe(this);
+
             SetInitialWindowSize();
 
             DataContext = this;
@@ -163,7 +164,7 @@ namespace GUI
             foreach (Profesor profesor in ProfesorController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(profesor));
 
             Predmeti.Clear();
-            foreach (Predmet predmet in PredmetController.GetAllPredmeti()) Predmeti.Add(new PredmetDTO(predmet));
+            foreach (Predmet predmet in PredmetController.DobaviSvePredmete()) Predmeti.Add(new PredmetDTO(predmet));
 
             Studenti.Clear();
 
@@ -515,7 +516,7 @@ namespace GUI
         private void UpdatePredmeti()
         {
             Predmeti.Clear();
-            List<Predmet>? predmeti = PredmetController.GetAllPredmeti(); // Metoda koja vraća sve predmete
+            List<Predmet>? predmeti = PredmetController.DobaviSvePredmete(); // Metoda koja vraća sve predmete
             if (predmeti != null)
             {
                 foreach (Predmet predmet in predmeti)
