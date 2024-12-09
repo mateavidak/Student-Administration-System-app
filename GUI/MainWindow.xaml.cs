@@ -126,10 +126,23 @@ namespace GUI
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
             //za predmet
-
+             SetInitialWindowSize();
             Update();
 
 
+
+        }
+
+        private void SetInitialWindowSize()
+        {
+            double screenWidth = SystemParameters.PrimaryScreenWidth;
+            double screenHeight = SystemParameters.PrimaryScreenHeight;
+
+            double targetWidth = screenWidth * 0.75;
+            double targetHeight = screenHeight * 0.75;
+
+            Width = targetWidth;
+            Height = targetHeight;
         }
 
         public void Update()
@@ -188,8 +201,51 @@ namespace GUI
             Close();
         }
 
-   
+
         //update
+
+        private void Update_Click(object sender, RoutedEventArgs e) 
+        {
+            if (TabControl.SelectedIndex == 0)
+            {
+                if (SelectedProfesor != null)
+                {
+                    UpdateProfesor updateProfesor = new UpdateProfesor(SelectedProfesor, ProfesorController);
+                    updateProfesor.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Izaberite profesora kojeg cete da azurirate!");
+                }
+            }
+            else if (TabControl.SelectedIndex == 1)
+            {
+                if (SelectedStudent != null)
+                {
+
+                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent);
+                    updateStudent.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Izaberite studenta kojeg cete da azurirate!");
+                }
+            }
+            else if (TabControl.SelectedIndex == 2)
+            {
+                if (SelectedPredmet != null)
+                {
+
+                    UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet);
+                    updatePredmet.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Izaberite predmet koji cete da azurirate!");
+                }
+            }
+            
+        }
         private void Delete_Click(object sender, RoutedEventArgs e)
 
         {

@@ -16,6 +16,7 @@ using GUI.DTO;
 using CLI.Controller;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using CLI.Model;
 
 namespace GUI.View
 {
@@ -41,30 +42,11 @@ namespace GUI.View
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            if (Profesor.IsValid)
-            {
-                profesorController.Add(Profesor.ToProfesor());
-                Close();
-            }
-            else
-            {
-                MessageBox.Show("Profesor ne moze biti kreiran -> nisu sva polja validna.");
-            }
-        }
 
-        private void Delete_Click(object sender, RoutedEventArgs e)
-        {
-            profesorController.Delete(Profesor.ProfId);
+            profesorController.Add(Profesor.ToProfesor());
             Close();
         }
-
-        private void Update_Click(object sender, RoutedEventArgs e)
-        {
-            profesorController.Update(Profesor.ToProfesor());
-            Close();
-        }
-
-        public void Cancel_Click(object sender, RoutedEventArgs e)
+            public void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }

@@ -52,8 +52,8 @@
                 </MenuItem>
             </MenuItem>
             
-            <MenuItem Header="Edit">
-                
+            <MenuItem Header="Edit" Click="Update_Click">
+              
                 <MenuItem Header="Update">
 
                     <MenuItem.Icon>
@@ -81,23 +81,23 @@
 
         <ToolBarTray Grid.Row="1">
             <ToolBar Margin="0,0,0,0">
-                <Button Name="Dodaj">
+                <Button Name="Dodaj" Click="Add_Click">
                     <StackPanel Orientation="Horizontal">
                         <Image Source=" Images/add.png" Width="16" Height="16" />
                     </StackPanel>
                 </Button>
-                <Button Name="Izmeni">
+                <Button Name="Izmeni" Click="Update_Click">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="Images/edit.png" Width="25" Height="25" />
                     </StackPanel>
                 </Button>
-                <Button Name="Obriši">
+                <Button Name="Obriši" Click="Delete_Click">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="Images/delete.png" Width="20" Height="20" />
                     </StackPanel>
                 </Button>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="575,0,0,0" 
+                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="791,0,0,0" 
                    VerticalAlignment="Top" />
 
 
