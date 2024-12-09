@@ -27,7 +27,7 @@ namespace GUI.View
 
         private StudentController studentController;
 
-        public List<string> Status { get; set; } = new List<string> { "B", "S" };
+        public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
 
         public AddStudent(StudentController studentController)
         {

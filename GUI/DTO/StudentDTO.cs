@@ -13,6 +13,45 @@ namespace GUI.DTO
     public class StudentDTO:INotifyPropertyChanged
     {
 
+        public string AdresaString
+        {
+            get
+            {
+                return $"{Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
+            }
+            set
+            {
+                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length >= 3)
+                {
+                    Adresa.Ulica = parts[0].Trim();
+                    Adresa.Broj = int.Parse(parts[1].Trim());
+                    Adresa.Grad = parts[2].Trim();
+                    Adresa.Drzava = parts[3].Trim();
+                }
+            }
+        }
+
+        public string IndeksString
+        {
+            get 
+            {
+                return $"{Indeks.OznakaSmjera}, {Indeks.BrojUpisa}, {Indeks.GodinaUpisa}";
+            }
+            set 
+            {
+                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length >= 3)
+                {
+                    Indeks.OznakaSmjera = parts[0].Trim();  
+                    Indeks.BrojUpisa = int.Parse(parts[1].Trim());
+                    Indeks.GodinaUpisa = int.Parse(parts[2].Trim());
+                }
+            }
+
+        }
+
+
         public int Id { get; set; }
 
         private string prezime;

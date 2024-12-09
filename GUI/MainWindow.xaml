@@ -167,6 +167,8 @@
                         <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}"/>
                         <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
                         <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding Prosek}"/>
+                        
+                        
 
                     </DataGrid.Columns>
                 </DataGrid>

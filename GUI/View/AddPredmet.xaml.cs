@@ -28,23 +28,25 @@ namespace GUI.View
 
         public AddPredmet(PredmetController predmetController)
         {
-            InitializeComponent();
+           InitializeComponent();
             DataContext = this;
             Predmet = new PredmetDTO();
             this.predmetController = predmetController;
+
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-
-            predmetController.Add(Predmet.ToPredmet());
-            Close();
-            
+            try
+            {
+                predmetController.Add(Predmet.ToPredmet());
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Došlo je do greške: " + ex.Message);
+            }
         }
-
-
-
-
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {

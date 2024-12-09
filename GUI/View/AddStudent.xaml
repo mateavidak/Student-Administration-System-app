@@ -69,7 +69,7 @@
 
 
         <TextBox Grid.Row="3" Grid.Column="1"
-         Text="{Binding Student.Adresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.AdresaString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
@@ -84,7 +84,7 @@
          Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="6" Grid.Column="1"
-         Text="{Binding Student.Indeks, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Student.IndeksString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>
@@ -99,11 +99,10 @@
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>-->
-        <ComboBox Height="25" Grid.Row="8" Grid.Column="1" 
-                   SelectedItem="{Binding Student.Status, UpdateSourceTrigger=PropertyChanged}"
-                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
-        </ComboBox>
 
+        <ComboBox Grid.Row="8" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Status, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
+        </ComboBox>
+       
 
 
         <Button Grid.Row="9" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
