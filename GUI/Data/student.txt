@@ -1,2 +1,7 @@
+<<<<<<< HEAD
+0|Jankovic|Janko|2.2.2002.|Pionirska|21|Novi Grad|BiH|062456789|jankovic@gmail.com|RA|111|2022|2|9|B
+1|Peric|Pero|3.3.2003.|Zeleznicka|13|Novi Sad|Srbija|063987123|pericp@gmail.com|EE|12|2023|2|7|S
+=======
 0|Zgonjanin|Katarina|1/1/0001||0||||katarinazg||0|0|1|0|B
 1|Vidak|Matea|1/1/0001||0||||jsdkcsdjcb||0|0|3|0|B
+>>>>>>> b68946b9293a594c34edd947a60885385b716cf6
