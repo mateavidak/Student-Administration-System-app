@@ -59,7 +59,7 @@
           Margin="0 0 0 20">
         </TextBox>
         <TextBox Grid.Row="3" Grid.Column="1"
-          Text="{Binding Profesor.Adresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+          Text="{Binding Profesor.AdresaString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>

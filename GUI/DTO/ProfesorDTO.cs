@@ -13,6 +13,25 @@ namespace GUI.DTO
 {
     public class ProfesorDTO : INotifyPropertyChanged
     {
+
+        public string AdresaString
+        {
+            get
+            {
+                return $"{Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
+            }
+            set
+            {
+                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length >= 3)
+                {
+                    Adresa.Ulica = parts[0].Trim();
+                    Adresa.Broj = int.Parse(parts[1].Trim());
+                    Adresa.Grad = parts[2].Trim();
+                    Adresa.Drzava = parts[3].Trim();
+                }
+            }
+        }
         public int ProfId {  get; set; }
 
         private string prezime;
@@ -167,7 +186,7 @@ namespace GUI.DTO
             }
         }
 
-        /*
+       
 
         public string Error => null;
 
@@ -294,7 +313,7 @@ namespace GUI.DTO
                 return true;
 
             }
-        }*/
+        }
 
 
         public Profesor ToProfesor()

@@ -45,13 +45,13 @@
 
 
         <TextBox Grid.Row="0" Grid.Column="1"
-        Text="{Binding Path=Predmet.Sifra, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Text="{Binding Predmet.Sifra, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
         Margin="0,0,0,20">
         </TextBox>
 
         <TextBox Grid.Row="1" Grid.Column="1"
-        Text="{Binding Path=Predmet.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Text="{Binding Predmet.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
         Margin="0,0,0,20">
         </TextBox>
@@ -62,21 +62,21 @@
         </ComboBox>
 
         <TextBox Grid.Row="3" Grid.Column="2"
-Text="{Binding Path=Predmet.GodinaIzvodjenjaPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-Margin="0,0,0,20">
+        Text="{Binding Predmet.GodinaIzvodjenjaPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+        Margin="0,0,0,20">
         </TextBox>
 
         <TextBox Grid.Row="4" Grid.Column="2"
-Text="{Binding Path=Predmet.Profesor, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-Margin="0,0,0,20">
+        Text="{Binding Predmet.Profesor, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+        Margin="0,0,0,20">
         </TextBox>
 
         <TextBox Grid.Row="5" Grid.Column="2"
-Text="{Binding Path=Predmet.Espb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-Margin="0,0,0,20">
+        Text="{Binding Predmet.Espb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+        Margin="0,0,0,20">
         </TextBox>
 
 

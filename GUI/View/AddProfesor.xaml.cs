@@ -40,13 +40,27 @@ namespace GUI.View
 
         public List<string> Zvanja { get; set; } = new List<string> { "Redovan", "Vanredan" }; //za realizaciju comboboxa
 
+        //private void Add_Click(object sender, RoutedEventArgs e)
+        //{
+
+        //    profesorController.Add(Profesor.ToProfesor());
+        //    Close();
+        //}
+
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-
-            profesorController.Add(Profesor.ToProfesor());
-            Close();
+            try
+            {
+                profesorController.Add(Profesor.ToProfesor());
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Došlo je do greške: " + ex.Message);
+            }
         }
-            private void Cancel_Click(object sender, RoutedEventArgs e)
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }
