@@ -48,5 +48,20 @@ namespace CLI.Controller
         {
             _profesori.Save();
         }
+
+
+        public List<Profesor> GetProfesorByText(string searchText)
+        {
+            var profesori = _profesori.DobaviSveProfesore(); 
+
+            var filteredProfesori = profesori.Where(p =>
+                p.Ime.ToLower().Contains(searchText.ToLower()) ||
+                p.Prezime.ToLower().Contains(searchText.ToLower()) ||
+                p.Zvanje.ToLower().Contains(searchText.ToLower()) ||
+                p.Email.ToLower().Contains(searchText.ToLower()) 
+            ).ToList();
+
+            return filteredProfesori;
+        }
     }
 }

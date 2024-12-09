@@ -1,3 +1,4 @@
 0|slej|slej|1/1/0001|Bulevaroslobodjenja|12|Novi Sad|Srbija||hello@gmail.com||0|0|3|0|B
 1|glamur|glamur|1/1/0001|Zeleznicka|20|Novi Sad|Srbija||bye@gmail.com|EE|111|2023|2|0|B
 2|ripic|rip|1/1/0001|Sremska|12|Beograd|Srbija||ripsam@gmail.com|RA|123|1223|3|0|S
+3|vauic|vau|7/18/2002|zeleznicka|15|novi sad|srbija||vauvau@gmail.com|RA|123|1234|2|0|B

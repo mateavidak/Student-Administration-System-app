@@ -113,7 +113,7 @@ namespace CLI.Model
             string Ime = vrednosti[7];
             DateOnly Datum = DateOnly.Parse(vrednosti[8]);
             string Ulica = vrednosti[9];
-            int Broj = int.Parse(vrednosti[10]);
+            string Broj = vrednosti[10];
             string Grad = vrednosti[11];
             string Drzava = vrednosti[12];
             Profesor.Adresa = new Adresa(Ulica, Broj, Grad, Drzava);

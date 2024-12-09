@@ -14,7 +14,7 @@ namespace CLI.Model
         public int AdresaId {  get; set; }
         public string Ulica {  get; set; }
 
-        public int Broj {  get; set; }
+        public string Broj {  get; set; }
 
         public string Grad {  get; set; }
 
@@ -24,7 +24,7 @@ namespace CLI.Model
            
         }
 
-        public Adresa(int adresaId, string ulica, int broj, string grad, string drzava)
+        public Adresa(int adresaId, string ulica, string broj, string grad, string drzava)
         {
             this.AdresaId = adresaId;
             this.Ulica = ulica;
@@ -33,7 +33,7 @@ namespace CLI.Model
             this.Drzava = drzava;
         }
 
-        public Adresa(string ulica, int broj, string grad, string drzava)
+        public Adresa(string ulica, string broj, string grad, string drzava)
         {
             this.Ulica = ulica;
             this.Broj = broj;
@@ -51,7 +51,7 @@ namespace CLI.Model
             {
                 //adresaId.ToString(),
                 Ulica,
-                Broj.ToString(),
+                Broj,
                 Grad,
                 Drzava
             };
@@ -63,7 +63,7 @@ namespace CLI.Model
         {
           //  adresaId = int.Parse(vrednosti[0]);
             Ulica = vrednosti[0];
-            Broj = int.Parse(vrednosti[1]);
+            Broj = vrednosti[1];
             Grad = vrednosti[2];
             Drzava = vrednosti[3];
         }

@@ -25,7 +25,7 @@ namespace GUI.DTO
                 if (parts.Length >= 3)
                 {
                     Adresa.Ulica = parts[0].Trim();
-                    Adresa.Broj = int.Parse(parts[1].Trim());
+                    Adresa.Broj = parts[1].Trim();
                     Adresa.Grad = parts[2].Trim();
                     Adresa.Drzava = parts[3].Trim();
                 }
@@ -262,9 +262,9 @@ namespace GUI.DTO
             }
         }
 
-        private int broj;
+        private string broj;
 
-        public int Broj
+        public string Broj
         {
             get { return broj; }
 
