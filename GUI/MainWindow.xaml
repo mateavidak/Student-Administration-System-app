@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
-        Title="Studentska služba" Height="556" Width="888">
-   <!-- <DockPanel> -->
+        Title="Studentska služba" Height="556" Width="888"
+        KeyDown = "Window_KeyDown" Focusable="True">
+    <!-- <DockPanel> -->
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -22,20 +23,20 @@
         <Menu Grid.Row="0">
             <!-- <Menu DockPanel.Dock="Top"> -->
             <MenuItem Header="File">
-                
-                <MenuItem Header ="New" Click="Add_Click">
+
+                <MenuItem Header ="New" Click="Add_Click" InputGestureText="Ctrl + N">
                     <MenuItem.Icon>
                         <Image Source=" Images/add.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
-                
-                <MenuItem Header="Save" Click="Save_Click">
+
+                <MenuItem Header="Save" Click="Save_Click" InputGestureText="Ctrl + S">
                     <MenuItem.Icon>
                         <Image Source=" Images/save.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
-                
-                <MenuItem Header="Open">
+
+                <MenuItem Header="Open" InputGestureText="Ctrl + O">
                     <MenuItem.Icon>
                         <Image Source=" Images/open.png" Width="16" Height="16" />
                     </MenuItem.Icon>
@@ -45,30 +46,30 @@
                     <MenuItem Header="Katedre" Click="Katedre_Open"></MenuItem>
                 </MenuItem>
 
-                <MenuItem Header="Close" Click="Close_Click">
+                <MenuItem Header="Close" Click="Close_Click" InputGestureText="Ctrl + W">
                     <MenuItem.Icon>
                         <Image Source=" Images/close.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            
-            <MenuItem Header="Edit" >
 
-                <MenuItem Header="Update" Click="Update_Click">
+            <MenuItem Header="Edit" InputGestureText="Ctrl + E" >
+
+                <MenuItem Header="Update" Click="Update_Click" InputGestureText="Ctrl + R">
 
                     <MenuItem.Icon>
                         <Image Source=" Images/edit.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
-                
-                <MenuItem Header=" Delete" Click="Delete_Click">
+
+                <MenuItem Header=" Delete" Click="Delete_Click" InputGestureText="Ctrl + D">
                     <MenuItem.Icon>
                         <Image Source=" Images/delete.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="Help" Click="About_Click">
-                <MenuItem Header="About">
+            <MenuItem Header="Help" >
+                <MenuItem Header="About" Click="About_Click" InputGestureText="Ctrl + A">
                     <MenuItem.Icon>
                         <Image Source=" Images/about.png" Width="16" Height="16" />
                     </MenuItem.Icon>
@@ -81,26 +82,18 @@
 
         <ToolBarTray Grid.Row="1">
             <ToolBar Margin="0,0,0,0">
-                <Button Name="Dodaj" Click="Add_Click">
-                    <Button.ToolTip>
-                        <ToolTip Content="Dodaj podatke" />
-                    </Button.ToolTip>
+
+                <Button Name="Dodaj" Click="Add_Click" >
                     <StackPanel Orientation="Horizontal">
                         <Image Source=" Images/add.png" Width="16" Height="16" />
                     </StackPanel>
                 </Button>
-                <Button Name="Izmeni" Click="Update_Click">
-                    <Button.ToolTip>
-                        <ToolTip Content="Izmeni podatke" />
-                    </Button.ToolTip>
+                <Button Name="Izmeni" Click="Update_Click" >
                     <StackPanel Orientation="Horizontal">
                         <Image Source="Images/edit.png" Width="25" Height="25" />
                     </StackPanel>
                 </Button>
                 <Button Name="Obriši" Click="Delete_Click">
-                    <Button.ToolTip>
-                        <ToolTip Content="Obrisi podatke" />
-                    </Button.ToolTip>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="Images/delete.png" Width="20" Height="20" />
                     </StackPanel>
@@ -171,7 +164,7 @@
                         <DataGridTextColumn Header="Indeks" Binding="{Binding BrojIndeksa}"/>
                         <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
-                        <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodStudija}"/>
+                        <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}"/>
                         <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
                         <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding Prosek}"/>
 

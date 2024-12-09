@@ -22,8 +22,7 @@ using CLI.DAO;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Threading;
-using System.ComponentModel;
-using System.Net;
+
 
 
 namespace GUI
@@ -97,8 +96,6 @@ namespace GUI
 
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
 
-        public ObservableCollection<AdresaDTO>Adrese { get; set; }
-
         public ProfesorDTO? SelectedProfesor { get; set; }
         public StudentDTO?SelectedStudent { get; set; }
 
@@ -106,15 +103,11 @@ namespace GUI
 
         public KatedraDTO? SelectedKatedra { get; set; }
 
-        public AdresaDTO? SelectedAdresa { get; set; }
-
         private ProfesorController ProfesorController { get; set; }
         private StudentController StudentController { get; set; }
         private PredmetController PredmetController { get; set; }
 
-        private KatedraController KatedraController { get; set; }      
-        
-        private AdresaController AdresaController { get; set; } 
+        private KatedraController KatedraController { get; set; }       
 
         public MainViewModel ViewModel { get; }
         private StudentDAO studentDao { get; set; }
@@ -126,12 +119,10 @@ namespace GUI
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
-            Adrese = new ObservableCollection<AdresaDTO>();
 
             ProfesorController = new ProfesorController();
             StudentController = new StudentController();
             PredmetController = new PredmetController();
-            AdresaController = new AdresaController();
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
 
@@ -142,10 +133,9 @@ namespace GUI
             SetInitialWindowSize();
 
             DataContext = this;
-            InitializeComponent();
-          
+            InitializeComponent();     
 
-           
+           this.Focus();
 
 
            
@@ -155,7 +145,6 @@ namespace GUI
 
         }
 
-       
         private void SetInitialWindowSize()
         {
             double screenWidth = SystemParameters.PrimaryScreenWidth;
@@ -182,10 +171,8 @@ namespace GUI
 
             foreach (Student student in StudentController.GetAllStudent())
             {
+              
 
-                //Adresa studentAddress = AdresaController.getAddressById(student.Adresa.AdresaId);
-               // Index studentIndex = indexController.getIndexById(student.Index.IdIndex);
-               // Students.Add(new StudentDTO(student, studentAddress, studentIndex));
 
                 Studenti.Add(new StudentDTO(student));
 
@@ -423,6 +410,23 @@ namespace GUI
             }
         }
 
+       
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.N))
+                Add_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D))
+                Delete_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.R))
+                Update_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.S))
+                Save_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.W))
+                Close_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.A))
+                About_Click(sender, e);
+        }
         private void PretraziDugme_Click(object sender, RoutedEventArgs e)
         {
             TabItem ti = TabControl.SelectedItem as TabItem;  // Dobijamo trenutno selektovani TabItem

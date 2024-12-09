@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.ComponentModel;
 using CLI.Model;
 using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace GUI.DTO
 {
@@ -267,6 +268,143 @@ namespace GUI.DTO
             }
         }
 
+        public string Error => null;
+
+   
+        private Regex _ImeRegex = new Regex("[A - Za - z]+");
+
+        private Regex _BrojRegex = new Regex("[0-9]+");
+
+        private Regex _IndeksRegex = new Regex("[A-Z]{2}[0-9]{3}[/][0-9]{4}");
+
+        private Regex _AdresaRegex = new Regex("[A-Za-z]+[0-9]+[A-Za-z]+");
+
+        private Regex _DatumRegex = new Regex("[0-9]{1,2}[.][0-9]{1,2}[.][0-9]{4}[.]");
+
+
+        private Regex _EmailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
+
+        private Regex _StatusRegex = new Regex("[B|S]");
+
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == "Prezime")
+                {
+                    if (string.IsNullOrEmpty(Prezime))
+                        return "Prezime je obavezno!";
+
+                    Match match = _ImeRegex.Match(Prezime);
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+
+                }
+                else if (columnName == "Ime")
+                {
+                    if (string.IsNullOrEmpty(Ime))
+                        return "Ime je obavezno!";
+
+                    Match match = _ImeRegex.Match(Ime);
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+
+
+                }
+
+                else if (columnName == "Datum rodjenja")
+                {
+                    if (string.IsNullOrEmpty(DatumRodjenja.ToString()))
+                        return "Datum je obavezan!";
+
+                    Match match = _DatumRegex.Match(DatumRodjenja.ToString());
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+
+
+                }
+                else if (columnName == "Adresa")
+                {
+                    if (string.IsNullOrEmpty(Adresa.ToString()))
+                        return "Adresa je obavezna!";
+
+                    Match match = _AdresaRegex.Match(Adresa.ToString());
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+
+
+                }
+                else if (columnName == "Broj telefona")
+                {
+
+                    if (string.IsNullOrEmpty(KontaktTelefon))
+                        return "Broj telefona je obavezan!";
+
+                    Match match = _BrojRegex.Match(KontaktTelefon);
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+
+
+                }
+
+                else if (columnName == "Email")
+                {
+                    if (string.IsNullOrEmpty(EmailAdresa))
+                        return "Email adresa je obavezna!";
+                    Match match = _EmailRegex.Match(EmailAdresa);
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+                }
+
+                else if (columnName == "Indeks")
+                {
+                    if (string.IsNullOrEmpty(Indeks.ToString()))
+                        return "Indeks je obavezan!";
+                    Match match = _IndeksRegex.Match(Indeks.ToString());
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+                }
+
+
+
+                else if (columnName == "Trenutna godina studija")
+                {
+
+                    if (TrenutnaGodinaStudija < 0)
+                        return "Trenutna godina studija mora biti pozitivan broj!";
+
+
+                }
+
+                else if (columnName == "Status")
+                {
+                    if (string.IsNullOrEmpty(Status.ToString()))
+                        return "Status je obavezan";
+                    Match match = _StatusRegex.Match(Status.ToString());
+                    if (!match.Success)
+                        return "Format nije ispravan. Pokusajte ponovo!";
+                }
+
+                return null;
+            }
+
+        }
+
+        private readonly string[] _validatedProperties = { "Prezime", "Ime", "Datum rodjenja", "Broj telefona", "Email", "Indeks", "Trenutna godina studija", "Status" };
+
+        public bool IsValid
+        {
+            get
+            {
+                foreach (var property in _validatedProperties)
+                {
+                    if (this[property] != null)
+                        return false;
+                }
+                return true;
+
+            }
+        }
         public Student ToStudent()
         {
             return new Student(prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
