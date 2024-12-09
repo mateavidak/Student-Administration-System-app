@@ -18,6 +18,7 @@
     <None Remove="Images\delete.png" />
     <None Remove="Images\edit.png" />
     <None Remove="Images\open.png" />
+    <None Remove="Images\person.png" />
     <None Remove="Images\save.png" />
     <None Remove="Images\search.png" />
   </ItemGroup>
@@ -55,6 +56,12 @@
 
   <ItemGroup>
     <Folder Include="Data\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Images\person.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

@@ -246,6 +246,12 @@ namespace GUI
             }
             
         }
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            About about = new About();
+            about.Show();
+        }
         private void Delete_Click(object sender, RoutedEventArgs e)
 
         {

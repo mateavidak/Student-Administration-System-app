@@ -67,7 +67,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="Help">
+            <MenuItem Header="Help" Click="About_Click">
                 <MenuItem Header="About">
                     <MenuItem.Icon>
                         <Image Source=" Images/about.png" Width="16" Height="16" />
