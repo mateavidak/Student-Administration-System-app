@@ -82,16 +82,25 @@
         <ToolBarTray Grid.Row="1">
             <ToolBar Margin="0,0,0,0">
                 <Button Name="Dodaj" Click="Add_Click">
+                    <Button.ToolTip>
+                        <ToolTip Content="Dodaj podatke" />
+                    </Button.ToolTip>
                     <StackPanel Orientation="Horizontal">
                         <Image Source=" Images/add.png" Width="16" Height="16" />
                     </StackPanel>
                 </Button>
                 <Button Name="Izmeni" Click="Update_Click">
+                    <Button.ToolTip>
+                        <ToolTip Content="Izmeni podatke" />
+                    </Button.ToolTip>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="Images/edit.png" Width="25" Height="25" />
                     </StackPanel>
                 </Button>
                 <Button Name="Obriši" Click="Delete_Click">
+                    <Button.ToolTip>
+                        <ToolTip Content="Obrisi podatke" />
+                    </Button.ToolTip>
                     <StackPanel Orientation="Horizontal">
                         <Image Source="Images/delete.png" Width="20" Height="20" />
                     </StackPanel>
