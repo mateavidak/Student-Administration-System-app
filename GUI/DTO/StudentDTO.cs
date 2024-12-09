@@ -372,10 +372,6 @@ namespace GUI.DTO
 
                 }
 
-                else if (columnName == "DatumRodjenja")
-                {
-                    
-                }
                 else if (columnName == "Adresa")
                 {
                     if (string.IsNullOrEmpty(Adresa.ToString()))
@@ -477,7 +473,7 @@ namespace GUI.DTO
             Id = student.StudentId;
             Ime = student.Ime;
             Prezime = student.Prezime;
-            DatumRodjenja = student.DatumRodjenja.ToDateTime(TimeOnly.MinValue); ;
+            DatumRodjenja = student.DatumRodjenja.ToDateTime(TimeOnly.MinValue); 
             KontaktTelefon = student.KontaktTelefon;
             emailAdresa = student.EmailAdresa;
             indeks = student.Indeks;

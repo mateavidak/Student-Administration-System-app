@@ -1,1 +1,2 @@
-0|sdf|sdf|1/1/0001|xwbhjx|1|dckwid|dnickswd|123456|smrt@uns.ac.rs|12345678|Redovan|3
+0|sdf|sdf|1.1.0001.|xwbhjx|1|dckwid|dnickswd|123456|smrt@uns.ac.rs|12345678|Redovan|3
+1|hhgghghgh|hghghgghgh|17.7.2024.|fsfs|223|fdf|fdfd|54353345|dfdsd|3445543|Redovan|433443

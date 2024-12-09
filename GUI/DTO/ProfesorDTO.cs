@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
+//using System.Runtime.CompilerServices;
 using CLI.Model;
 using System.Text.RegularExpressions;
 using System.Reflection;
@@ -65,19 +65,21 @@ namespace GUI.DTO
             }
         }
         private DateOnly datumRodjenja;
-     
-       
-        public DateOnly DatumRodjenja
+        public DateTime DatumRodjenja
         {
             get
             {
-                return datumRodjenja;
+                if (datumRodjenja == DateOnly.MinValue)
+                {
+                    return DateTime.Now;
+                }
+                return datumRodjenja.ToDateTime(TimeOnly.MinValue);
             }
             set
             {
-                if (value != datumRodjenja)
+                if (value != datumRodjenja.ToDateTime(TimeOnly.MinValue))
                 {
-                    datumRodjenja = value;
+                    datumRodjenja = DateOnly.FromDateTime(value);
                     OnPropertyChanged("DatumRodjenja");
                 }
             }
@@ -332,7 +334,7 @@ namespace GUI.DTO
             ProfId = profesor.ProfId;
             prezime = profesor.Prezime;
             ime = profesor.Ime;
-            datumRodjenja = profesor.DatumRodjenja;
+            DatumRodjenja = profesor.DatumRodjenja.ToDateTime(TimeOnly.MinValue);
             adresa = profesor.Adresa;
             telefon = profesor.Telefon;
             email = profesor.Email;
