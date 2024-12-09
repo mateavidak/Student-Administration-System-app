@@ -30,9 +30,9 @@ namespace GUI.DTO
             }
         }
 
-        private int broj;
+        private string broj;
 
-        public int Broj
+        public string Broj
         {
             get { return broj; }
 

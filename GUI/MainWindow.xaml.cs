@@ -430,48 +430,49 @@ namespace GUI
         }
         private void PretraziDugme_Click(object sender, RoutedEventArgs e)
         {
-            TabItem ti = TabControl.SelectedItem as TabItem;  // Dobijamo trenutno selektovani TabItem
-            /*
-            // Ako je selektovan tab "Profesori"
-            if (ti != null && ti.Name != null && ti.Name == "Profesori")
-            {
-                if (Pretraži.Text.Length == 0)
+                TabItem ti = TabControl.SelectedItem as TabItem;  // Dobijamo trenutno selektovani TabItem
+
+            //    // Ako je selektovan tab "Profesori"
+            //    if (ti != null && ti.Name != null && ti.Name == "Profesori")
+            //    {
+            //        if (Pretraži.Text.Length == 0)
+            //        {
+            //            // Ako je tekst pretrage prazan, ponovo učitavamo sve profesore
+            //            UpdateProfesori();  // Pozovi metodu koja učitava sve profesore
+            //        }
+            //        else
+            //        {
+            //            Profesori.Clear();
+            //            List<Profesor>? profesori = ProfesorController.GetProfesorByText(Pretraži.Text); // Pretražujemo profesore
+            //            if (profesori != null)
+            //            {
+            //                foreach (Profesor profesor in profesori)
+            //                    Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo rezultate u listu
+            //            }
+            //        }
+            //    }
+               // Ako je selektovan tab "Studenti"
+                if (ti != null && ti.Name != null && ti.Name == "Studenti")
                 {
-                    // Ako je tekst pretrage prazan, ponovo učitavamo sve profesore
-                    UpdateProfesori();  // Pozovi metodu koja učitava sve profesore
-                }
-                else
-                {
-                    Profesori.Clear();
-                    List<Profesor>? profesori = ProfesorController.GetProfessorsByText(Pretraži.Text); // Pretražujemo profesore
-                    if (profesori != null)
+                    if (Pretraži.Text.Length == 0)
                     {
-                        foreach (Profesor profesor in profesori)
-                            Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo rezultate u listu
+                        // Ako je tekst pretrage prazan, ponovo učitavamo sve studente
+                        UpdateStudenti();  // Pozovi metodu koja učitava sve studente
+                    }
+                    else
+                    {
+                        Studenti.Clear();
+                        List<Student>? studenti = StudentController.GetStudentByText(Pretraži.Text); // Pretražujemo studente
+                        if (studenti != null)
+                        {
+                            foreach (Student student in studenti)
+                                Studenti.Add(new StudentDTO(student));  // Dodajemo rezultate u listu
+                        }
                     }
                 }
-            }*/
-            // Ako je selektovan tab "Studenti"
-            if (ti != null && ti.Name != null && ti.Name == "Studenti")
-            {
-                if (Pretraži.Text.Length == 0)
-                {
-                    // Ako je tekst pretrage prazan, ponovo učitavamo sve studente
-                    UpdateStudenti();  // Pozovi metodu koja učitava sve studente
-                }
-                else
-                {
-                    Studenti.Clear();
-                    List<Student>? studenti = StudentController.GetStudentByText(Pretraži.Text); // Pretražujemo studente
-                    if (studenti != null)
-                    {
-                        foreach (Student student in studenti)
-                            Studenti.Add(new StudentDTO(student));  // Dodajemo rezultate u listu
-                    }
-                }
-            }/*
+            //    /*
             // Ako je selektovan tab "Predmeti"
-            else if (ti != null && ti.Name != null && ti.Name == "Predmeti")
+            /*else if (ti != null && ti.Name != null && ti.Name == "Predmeti")
             {
                 if (Pretraži.Text.Length == 0)
                 {

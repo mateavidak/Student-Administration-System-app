@@ -13,6 +13,35 @@ namespace GUI.DTO
 {
     public class PredmetDTO : INotifyPropertyChanged
     {
+
+        public string ProfesorString
+        {
+            get
+            {
+                return $"{Profesor.Prezime}, {Profesor.Ime}, {Profesor.DatumRodjenja}, {Profesor.Telefon}, {Profesor.Email} , {Profesor.BrojLicneKarte} , {Profesor.Zvanje} , {Profesor.GodineStaza},  {Profesor.Adresa.Ulica}, {Profesor.Adresa.Broj}, {Profesor.Adresa.Grad}, {Profesor.Adresa.Drzava}   ";
+
+            }
+            set
+            {
+                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length >= 11)
+                {
+                    Profesor.Prezime = parts[0].Trim();
+                    Profesor.Ime = parts[1].Trim();
+                    Profesor.DatumRodjenja = DateOnly.Parse(parts[2].Trim());
+                    Profesor.Telefon = parts[3].Trim();
+                    Profesor.Email = parts[4].Trim();
+                    Profesor.BrojLicneKarte = parts[5].Trim();
+                    Profesor.Zvanje = parts[6].Trim();
+                    Profesor.GodineStaza = int.Parse(parts[7].Trim());
+                    Profesor.Adresa.Ulica = parts[8].Trim();
+                    Profesor.Adresa.Broj = parts[9].Trim();
+                    Profesor.Adresa.Grad = parts[10].Trim();
+                    Profesor.Adresa.Drzava = parts[11].Trim();
+
+                }
+            }
+        }        
         public int PredmetId { get; set; }
 
         private int sifra;
@@ -199,7 +228,10 @@ namespace GUI.DTO
             return new Predmet(PredmetId, Sifra, Naziv, Semestar, GodIzvodjenja, Profesor, Espb);
         }
 
-        public PredmetDTO() { }
+        public PredmetDTO() {
+           Profesor = new Profesor();
+
+        }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 

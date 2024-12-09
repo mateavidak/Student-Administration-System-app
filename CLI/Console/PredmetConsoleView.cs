@@ -136,7 +136,7 @@ namespace CLI.Console
             string Ulica = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite broj: ");
-            int Broj = ConsoleViewUtils.SafeInputInt();
+            string Broj = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite grad: ");
             string Grad = System.Console.ReadLine() ?? string.Empty;

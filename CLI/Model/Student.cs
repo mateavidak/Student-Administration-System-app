@@ -89,7 +89,7 @@ namespace CLI.Model
             Ime,
             DatumRodjenja.ToString(),
             Adresa.Ulica, 
-            Adresa.Broj.ToString(),
+            Adresa.Broj,
             Adresa.Grad,
             Adresa.Drzava,
             KontaktTelefon,
@@ -111,7 +111,7 @@ namespace CLI.Model
             Ime = values[2];
             DatumRodjenja = DateOnly.Parse(values[3]);
             string ulica = values[4];
-            int broj = int.Parse(values[5]);
+            string broj = values[5];
             string grad = values[6];
             string drzava = values[7];
             Adresa = new Adresa(ulica, broj, grad, drzava);

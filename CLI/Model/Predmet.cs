@@ -84,7 +84,7 @@ namespace CLI.Model
                 Profesor.Ime,
                 Profesor.DatumRodjenja.ToString(),
                 Profesor.Adresa.Ulica,
-                Profesor.Adresa.Broj.ToString(),
+                Profesor.Adresa.Broj,
                 Profesor.Adresa.Grad,
                 Profesor.Adresa.Drzava,
                 Profesor.Telefon.ToString(),
@@ -113,16 +113,16 @@ namespace CLI.Model
             string Ime = vrednosti[7];
             DateOnly Datum = DateOnly.Parse(vrednosti[8]);
             string Ulica = vrednosti[9];
-            int Broj = int.Parse(vrednosti[10]);
+            string Broj = vrednosti[10];
             string Grad = vrednosti[11];
             string Drzava = vrednosti[12];
-            Profesor.Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
+            Adresa Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
             string Telefon = vrednosti[13];
             string Email = vrednosti[14];
             string BrojLicneKarte = vrednosti[15];
             string Zvanje = vrednosti[16];
             int GodineStaza = int.Parse(vrednosti[17]);
-            Profesor = new Profesor(ProfId, Prezime, Ime, Datum, Profesor.Adresa, Telefon, Email, BrojLicneKarte, Zvanje, GodineStaza);
+            Profesor = new Profesor(ProfId, Prezime, Ime, Datum, Adresa, Telefon, Email, BrojLicneKarte, Zvanje, GodineStaza);
             Espb = int.Parse(vrednosti[18]);
 
         }

@@ -61,11 +61,22 @@ namespace CLI.Controller
             var students = _students.GetAllStudent(); // Pretpostavljamo da metoda GetStudents vraća List<Student>
 
             // Sada koristi LINQ za filtriranje studenata
+            //var filteredStudents = students.Where(s =>
+            //    s.Ime.ToLower().Contains(searchText.ToLower()) ||
+            //    s.Prezime.ToLower().Contains(searchText.ToLower()) ||
+            //    s.EmailAdresa.ToLower().Contains(searchText.ToLower()) ||
+            //    s.Indeks.ToLower().Contains(searchText.ToLower())//ya indeks
+            //).ToList();
+
             var filteredStudents = students.Where(s =>
-                s.Ime.ToLower().Contains(searchText.ToLower()) ||
-                s.Prezime.ToLower().Contains(searchText.ToLower()) ||
-                s.EmailAdresa.ToLower().Contains(searchText.ToLower()) //ya indeks
+            (s.Ime?.ToLower() ?? "").Contains(searchText.ToLower()) ||
+            (s.Prezime?.ToLower() ?? "").Contains(searchText.ToLower()) ||
+            (s.EmailAdresa?.ToLower() ?? "").Contains(searchText.ToLower()) ||
+            (s.Indeks?.OznakaSmjera?.ToLower() ?? "").Contains(searchText.ToLower()) || // Pretraga po OznakaSmjera
+            (s.Indeks?.BrojUpisa.ToString()?.ToLower() ?? "").Contains(searchText.ToLower()) || // Pretraga po BrojUpisa
+            (s.Indeks?.GodinaUpisa.ToString()?.ToLower() ?? "").Contains(searchText.ToLower()) // Pretraga po GodinaUpisa
             ).ToList();
+
 
             return filteredStudents;
         }
