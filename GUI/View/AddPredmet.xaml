@@ -68,7 +68,7 @@
         </TextBox>
 
         <TextBox Grid.Row="4" Grid.Column="2"
-        Text="{Binding Predmet.Profesor, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Text="{Binding Predmet.ProfesorString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
         Margin="0,0,0,20">
         </TextBox>

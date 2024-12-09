@@ -22,7 +22,7 @@ namespace GUI.View
     /// </summary>
     public partial class AddPredmet : Window
     {
-        public PredmetDTO Predmet;
+        public PredmetDTO Predmet { get; set; }
         private PredmetController predmetController;
         public List<string> Semestar { get; set; } = new List<string> { "Letnji", "Zimski" };
 
