@@ -43,15 +43,15 @@ namespace GUI.View
 
             studentController.Add(Student.ToStudent());
             Close();
-            /* ZA VALIDACIJU
-            if (Student.IsValid)
+             //ZA VALIDACIJU
+            /*if (Student.IsValid)
             {
-                vehiclesController.Add(Vehicle.ToVehicle());
+                studentController.Add(Student.ToStudent());
                 Close();
             }
             else
             {
-                MessageBox.Show("Vehicle can not be created. Not all fields are valid.");
+                MessageBox.Show("Student can not be created. Not all fields are valid.");
             }*/
         }
 

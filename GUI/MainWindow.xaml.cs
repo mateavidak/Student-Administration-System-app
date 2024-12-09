@@ -129,7 +129,7 @@ namespace GUI
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
             PredmetController.Subscribe(this);
-            AdresaController.Subscribe(this);
+            //AdresaController.Subscribe(this);
             SetInitialWindowSize();
 
             DataContext = this;

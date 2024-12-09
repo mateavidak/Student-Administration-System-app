@@ -51,6 +51,27 @@ namespace GUI.DTO
             }
         }
 
+        private DateOnly datumRodjenja;
+        public DateTime DatumRodjenja
+        {
+            get
+            {
+                if (datumRodjenja == DateOnly.MinValue)
+                {
+                    return DateTime.Now;
+                }
+                return datumRodjenja.ToDateTime(TimeOnly.MinValue);
+            }
+            set
+            {
+                if (value != datumRodjenja.ToDateTime(TimeOnly.MinValue))
+                {
+                    datumRodjenja = DateOnly.FromDateTime(value);
+                    OnPropertyChanged("DatumRodjenja");
+                }
+            }
+        }
+        /*
 
         private DateOnly datumRodjenja;
 
@@ -70,7 +91,7 @@ namespace GUI.DTO
 
                 }
             }
-        }
+        }*/
 
         private string kontaktTelefon;
         public string KontaktTelefon
@@ -312,16 +333,9 @@ namespace GUI.DTO
 
                 }
 
-                else if (columnName == "Datum rodjenja")
+                else if (columnName == "DatumRodjenja")
                 {
-                    if (string.IsNullOrEmpty(DatumRodjenja.ToString()))
-                        return "Datum je obavezan!";
-
-                    Match match = _DatumRegex.Match(DatumRodjenja.ToString());
-                    if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
-
-
+                    
                 }
                 else if (columnName == "Adresa")
                 {
@@ -424,7 +438,7 @@ namespace GUI.DTO
             Id = student.StudentId;
             Ime = student.Ime;
             Prezime = student.Prezime;
-            DatumRodjenja = student.DatumRodjenja;
+            DatumRodjenja = student.DatumRodjenja.ToDateTime(TimeOnly.MinValue); ;
             KontaktTelefon = student.KontaktTelefon;
             emailAdresa = student.EmailAdresa;
             indeks = student.Indeks;
@@ -439,7 +453,7 @@ namespace GUI.DTO
             Id = student.StudentId;
             Ime = student.Ime;
             Prezime = student.Prezime;
-            DatumRodjenja = student.DatumRodjenja;
+            DatumRodjenja = student.DatumRodjenja.ToDateTime(TimeOnly.MinValue);
             KontaktTelefon = student.KontaktTelefon;
             emailAdresa = student.EmailAdresa;
             indeks = student.Indeks;
