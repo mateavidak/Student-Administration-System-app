@@ -34,7 +34,7 @@ namespace GUI.View
         public event PropertyChangedEventHandler? PropertyChanged;
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
 
-        public UpdateProfesor(ProfesorDTO selectedProfesor, PredmetController predmetController)
+        public UpdateProfesor(ProfesorDTO selectedProfesor, ProfesorController profesorController)
         {
             InitializeComponent();
             DataContext = this;

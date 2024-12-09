@@ -78,13 +78,8 @@
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
-        <!--<TextBox Grid.Row="7" Grid.Column="1"
-          Text="{Binding Path=Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-          Margin="0 0 0 20">
-        </TextBox> -->
 
-        <ComboBox Grid.Row="7" Grid.Column="2" ItemsSource="{Binding Zvanja}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
+        <ComboBox Grid.Row="7" Grid.Column="1" ItemsSource="{Binding Zvanja}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
         </ComboBox>
 
         <TextBox Grid.Row="8" Grid.Column="1"
