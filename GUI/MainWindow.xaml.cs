@@ -115,24 +115,30 @@ namespace GUI
 
         public MainWindow()
         {
-            InitializeComponent();
-            DataContext = this;
 
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
 
-            ProfesorController=new ProfesorController();
+            ProfesorController = new ProfesorController();
             StudentController = new StudentController();
-            PredmetController=new PredmetController();  
+            PredmetController = new PredmetController();
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
-
 
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
             //za predmet
-             SetInitialWindowSize();
+            SetInitialWindowSize();
+
+            DataContext = this;
+            InitializeComponent();
+          
+
+           
+
+
+           
             Update();
 
 
