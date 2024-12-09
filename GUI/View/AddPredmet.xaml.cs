@@ -24,12 +24,31 @@ namespace GUI.View
     {
         public PredmetDTO Predmet;
         private PredmetController predmetController;
+        public List<string> Semestar { get; set; } = new List<string> { "Letnji", "Zimski" };
+
         public AddPredmet(PredmetController predmetController)
         {
             InitializeComponent();
             DataContext = this;
             Predmet = new PredmetDTO();
             this.predmetController = predmetController;
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+
+            predmetController.Add(Predmet.ToPredmet());
+            Close();
+            
+        }
+
+
+
+
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }

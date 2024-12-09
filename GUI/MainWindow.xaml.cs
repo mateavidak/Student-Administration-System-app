@@ -139,6 +139,7 @@ namespace GUI
 
         }
 
+       
         private void SetInitialWindowSize()
         {
             double screenWidth = SystemParameters.PrimaryScreenWidth;

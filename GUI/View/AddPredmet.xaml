@@ -40,8 +40,8 @@
         <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Predmetni_profesor"></Label>
         <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Content="Espb"></Label>
 
-        <Button Grid.Row="6" HorizontalAlignment="Left" Margin="140,20,0,0" VerticalAlignment="Top" Height="25" Width="50" Grid.ColumnSpan="2"   Content="Dodaj">
-        </Button>
+        <Button Grid.Row="6" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
+        <Button Grid.Row="6" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>
 
 
         <TextBox Grid.Row="0" Grid.Column="1"
