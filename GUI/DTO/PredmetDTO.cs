@@ -28,10 +28,10 @@ namespace GUI.DTO
                 {
                     Profesor.Prezime = parts[0].Trim();
                     Profesor.Ime = parts[1].Trim();
-                
+
                 }
             }
-        }
+        }        
         public int PredmetId { get; set; }
 
         private int sifra;
