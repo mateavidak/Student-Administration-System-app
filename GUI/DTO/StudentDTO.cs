@@ -182,6 +182,77 @@ namespace GUI.DTO
                 }
             }
         }
+        /// <summary>
+
+
+
+        private string ulica;
+
+        public string Ulica
+        {
+            get { return ulica; }
+
+            set
+            {
+                if (ulica != value)
+                {
+                    ulica = value;
+                    OnPropertyChanged("Ulica");
+                }
+            }
+        }
+
+        private int broj;
+
+        public int Broj
+        {
+            get { return broj; }
+
+            set
+            {
+                if (broj != value)
+                {
+                    broj = value;
+                    OnPropertyChanged("Broj");
+                }
+            }
+        }
+
+        private string grad;
+
+        public string Grad
+        {
+            get { return grad; }
+
+            set
+            {
+                if (grad != value)
+                {
+                    grad = value;
+                    OnPropertyChanged("Grad");
+                }
+            }
+        }
+
+
+        private string drzava;
+
+        public string Drzava
+        {
+            get { return drzava; }
+
+            set
+            {
+                if (drzava != value)
+                {
+                    drzava = value;
+                    OnPropertyChanged("Drzava");
+                }
+            }
+        }
+        /// </summary>
+
+
 
         private Indeks indeks;
         public Indeks Indeks
@@ -341,7 +412,7 @@ namespace GUI.DTO
 
         public StudentDTO()
         {
-            Adresa = new Adresa();
+            Adresa = new Adresa(ulica,broj,grad,drzava);
             Indeks = new Indeks();
             //liste
         }
@@ -362,6 +433,22 @@ namespace GUI.DTO
 
             status = student.Status;
         }
+
+        public StudentDTO(Student student,Adresa adresa)
+        {
+            Id = student.StudentId;
+            Ime = student.Ime;
+            Prezime = student.Prezime;
+            DatumRodjenja = student.DatumRodjenja;
+            KontaktTelefon = student.KontaktTelefon;
+            emailAdresa = student.EmailAdresa;
+            indeks = student.Indeks;
+            trenutnaGodinaStudija = student.TrenutnaGodinaStudija;
+            adresa = student.Adresa;
+
+            status = student.Status;
+        }
+
 
         protected virtual void OnPropertyChanged(string name)
         {

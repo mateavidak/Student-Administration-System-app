@@ -1,2 +1,6 @@
 0|Markovic|Marko|12/12/1967|Zeleznicka|12|Novi Sad|Srbija|0691234567|markovicm@gmail.com|123456789|redovan profesor|8
+<<<<<<< HEAD
 1|Jovanovic|Jovana|7/7/1988|Bulevar Patrijarha Pavla|12|Novi Sad|Srbija|0641289347|jovanovicjovana@gmail.com|987654321|docent|2
+=======
+1|Jovanovic|Jovana|7/7/1988|Bulevar Patrijarha Pavla|12|Novi Sad|Srbija|0641289347|jovanovicjovana@gmail.com|987654321|docent|2
+>>>>>>> 33e782e79b9c282b7c7c017fee5ec6aa28bfaf32

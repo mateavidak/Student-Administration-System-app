@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 
 using CLI.Model;
+using CLI.Observer;
 using CLI.Storage;
 
 namespace CLI.DAO
@@ -15,10 +16,14 @@ namespace CLI.DAO
         private readonly List<Adresa> _adrese;
         private readonly Storage<Adresa> _storage;
 
+        public Subject AdresaSubject;
+
         public AdresaDAO()
         {
             _storage = new Storage<Adresa>("adrese.txt");
             _adrese = _storage.Load();
+
+            AdresaSubject=new Subject();
         }
 
         private int GenerateId()
@@ -32,6 +37,7 @@ namespace CLI.DAO
             adresa.AdresaId = GenerateId();
             _adrese.Add(adresa);
             _storage.Save(_adrese);
+            AdresaSubject.NotifyObservers();
             return adresa;
         }
 
@@ -47,6 +53,7 @@ namespace CLI.DAO
             staraAdresa.Drzava = adresa.Drzava;
 
             _storage.Save(_adrese);
+            AdresaSubject.NotifyObservers();
 
             return staraAdresa;
         }
@@ -58,11 +65,12 @@ namespace CLI.DAO
 
             _adrese.Remove(adresa);
             _storage.Save(_adrese);
+            AdresaSubject.NotifyObservers();
 
             return adresa;
         }
 
-        private Adresa? GetAdresaById(int id)
+        public Adresa? GetAdresaById(int id)
         {
             return _adrese.Find(a => a.AdresaId == id);
         }
@@ -70,6 +78,11 @@ namespace CLI.DAO
         public List<Adresa> DobaviSveAdrese()
         {
             return _adrese;
+        }
+
+        public void Save()
+        {
+            _storage.Save(_adrese);
         }
     }
 }

@@ -22,7 +22,12 @@ using CLI.DAO;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Threading;
+<<<<<<< HEAD
 
+=======
+using System.ComponentModel;
+using System.Net;
+>>>>>>> 33e782e79b9c282b7c7c017fee5ec6aa28bfaf32
 
 
 namespace GUI
@@ -96,6 +101,8 @@ namespace GUI
 
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
 
+        public ObservableCollection<AdresaDTO>Adrese { get; set; }
+
         public ProfesorDTO? SelectedProfesor { get; set; }
         public StudentDTO?SelectedStudent { get; set; }
 
@@ -103,11 +110,15 @@ namespace GUI
 
         public KatedraDTO? SelectedKatedra { get; set; }
 
+        public AdresaDTO? SelectedAdresa { get; set; }
+
         private ProfesorController ProfesorController { get; set; }
         private StudentController StudentController { get; set; }
         private PredmetController PredmetController { get; set; }
 
-        private KatedraController KatedraController { get; set; }       
+        private KatedraController KatedraController { get; set; }      
+        
+        private AdresaController AdresaController { get; set; } 
 
         public MainViewModel ViewModel { get; }
         private StudentDAO studentDao { get; set; }
@@ -119,16 +130,19 @@ namespace GUI
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
+            Adrese = new ObservableCollection<AdresaDTO>();
 
             ProfesorController = new ProfesorController();
             StudentController = new StudentController();
             PredmetController = new PredmetController();
+            AdresaController = new AdresaController();
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
 
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
             //za predmet
+            AdresaController.Subscribe(this);
             SetInitialWindowSize();
 
             DataContext = this;
@@ -144,6 +158,7 @@ namespace GUI
 
         }
 
+       
         private void SetInitialWindowSize()
         {
             double screenWidth = SystemParameters.PrimaryScreenWidth;
@@ -170,8 +185,10 @@ namespace GUI
 
             foreach (Student student in StudentController.GetAllStudent())
             {
-              
 
+                //Adresa studentAddress = AdresaController.getAddressById(student.Adresa.AdresaId);
+               // Index studentIndex = indexController.getIndexById(student.Index.IdIndex);
+               // Students.Add(new StudentDTO(student, studentAddress, studentIndex));
 
                 Studenti.Add(new StudentDTO(student));
 
