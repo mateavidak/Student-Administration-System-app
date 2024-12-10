@@ -44,7 +44,8 @@ namespace GUI.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Došlo je do greške: " + ex.Message);
+                MessageBox.Show($"Došlo je do greške: {ex.Message}\n{ex.StackTrace}");
+
             }
         }
 
