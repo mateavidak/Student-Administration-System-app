@@ -24,6 +24,8 @@ namespace GUI.View
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
+        public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
+
 
         public UpdateStudent(StudentController studentController,StudentDTO selectedStudent)
         {
@@ -56,6 +58,13 @@ namespace GUI.View
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
             studentController.Delete(Student.Id);
+            Close();
+        }
+
+        private void SaveChanges_Click(object sender, RoutedEventArgs e)
+        {
+            studentController.Update(Student.ToStudent());
+
             Close();
         }
 

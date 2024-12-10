@@ -332,15 +332,15 @@ namespace GUI.DTO
         public ProfesorDTO(Profesor profesor)
         {
             ProfId = profesor.ProfId;
-            prezime = profesor.Prezime;
-            ime = profesor.Ime;
+            Prezime = profesor.Prezime;
+            Ime = profesor.Ime;
             DatumRodjenja = profesor.DatumRodjenja.ToDateTime(TimeOnly.MinValue);
             adresa = profesor.Adresa;
             telefon = profesor.Telefon;
-            email = profesor.Email;
+            Email = profesor.Email;
             brojLicneKarte = profesor.BrojLicneKarte;
             zvanje = profesor.Zvanje;
-            godineStaza = profesor.GodineStaza;
+            GodineStaza = profesor.GodineStaza;
         }
 
         protected virtual void OnPropertyChanged(string name)

@@ -238,12 +238,12 @@ namespace GUI.DTO
         public PredmetDTO(Predmet predmet)
         {
             PredmetId = predmet.PredmetId;
-            sifra = predmet.Sifra;
-            naziv = predmet.Naziv;
-            semestar = predmet.Semestar;
-            godIzvodjenja = predmet.GodinaIzvodjenjaPredmeta;
-            profesor = predmet.Profesor;
-            espb = predmet.Espb;
+            Sifra = predmet.Sifra;
+            Naziv = predmet.Naziv;
+            Semestar = predmet.Semestar;
+            GodIzvodjenja = predmet.GodinaIzvodjenjaPredmeta;
+            Profesor = predmet.Profesor;
+            Espb = predmet.Espb;
         }
         /*
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)

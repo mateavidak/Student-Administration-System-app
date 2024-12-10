@@ -98,14 +98,13 @@
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
         </TextBox>-->
-                    <ComboBox Height="25" Grid.Row="8" Grid.Column="1" 
-                  ItemsSource="{Binding Status}" SelectedItem="{Binding Student.Status, UpdateSourceTrigger=PropertyChanged}"
-                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
+
+                    <ComboBox Grid.Row="8" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Status, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
                     </ComboBox>
 
 
 
-                    <Button Grid.Row="9" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Update_Click" Margin="0,5,0,0">Azuriraj</Button>
+                    <Button Grid.Row="9" VerticalAlignment="Top" HorizontalAlignment="Center" Click="SaveChanges_Click" Margin="0,5,0,0">Azuriraj</Button>
                     <Button Grid.Row="9" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,5,0,0" >Ponisti</Button>
                 </Grid>
             </TabItem>

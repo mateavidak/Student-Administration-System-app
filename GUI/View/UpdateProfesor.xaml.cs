@@ -44,9 +44,15 @@ namespace GUI.View
 
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
-            profesorController.Update(Profesor.ToProfesor());
-
-            Close();
+            try
+            {
+                profesorController.Update(Profesor.ToProfesor());
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Došlo je do greške: " + ex.Message);
+            }
         }
 
       //  private void Delete_Click(object sender, RoutedEventArgs e)

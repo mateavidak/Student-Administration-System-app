@@ -281,7 +281,7 @@ namespace GUI
             }
             else if (TabControl.SelectedIndex == 1)
             {
-                if (SelectedStudent != null)
+                if (SelectedPredmet != null)
                 {
 
                     UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet);
@@ -294,7 +294,7 @@ namespace GUI
             }
             else if (TabControl.SelectedIndex == 2)
             {
-                if (SelectedPredmet != null)
+                if (SelectedStudent != null)
                 {
                     UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent);
                     updateStudent.Show();

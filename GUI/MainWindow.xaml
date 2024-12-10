@@ -130,7 +130,7 @@
                         <DataGridTextColumn Header="Ime" Width="100" Binding="{Binding Ime}"/>
                         <DataGridTextColumn Header="Prezime" Width="100" Binding="{Binding Prezime}"/>
                         <DataGridTextColumn Header="Zvanje" Width="100" Binding="{Binding Zvanje}"/>
-                        <DataGridTextColumn Header="Email"  Width="280" Binding="{Binding EmailAdresa}"/>
+                        <DataGridTextColumn Header="Email"  Width="280" Binding="{Binding Email}"/>
 
                     </DataGrid.Columns>
                 </DataGrid>
@@ -144,10 +144,10 @@
                 SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
                 SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Sifra_predmeta" Binding="{Binding SifraPredmeta}"/>
-                        <DataGridTextColumn Header="Naziv_predmeta" Width="140" Binding="{Binding NazivPredmeta}"/>
+                        <DataGridTextColumn Header="Sifra_predmeta" Binding="{Binding Sifra}"/>
+                        <DataGridTextColumn Header="Naziv_predmeta" Width="140" Binding="{Binding Naziv}"/>
                         <DataGridTextColumn Header="Espb" Binding="{Binding Espb}"/>
-                        <DataGridTextColumn Header="Godina izvodjenja" Binding="{Binding GodinaIzvodjenja}"/>
+                        <DataGridTextColumn Header="Godina izvodjenja" Binding="{Binding GodIzvodjenja}"/>
                         <DataGridTextColumn Header="Semestar" Width="215" Binding="{Binding Semestar}"/>
 
                     </DataGrid.Columns>
@@ -161,7 +161,7 @@
                 SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
                 SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Indeks" Binding="{Binding BrojIndeksa}"/>
+                        <DataGridTextColumn Header="Indeks" Binding="{Binding IndeksString}"/>
                         <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
                         <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}"/>

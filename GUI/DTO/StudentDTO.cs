@@ -481,6 +481,8 @@ namespace GUI.DTO
             adresa = student.Adresa;
 
             status = student.Status;
+            IndeksString = student.Indeks.OznakaSmjera + "-" + student.Indeks.BrojUpisa + "-" + student.Indeks.GodinaUpisa;
+            
         }
 
         public StudentDTO(Student student,Adresa adresa)
