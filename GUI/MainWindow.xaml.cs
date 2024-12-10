@@ -330,11 +330,13 @@ namespace GUI
                     }
                     else
                     {
-                        string messageprof = "";
+                        string message = "";
                         string title = "";
-                   
+                        message = "Da li ste sigurni da zelite da obrisete profesora?";
+                        title = "Brisanje profesora";
+
                         MessageBoxResult result =
-                         MessageBox.Show(messageprof, title,
+                         MessageBox.Show(message, title,
                MessageBoxButton.OKCancel);
 
                         if (result == MessageBoxResult.OK)

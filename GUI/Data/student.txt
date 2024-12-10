@@ -1,5 +1,6 @@
-0|ripic|rip|1.1.0001.|Sremska|12|Beograd|Srbija||ripsam@gmail.com|RA|123|1223|3|0|S
+0|Jankovic|Jana|1.1.0001.|ulica|grad|broj|drzava||janagmail|ra|120|2230|1|0|B
 1|glamur|glamur|1.1.0001.|Zeleznicka|20|Novi Sad|Srbija||bye@gmail.com|EE|111|2023|2|0|B
 2|ripic|rip|1.1.0001.|Sremska|12|Beograd|Srbija||ripsam@gmail.com|RA|123|1223|3|0|S
 3|||1.1.0001.|hh|0||||dfdfdfdf|ra|104|2022|2|0|B
 4|dan|dobar|4.12.2024.|dffdfdd|34|fdf|f444||fffe|ra|122|444|4|0|B
+5|Jankovic|Jana|1.1.0001.|ulica|grad|broj|drzava||janagmail|ra|120|2230|1|0|B
