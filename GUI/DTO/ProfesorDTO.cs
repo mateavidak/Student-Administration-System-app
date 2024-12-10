@@ -195,18 +195,8 @@ namespace GUI.DTO
         private Regex _ImeRegex = new Regex("[A - Za - z]+");
 
         private Regex _BrojRegex = new Regex("[0-9]+");
-        private Regex _AdresaRegex = new Regex("[A-Za-z]+[0-9]+[A-Za-z]+");
 
-        private Regex _DatumRegex = new Regex("[0-9]{1,2}[.][0-9]{1,2}[.][0-9]{4}[.]");
-
-
-        private Regex _EmailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
-        
-
-        private Regex _TelefonIdRegex = new Regex("[0-9]+");
-
-
-        private Regex _ZvanjeRegex = new Regex("Redovan|Vanredan");
+        private Regex _EmailRegex = new Regex("^[a-zA-Z0-9\\.]+@[a-zA-Z0-9\\.]+\\.[a-zA-Z]{2,}$");
 
         public string this[string columnName]
         {
@@ -230,16 +220,6 @@ namespace GUI.DTO
                     Match match = _ImeRegex.Match(Ime);
                     if (!match.Success)
                         return "Format not good. Try again";
-
-
-                }
-                //regex???
-                else if (columnName == "Datum rodjenja")
-                {
-                    if (string.IsNullOrEmpty(datumRodjenja.ToString()))
-                        return "Date is required ";
-
-
 
 
                 }
@@ -274,15 +254,6 @@ namespace GUI.DTO
                         return "Format not good. Try again";
                 }
 
-                else if (columnName == "Zvanje")
-                {
-                    if (string.IsNullOrEmpty(Zvanje))
-                        return "Degree is required";
-                    Match match = _ZvanjeRegex.Match(Zvanje);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-                }
-
                 else if (columnName == "Godine staza")
                 {
 
@@ -298,7 +269,7 @@ namespace GUI.DTO
         }
 
 
-        private readonly string[] _validatedProperties = { "Prezime", "Ime", "Datum rodjenja", "Adresa", "Telefon", "Email", "Broj licne karte", "Zvanje", "Godine staza" };
+        private readonly string[] _validatedProperties = { "Prezime", "Ime",  "Telefon", "Email", "Broj licne karte", "Godine staza" };
 
         public bool IsValid
         {
