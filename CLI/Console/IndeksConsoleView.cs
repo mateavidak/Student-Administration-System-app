@@ -84,6 +84,9 @@ namespace CLI.Console
 
         private Indeks InputIndeks()
         {
+            //System.Console.WriteLine("Unesite broj id: ");
+            //int indeksId = ConsoleViewUtils.SafeInputInt();
+
             System.Console.WriteLine("Unesite oznaku smera: ");
             string oznaka = System.Console.ReadLine() ?? string.Empty;
 

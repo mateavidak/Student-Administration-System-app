@@ -95,6 +95,7 @@ namespace CLI.Model
             Adresa.Drzava,
             KontaktTelefon,
             EmailAdresa,
+            Indeks.IndeksId.ToString(),
             Indeks.OznakaSmjera,
             Indeks.BrojUpisa.ToString(),
             Indeks.GodinaUpisa.ToString(),
@@ -121,6 +122,7 @@ namespace CLI.Model
             KontaktTelefon = values[9];
             EmailAdresa = values[10];
 
+            int indeksId = int.Parse(values[10]);
             string oznakaSmjera = values[11];
             int brojUpisa =int.Parse( values[12]);
             int godinaUpisa = int.Parse(values[13]);
