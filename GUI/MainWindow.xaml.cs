@@ -22,6 +22,8 @@ using CLI.DAO;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Threading;
+using System.Net;
+using System.Diagnostics.Contracts;
 
 
 
@@ -96,6 +98,7 @@ namespace GUI
 
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
 
+
         public ProfesorDTO? SelectedProfesor { get; set; }
         public StudentDTO?SelectedStudent { get; set; }
 
@@ -103,9 +106,12 @@ namespace GUI
 
         public KatedraDTO? SelectedKatedra { get; set; }
 
+
         private ProfesorController ProfesorController { get; set; }
         private StudentController StudentController { get; set; }
         private PredmetController PredmetController { get; set; }
+
+        private IndeksController IndeksController { get; set; }
 
         private KatedraController KatedraController { get; set; }       
 
@@ -123,6 +129,8 @@ namespace GUI
             ProfesorController = new ProfesorController();
             StudentController = new StudentController();
             PredmetController = new PredmetController();
+            IndeksController = new IndeksController();
+
 
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
@@ -130,6 +138,7 @@ namespace GUI
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
             PredmetController.Subscribe(this);
+            IndeksController.Subscribe(this);
 
             SetInitialWindowSize();
 
@@ -169,18 +178,14 @@ namespace GUI
             Studenti.Clear();
 
 
-
             foreach (Student student in StudentController.GetAllStudent())
             {
-              
-
-
-                Studenti.Add(new StudentDTO(student));
-
-
+                //Address studentAddress = addressController.getAddressById(student.Address.id);
+                foreach(Indeks indeks in IndeksController.GetAllIndexes())
+                Studenti.Add(new StudentDTO(student, indeks));
             }
-           // Katedre.Clear();
-           // foreach (Katedra katedra in katedraController.GetAllKatedra()) Katedre.Add(new KatedraDTO(katedra));
+            // Katedre.Clear();
+            // foreach (Katedra katedra in katedraController.GetAllKatedra()) Katedre.Add(new KatedraDTO(katedra));
         }
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -197,7 +202,7 @@ namespace GUI
                 // U zavisnosti od selektovanog taba, otvori odgovarajući prozor
                 if (selectedTab.Header.ToString() == "Studenti")
                 {
-                    AddStudent addStudentWindow = new AddStudent(StudentController);
+                    AddStudent addStudentWindow = new AddStudent(StudentController,IndeksController);
                     addStudentWindow.Show();
                 }
                 else if (selectedTab.Header.ToString() == "Profesori")
@@ -519,7 +524,7 @@ namespace GUI
                 }
             }
             else if (searchWords.Length == 3)
-            {
+            {/*
                 try
                 {
                     var result = Studenti.Where(student => student.IndeksString.Contains(searchWords[0]) && student.Prezime.Contains(searchWords[1]) && student.Ime.Contains(searchWords[2])).ToList();
@@ -529,7 +534,7 @@ namespace GUI
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                }*/
             }
             else
             {
@@ -645,15 +650,17 @@ namespace GUI
                     Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo profesore u DTO listu
             }
         }
-
+        
         private void UpdateStudenti()
         {
             Studenti.Clear();
             List<Student>? studenti = StudentController.GetAllStudent(); // Metoda koja vraća sve studente
+            List<Indeks>? indeksi = IndeksController.GetAllIndexes();
             if (studenti != null)
             {
                 foreach (Student student in studenti)
-                    Studenti.Add(new StudentDTO(student));  // Dodajemo studente u DTO listu
+                    foreach(Indeks indeks in indeksi)
+                    Studenti.Add(new StudentDTO(student,indeks));  // Dodajemo studente u DTO listu
             }
         }
 

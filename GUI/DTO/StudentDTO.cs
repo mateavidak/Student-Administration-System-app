@@ -8,6 +8,7 @@ using CLI.Model;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
+
 namespace GUI.DTO
 {
     public class StudentDTO:INotifyPropertyChanged
@@ -17,21 +18,22 @@ namespace GUI.DTO
         {
             get
             {
-                return $"{Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
+                return $"{Adresa.AdresaId}, {Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
             }
             set
             {
                 var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                 if (parts.Length >= 3)
                 {
-                    Adresa.Ulica = parts[0].Trim();
-                    Adresa.Broj = parts[1].Trim();
-                    Adresa.Grad = parts[2].Trim();
-                    Adresa.Drzava = parts[3].Trim();
+                    Adresa.AdresaId = int.Parse(parts[0].Trim());
+                    Adresa.Ulica = parts[1].Trim();
+                    Adresa.Broj = parts[2].Trim();
+                    Adresa.Grad = parts[3].Trim();
+                    Adresa.Drzava = parts[4].Trim();
                 }
             }
         }
-
+        /*
         public string IndeksString
         {
             get 
@@ -49,7 +51,98 @@ namespace GUI.DTO
                 }
             }
 
+        }*/
+
+        public string oznakaSmjera;
+        public String OznakaSmjera
+        {
+            get
+            {
+                return oznakaSmjera;
+            }
+            set
+            {
+                if (oznakaSmjera != value)
+                {
+                    oznakaSmjera = value;
+                    OnPropertyChanged("OznakaSmjera");
+                }
+            }
         }
+
+        public int brojUpisa;
+
+        public int BrojUpisa
+        {
+            get
+            {
+                return brojUpisa;
+            }
+            set
+            {
+                if (brojUpisa != value)
+                {
+                    brojUpisa = value;
+                    OnPropertyChanged("BrojUpisa");
+                }
+            }
+        }
+
+        public int godinaUpisa;
+
+        public int GodinaUpisa
+        {
+            get
+            {
+                return godinaUpisa;
+            }
+            set
+            {
+                if (godinaUpisa != value)
+                {
+                    godinaUpisa = value;
+                    OnPropertyChanged("GodinaUpisa");
+                }
+            }
+        }
+
+        public int indeksId;
+
+        public int IndeksId
+        {
+            get
+            {
+                return indeksId;
+            }
+            set
+            {
+                if (indeksId != value)
+                {
+                    indeksId = value;
+                    OnPropertyChanged("IndeksId");
+                }
+            }
+        }
+
+
+        public String printIndex;
+
+        public String PrintIndex
+        {
+            get
+            {
+                return oznakaSmjera + brojUpisa + "/" + godinaUpisa;
+            }
+            set
+            {
+                if (value != printIndex)
+                {
+                    printIndex = value;
+                    OnPropertyChanged("PrintIndex");
+                }
+            }
+        }
+
 
 
         public int Id { get; set; }
@@ -312,7 +405,7 @@ namespace GUI.DTO
         }
         /// </summary>
 
-
+        /*
 
         private Indeks indeks;
         public Indeks Indeks
@@ -326,7 +419,8 @@ namespace GUI.DTO
                     OnPropertyChanged("Indeks");
                 }
             }
-        }
+        }*/
+
 
         public string Error => null;
 
@@ -345,7 +439,7 @@ namespace GUI.DTO
         private Regex _EmailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
 
         private Regex _StatusRegex = new Regex("[B|S]");
-
+        
         public string this[string columnName]
         {
             get
@@ -404,7 +498,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Format nije ispravan. Pokusajte ponovo!";
                 }
-
+                /*
                 else if (columnName == "Indeks")
                 {
                     if (string.IsNullOrEmpty(Indeks.ToString()))
@@ -412,9 +506,9 @@ namespace GUI.DTO
                     Match match = _IndeksRegex.Match(Indeks.ToString());
                     if (!match.Success)
                         return "Format nije ispravan. Pokusajte ponovo!";
-                }
+                }*/
 
-
+        
 
                 else if (columnName == "Trenutna godina studija")
                 {
@@ -438,9 +532,9 @@ namespace GUI.DTO
             }
 
         }
-
-        private readonly string[] _validatedProperties = { "Prezime", "Ime", "Datum rodjenja", "Broj telefona", "Email", "Indeks", "Trenutna godina studija", "Status" };
-
+        
+        private readonly string[] _validatedProperties = { "Prezime", "Ime", "DatumRodjenja", "KontakTelefon", "EmailAdresa", "IndeksId","OznakaSmjera","BrojUpisa","GodinaUpisa", "TrenutnaGodinaStudija", "Status" };
+        
         public bool IsValid
         {
             get
@@ -456,18 +550,21 @@ namespace GUI.DTO
         }
         public Student ToStudent()
         {
-            return new Student(prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
+           // Adresa adresa = new Adresa(ulica, broj, grad, drzava);
+            Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+           
+            
+           Student student= new Student(prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
+            return student;
         }
 
         public StudentDTO()
         {
-            Adresa = new Adresa(ulica,broj,grad,drzava);
-            Indeks = new Indeks();
-            //liste
+            Adresa = new Adresa();
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-
+        /*
         public StudentDTO(Student student)
         {
             Id = student.StudentId;
@@ -483,9 +580,9 @@ namespace GUI.DTO
             status = student.Status;
             IndeksString = student.Indeks.OznakaSmjera + "-" + student.Indeks.BrojUpisa + "-" + student.Indeks.GodinaUpisa;
             
-        }
+        }*/
 
-        public StudentDTO(Student student,Adresa adresa)
+        public StudentDTO(Student student,Indeks indeks)
         {
             Id = student.StudentId;
             Ime = student.Ime;
@@ -498,8 +595,20 @@ namespace GUI.DTO
             adresa = student.Adresa;
 
             status = student.Status;
+
+
+            indeksId = indeks.IndeksId;
+            oznakaSmjera = indeks.OznakaSmjera;
+            brojUpisa = indeks.BrojUpisa;
+            godinaUpisa = indeks.GodinaUpisa;
+           // printIndex = indeks.OznakaSmjera + indeks.BrojUpisa + "/" + indeks.GodinaUpisa;
         }
 
+
+        public Indeks ToIndeks()
+        {
+            return new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+        }
 
         protected virtual void OnPropertyChanged(string name)
         {

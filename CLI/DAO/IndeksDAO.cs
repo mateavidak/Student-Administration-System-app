@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using CLI.Model;
+using CLI.Observer;
 using CLI.Storage;
 
 namespace CLI.DAO
@@ -15,10 +16,15 @@ namespace CLI.DAO
         private readonly List<Indeks> _indeksi;
         private readonly Storage<Indeks> _storage;
 
+
+        public Subject IndeksSubject;
+
         public IndeksDAO()
         {
             _storage = new Storage<Indeks>("indeksi.txt");
             _indeksi = _storage.Load();
+
+            IndeksSubject = new Subject();
         }
 
         private int GenerateId()
@@ -32,6 +38,7 @@ namespace CLI.DAO
             indeks.IndeksId = GenerateId();
             _indeksi.Add(indeks);
             _storage.Save(_indeksi);
+            IndeksSubject.NotifyObservers();
             return indeks;
         }
 
@@ -46,6 +53,8 @@ namespace CLI.DAO
             stariIndeks.GodinaUpisa = indeks.GodinaUpisa;
 
             _storage.Save(_indeksi);
+            IndeksSubject.NotifyObservers();
+
 
             return stariIndeks; 
         }
@@ -57,11 +66,13 @@ namespace CLI.DAO
 
             _indeksi.Remove(indeks);
             _storage.Save(_indeksi);
+            IndeksSubject.NotifyObservers();
+
 
             return indeks;
         }
 
-        private Indeks? GetIndeksById(int id)
+        public Indeks? GetIndeksById(int id)
         {
             return _indeksi.Find(i => i.IndeksId == id);
         }

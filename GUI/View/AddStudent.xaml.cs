@@ -26,21 +26,23 @@ namespace GUI.View
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
+        private IndeksController indeksController;
 
         public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
 
-        public AddStudent(StudentController studentController)
+        public AddStudent(StudentController studentController,IndeksController indeksController)
         {
             InitializeComponent();
             DataContext = this;
             Student = new StudentDTO();
             this.studentController = studentController;
+            this.indeksController = indeksController;
 
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-
+            indeksController.Add(Student.ToIndeks());
             studentController.Add(Student.ToStudent());
             Close();
              //ZA VALIDACIJU
