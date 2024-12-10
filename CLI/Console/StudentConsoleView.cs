@@ -115,6 +115,9 @@ namespace CLI.Console
             string emailadresa = System.Console.ReadLine() ?? string.Empty;
 
             //System.Console.WriteLine("Unesite indeks : ");
+           // System.Console.WriteLine("Unesite broj id: ");
+           // int indeksId = ConsoleViewUtils.SafeInputInt();
+
             System.Console.WriteLine("Unesite oznaku smera: ");
             string oznaka = System.Console.ReadLine() ?? string.Empty;
 

@@ -35,7 +35,7 @@ namespace CLI.Model
         {
             string[] csvValues =
             {
-                //indeksId.ToString(),
+                IndeksId.ToString(),
                 OznakaSmjera,
                 BrojUpisa.ToString(),
                 GodinaUpisa.ToString()
@@ -45,7 +45,7 @@ namespace CLI.Model
 
         public void FromCSV(string[] values)
         {
-            //indeksId = int.Parse(values[0]);
+            IndeksId = int.Parse(values[0]);
             OznakaSmjera = values[0];
             BrojUpisa = int.Parse(values[1]);
             GodinaUpisa = int.Parse(values[2]);
@@ -54,7 +54,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"\nOznaka smera: {OznakaSmjera} | Broj upisa: {BrojUpisa} | Godina upisa: {GodinaUpisa,1} |";
+            return $"\nId indeksa: {IndeksId} | Oznaka smera: {OznakaSmjera} | Broj upisa: {BrojUpisa} | Godina upisa: {GodinaUpisa,1} |";
         
         
         }
