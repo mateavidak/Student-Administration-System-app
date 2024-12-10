@@ -94,7 +94,6 @@ namespace CLI.Console
 
             //System.Console.WriteLine("Unesite adresu  profesora: ");
 
-
             System.Console.WriteLine("Unesite ulicu: ");
             string Ulica = System.Console.ReadLine() ?? string.Empty;
 

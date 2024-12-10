@@ -85,16 +85,17 @@ namespace CLI.Model
             Prezime = vrednost[1];
             Ime = vrednost[2];
             DatumRodjenja = DateOnly.Parse(vrednost[3]);
-            string Ulica = vrednost[4];
-            string Broj = vrednost[5];
-            string Grad = vrednost[6];
-            string Drzava = vrednost[7];
-            Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
-            Telefon = vrednost[8];
-            Email = vrednost[9];
-            BrojLicneKarte = vrednost[10];
-            Zvanje = vrednost[11];
-            GodineStaza = int.Parse(vrednost[12]); 
+            int Id = int.Parse(vrednost[4]);
+            string Ulica = vrednost[5];
+            string Broj = vrednost[6];
+            string Grad = vrednost[7];
+            string Drzava = vrednost[8];
+            Adresa = new Adresa(Id, Ulica, Broj, Grad, Drzava);
+            Telefon = vrednost[9];
+            Email = vrednost[10];
+            BrojLicneKarte = vrednost[11];
+            Zvanje = vrednost[12];
+            GodineStaza = int.Parse(vrednost[13]); 
 
 
         }
@@ -106,6 +107,7 @@ namespace CLI.Model
                 Prezime.ToString(),
                 Ime.ToString(),
                 DatumRodjenja.ToString(),
+                Adresa.AdresaId.ToString(),
                 Adresa.Ulica,
                 Adresa.Broj,
                 Adresa.Grad,

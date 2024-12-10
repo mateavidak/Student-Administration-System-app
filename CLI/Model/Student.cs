@@ -88,6 +88,7 @@ namespace CLI.Model
             Prezime,
             Ime,
             DatumRodjenja.ToString(),
+            Adresa.AdresaId.ToString(),
             Adresa.Ulica, 
             Adresa.Broj,
             Adresa.Grad,
@@ -110,22 +111,23 @@ namespace CLI.Model
             Prezime = values[1];
             Ime = values[2];
             DatumRodjenja = DateOnly.Parse(values[3]);
-            string ulica = values[4];
-            string broj = values[5];
-            string grad = values[6];
-            string drzava = values[7];
-            Adresa = new Adresa(ulica, broj, grad, drzava);
+            int id = int.Parse(values[4]);
+            string ulica = values[5];
+            string broj = values[6];
+            string grad = values[7];
+            string drzava = values[8];
+            Adresa = new Adresa(id,ulica, broj, grad, drzava);
 
-            KontaktTelefon = values[8];
-            EmailAdresa = values[9];
+            KontaktTelefon = values[9];
+            EmailAdresa = values[10];
 
-            string oznakaSmjera = values[10];
-            int brojUpisa =int.Parse( values[11]);
-            int godinaUpisa = int.Parse(values[12]);
+            string oznakaSmjera = values[11];
+            int brojUpisa =int.Parse( values[12]);
+            int godinaUpisa = int.Parse(values[13]);
             Indeks = new Indeks(oznakaSmjera,brojUpisa,godinaUpisa);
-            TrenutnaGodinaStudija = int.Parse(values[13]);
-            ProsjecnaOcjena = double.Parse(values[14]);
-            if (values[15].Equals("B"))
+            TrenutnaGodinaStudija = int.Parse(values[14]);
+            ProsjecnaOcjena = double.Parse(values[15]);
+            if (values[16].Equals("B"))
             {
                 Status = Status.B; 
             }
