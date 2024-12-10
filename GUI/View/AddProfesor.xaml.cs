@@ -43,8 +43,16 @@ namespace GUI.View
         {
             try
             {
-                profesorController.Add(Profesor.ToProfesor());
-                Close();
+                //if (Profesor.IsValid)
+                //{
+                    profesorController.Add(Profesor.ToProfesor());
+                    Close();
+                //}
+                //else 
+                //{
+                  //  MessageBox.Show("Profesor can not be created. Not all fields are valid.");
+                //}
+                
             }
             catch (Exception ex)
             {

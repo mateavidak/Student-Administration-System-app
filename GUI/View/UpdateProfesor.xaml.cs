@@ -24,8 +24,8 @@ namespace GUI.View
 {
     public partial class UpdateProfesor : Window, INotifyPropertyChanged
     {
-       
-        public List<string> Zvanja { get; set; } = new List<string> { "Redovan", "Vanredan" }; //za combobox
+
+        public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan" };
 
 
 

@@ -1,1 +1,2 @@
-1|Jovanovic|Jovana|7.7.1988.|Bulevar Patrijarha Pavla|12|Novi Sad|Srbija|0641289347|jovanovicjovana@gmail.com|987654321|docent|2
+2|Milanovic|Milan|6/3/1980|Zeleznicka|30|Novi Sad|Srbija|064555666|milanovic.milan@gmail.com|123456789|Redovan|7
+3|Mirkovic|Mirko|2/15/1984|Sremska|12|Novi Sad|Srbija|0651234567|mirkovic.mirko@uns.ac.rs|12345678|Vanredan|3
