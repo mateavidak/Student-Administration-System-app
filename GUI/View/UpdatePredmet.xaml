@@ -42,12 +42,12 @@
 
 
                 <TextBox Grid.Row="0" Grid.Column="1"
-                Text="{Binding Path=Predmet.SifraPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.Sifra, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                 Margin="6,10,10,10">
                 </TextBox>
 
                 <TextBox Grid.Row="1" Grid.Column="1"
-                Text="{Binding Path=Predmet.NazivPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                 Margin="6,10,10,10">
                 </TextBox>
 
@@ -55,12 +55,12 @@
                 </ComboBox>
 
                 <TextBox Grid.Row="3" Grid.Column="1"
-                Text="{Binding Path=Predmet.GodinaIzvodjenja,  ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.GodIzvodjenja,  ValidatesOnDataErrors=True}"
                 Margin="6,10,10,10">
                 </TextBox>
 
                 <TextBox Grid.Row="4" Grid.Column="1" x:Name="TextBoxPredmetniProf"
-                Text="{Binding Path=Predmet.PredmetniProf, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.ProfIdString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                 Margin="6,10,90,10">
 
                 </TextBox>

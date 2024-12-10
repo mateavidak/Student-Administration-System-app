@@ -46,7 +46,7 @@ namespace GUI.View
 
 
 
-        public UpdatePredmet(PredmetDTO selectedPredmet)
+        public UpdatePredmet(PredmetDTO selectedPredmet,PredmetController predmetController)
         {
             InitializeComponent();
             DataContext = this;
@@ -75,9 +75,15 @@ namespace GUI.View
         
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
-            predmetController.Update(Predmet.ToPredmet());
-
-            Close();
+            try
+            {
+                predmetController.Update(Predmet.ToPredmet());
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Došlo je do greške: " + ex.Message);
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)

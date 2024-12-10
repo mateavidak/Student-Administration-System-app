@@ -25,6 +25,7 @@ namespace CLI.Model
 
         public int Espb { get; set; }
 
+
        
         public List<Student> Polozili { get; set; }
 
@@ -65,7 +66,7 @@ namespace CLI.Model
         }
 
         public override string ToString() { 
-            return $"\nId: {PredmetId} | Sifra: {Sifra} |  Naziv: {Naziv} | Semestar: {Semestar} | Godina izvodjenja predmeta: {GodinaIzvodjenjaPredmeta,1} | Profesor: {Profesor} | Espb: {Espb,2} |";
+            return $"\nId: {PredmetId} | Sifra: {Sifra} |  Naziv: {Naziv} | Semestar: {Semestar} | Godina izvodjenja predmeta: {GodinaIzvodjenjaPredmeta,1} | Profesor: {Profesor.ProfId} | Espb: {Espb,2} |";
         
         
         }
@@ -80,18 +81,18 @@ namespace CLI.Model
                 Semestar.ToString(),
                 GodinaIzvodjenjaPredmeta.ToString(),
                 Profesor.ProfId.ToString(),
-                Profesor.Prezime,
-                Profesor.Ime,
+                //Profesor.Prezime,
+                //Profesor.Ime,
                 //Profesor.DatumRodjenja.ToString(),
                // Profesor.Adresa.Ulica,
                // Profesor.Adresa.Broj,
                // Profesor.Adresa.Grad,
                // Profesor.Adresa.Drzava,
                // Profesor.Telefon.ToString(),
-               // Profesor.Email.ToString(),
-               // Profesor.BrojLicneKarte.ToString(),
+                //Profesor.Email.ToString(),
+                //Profesor.BrojLicneKarte.ToString(),
                // Profesor.Zvanje.ToString(),
-               // Profesor.GodineStaza.ToString(),
+                //Profesor.GodineStaza.ToString(),
                 Espb.ToString(),
            
             };
@@ -108,23 +109,23 @@ namespace CLI.Model
             else
                 Semestar = Semestar.Zimski;
             GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
-           // int ProfId = int.Parse(vrednosti[5]);
-            string Prezime = vrednosti[5];
-            string Ime = vrednosti[6];
-            //  DateOnly Datum = DateOnly.Parse(vrednosti[8]);
-            //  string Ulica = vrednosti[9];
-            //  string Broj = vrednosti[10];
-            //  string Grad = vrednosti[11];
-            //  string Drzava = vrednosti[12];
-            //  Adresa Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
-            //  string Telefon = vrednosti[13];
-            //  string Email = vrednosti[14];
-            //  string BrojLicneKarte = vrednosti[15];
-            //  string Zvanje = vrednosti[16];
-            //  int GodineStaza = int.Parse(vrednosti[17]);
-            //Profesor = new Profesor(ProfId, Prezime, Ime, Datum, Adresa, Telefon, Email, BrojLicneKarte, Zvanje, GodineStaza);
-            Profesor = new Profesor(Prezime, Ime);
-            Espb = int.Parse(vrednosti[7]);
+            Profesor.ProfId = int.Parse(vrednosti[5]);
+            //string Prezime = vrednosti[6];
+           // string Ime = vrednosti[7];
+             // DateOnly Datum = DateOnly.Parse(vrednosti[8]);
+             // string Ulica = vrednosti[9];
+             // string Broj = vrednosti[10];
+              //string Grad = vrednosti[11];
+             // string Drzava = vrednosti[12];
+             // Adresa Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
+             // string Telefon = vrednosti[13];
+              //string Email = vrednosti[14];
+              //string BrojLicneKarte = vrednosti[15];
+              //string Zvanje = vrednosti[16];
+             // int GodineStaza = int.Parse(vrednosti[17]);
+           // Profesor = new Profesor(ProfId, Prezime, Ime, Datum, Adresa, Telefon, Email, BrojLicneKarte, Zvanje, GodineStaza);
+            //Profesor = new Profesor(Prezime, Ime);
+            Espb = int.Parse(vrednosti[6]);
 
         }
     }

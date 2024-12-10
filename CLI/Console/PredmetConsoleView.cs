@@ -120,8 +120,13 @@ namespace CLI.Console
                 }
             }
 
+
+
             System.Console.WriteLine("Unesite godinu izvodjenja predmeta: ");
             int god = ConsoleViewUtils.SafeInputInt();
+
+            System.Console.WriteLine("Unesite profId: ");
+            int profId = ConsoleViewUtils.SafeInputInt();
 
             System.Console.WriteLine("Unesite prezime koji predaje predmet: ");
             string Prezime = System.Console.ReadLine() ?? string.Empty;
@@ -160,7 +165,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite godine staza profesora: ");
             int Staz = ConsoleViewUtils.SafeInputInt();
 
-            Profesor profesor = new Profesor(Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz);
+            Profesor profesor = new Profesor(profId,Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz);
 
             System.Console.WriteLine("Unesite espb bodove za predmet: ");
             int espb = ConsoleViewUtils.SafeInputInt();

@@ -68,12 +68,12 @@
          Margin="0 0 0 20">
                     </TextBox>
                     <TextBox Grid.Row="3" Grid.Column="1"
-         Text="{Binding Path=Student.Adresa, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Path=Student.AdresaString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
                     </TextBox>
                     <TextBox Grid.Row="4" Grid.Column="1"
-         Text="{Binding Path=Student.KontakTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Path=Student.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
                     </TextBox>
@@ -83,7 +83,7 @@
          Margin="0 0 0 20">
                     </TextBox>
                     <TextBox Grid.Row="6" Grid.Column="1"
-         Text="{Binding Path=Student.Indeks, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Text="{Binding Path=Student.IndeksString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 20">
                     </TextBox>
@@ -99,7 +99,7 @@
          Margin="0 0 0 20">
         </TextBox>-->
 
-                    <ComboBox Grid.Row="8" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Status, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
+                    <ComboBox Grid.Row="8" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Statusi, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
                     </ComboBox>
 
 

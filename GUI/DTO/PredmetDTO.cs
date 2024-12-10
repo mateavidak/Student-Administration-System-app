@@ -14,40 +14,53 @@ namespace GUI.DTO
     public class PredmetDTO : INotifyPropertyChanged
     {
 
-        public string ProfesorString
+
+        public string ProfIdString
+             { get
+            {
+                return $"{Profesor.ProfId}";
+            }
+            
+            set
+            {
+                Profesor.ProfId = int.Parse(value);
+            }
+        }  
+
+       /* public string ProfesorString
         {
             get
             {
-                return $"{Profesor.Prezime}, {Profesor.Ime}";/*, {Profesor.DatumRodjenja}, {Profesor.Adresa.Ulica}, {Profesor.Adresa.Broj}, {Profesor.Adresa.Grad}," +
-                    $" {Profesor.Adresa.Drzava}, {Profesor.Telefon}, {Profesor.Email}, {Profesor.BrojLicneKarte}, {Profesor.Zvanje}, {Profesor.GodineStaza} ";*/
+                return $"{Profesor.ProfId},{Profesor.Prezime}, {Profesor.Ime}, {Profesor.DatumRodjenja}, {Profesor.Adresa.Ulica}, {Profesor.Adresa.Broj}, {Profesor.Adresa.Grad}, {Profesor.Adresa.Drzava}, {Profesor.Telefon}, {Profesor.Email}, {Profesor.BrojLicneKarte}, {Profesor.Zvanje}, {Profesor.GodineStaza} ";
 
             }
             set
             {
                 var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-               /* if (parts.Length >= 11)
+                if (parts.Length >= 11)
                 {
-                    Profesor.Prezime = parts[0].Trim();
-                    Profesor.Ime = parts[1].Trim();
-                    Profesor.DatumRodjenja = DateOnly.Parse(parts[2].Trim());
-                    Profesor.Adresa.Ulica = parts[3].Trim();
-                    Profesor.Adresa.Broj = parts[4].Trim();
-                    Profesor.Adresa.Grad = parts[5].Trim();
-                    Profesor.Adresa.Drzava = parts[6].Trim();
-                    Profesor.Telefon = parts[7].Trim();
-                    Profesor.Email = parts[8].Trim();
-                    Profesor.BrojLicneKarte = parts[9].Trim();
-                    Profesor.Zvanje = parts[10].Trim();
-                    Profesor.GodineStaza = int.Parse(parts[11].Trim());
+                    Profesor.ProfId = int.Parse(parts[0].Trim());
+                    Profesor.Prezime = parts[1].Trim();
+                    Profesor.Ime = parts[2].Trim();
+                    Profesor.DatumRodjenja = DateOnly.Parse(parts[3].Trim());
+                    Profesor.Adresa.Ulica = parts[4].Trim();
+                    Profesor.Adresa.Broj = parts[5].Trim();
+                    Profesor.Adresa.Grad = parts[6].Trim();
+                    Profesor.Adresa.Drzava = parts[7].Trim();
+                    Profesor.Telefon = parts[8].Trim();
+                    Profesor.Email = parts[9].Trim();
+                    Profesor.BrojLicneKarte = parts[10].Trim();
+                    Profesor.Zvanje = parts[11].Trim();
+                    Profesor.GodineStaza = int.Parse(parts[12].Trim());
                 }*/
-                if (parts.Length >= 2) 
+              /*  if (parts.Length >= 2) 
                 {
                     Profesor.Prezime = parts[0].Trim();
                     Profesor.Ime = parts[1].Trim();
                     OnPropertyChanged("ProfesorString");
-                }
-            }
-        }        
+                }*/
+           // }
+        //}        
         public int PredmetId { get; set; }
 
         private int sifra;
@@ -150,7 +163,7 @@ namespace GUI.DTO
 
         private Regex _NameRegex = new Regex("[A - Za - z0-9]+");
         private Regex _NameRegex2 = new Regex("[A - Za - z]+");
-
+        /*
         public string this[string columnName]
         {
             get
@@ -189,9 +202,9 @@ namespace GUI.DTO
                         return "Godina izvodjenja predmeta mora biti pozitivna vrednost! ";
 
 
-                }
+                }*/
 
-                else if (columnName == "Predmetni profesor")
+               /* else if (columnName == "Predmetni profesor")
                 {
 
                     if (string.IsNullOrEmpty(ProfesorString))
@@ -200,7 +213,7 @@ namespace GUI.DTO
                     var parts = ProfesorString.Split(' ');
                     if (parts.Length != 2 || string.IsNullOrEmpty(parts[0]) || string.IsNullOrEmpty(parts[1]))
                         return "Ime i Prezime profesora su obavezni!";
-                }
+                }*//*
                 else if (columnName == "ESPB")
                 {
                     if (Espb < 0)
@@ -210,11 +223,11 @@ namespace GUI.DTO
                 return null;
             }
 
-        }
+        }*/
 
 
         private readonly string[] _validatedProperties = { "Sifra predmeta", "Naziv predmeta", "Semsetar", "Godina izvodjenja", "Predmetni profesor", "ESPB" };
-
+        /*
         public bool IsValid
         {
             get
@@ -227,7 +240,7 @@ namespace GUI.DTO
                 return true;
 
             }
-        }
+        }*/
 
         public Predmet ToPredmet()
         {

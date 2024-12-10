@@ -37,7 +37,7 @@
         <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Naziv_predmeta"></Label>
         <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content=" Semestar"></Label>
         <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Godina_izvodjenja"></Label>
-        <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Predmetni_profesor"></Label>
+        <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Id profesora"></Label>
         <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Content="Espb"></Label>
 
         <Button Grid.Row="6" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
@@ -62,13 +62,13 @@
         </ComboBox>
 
         <TextBox Grid.Row="3" Grid.Column="2"
-        Text="{Binding Predmet.GodinaIzvodjenjaPredmeta, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Text="{Binding Predmet.GodIzvodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
         Margin="0,0,0,20">
         </TextBox>
 
         <TextBox Grid.Row="4" Grid.Column="2"
-        Text="{Binding Predmet.ProfesorString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Text="{Binding Predmet.ProfIdString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
         Margin="0,0,0,20">
         </TextBox>
