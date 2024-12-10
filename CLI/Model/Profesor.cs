@@ -40,7 +40,11 @@ namespace CLI.Model
             PredmetiPredaje = new List<Predmet>();
         }
 
-
+        public Profesor(string prezime, string ime) 
+        {
+            this.Prezime = prezime;
+            this.Ime = ime;
+        }
         public Profesor(int profId, string prezime, string ime, DateOnly datum_rodjenja, Adresa adresa, string telefon, string email, string broj_licne_karte, string zvanje, int godine_staza)
         {
             this.ProfId = profId;
