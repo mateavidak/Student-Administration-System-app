@@ -7,6 +7,8 @@ using System.ComponentModel;
 using CLI.Model;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using System.IO;
+using System.Xml.Linq;
 
 
 namespace GUI.DTO
@@ -337,7 +339,20 @@ namespace GUI.DTO
         }
         /// <summary>
 
+        private int adresaId;
 
+        public int AdresaId
+        {
+            get { return adresaId; }
+            set
+            {
+                if (value != adresaId)
+                {
+                    adresaId = value;
+                    OnPropertyChanged("AdresaId");
+                }
+            }
+        }
 
         private string ulica;
 
@@ -422,119 +437,242 @@ namespace GUI.DTO
         }*/
 
 
+
+
+        private Regex _imeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
+        private Regex _adresaRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
+        private Regex _prezimeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
+        private Regex _idRegex = new Regex("[0-9]+");
+        private Regex _kontaktTelefonRegex = new Regex("[+][0-9]{7,15}");
+        private Regex _StatusRegex = new Regex("[BS]");
+        private Regex _datumRodjenjaRegex = new Regex("[0-9]{1,2}[/][0-9]{1,2}[/][0-9]{4}");
+        private Regex _emailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
+        private Regex _BrojRegex = new Regex("[1-9][0-9]*[A-Za-z]*");
+        private Regex _oznakaSmjeraRegex = new Regex("[A-Z]{2}");
+
         public string Error => null;
-
-   
-        private Regex _ImeRegex = new Regex("[A - Za - z]+");
-
-        private Regex _BrojRegex = new Regex("[0-9]+");
-
-        private Regex _IndeksRegex = new Regex("[A-Z]{2}[0-9]{3}[/][0-9]{4}");
-
-        private Regex _AdresaRegex = new Regex("[A-Za-z]+[0-9]+[A-Za-z]+");
-
-        private Regex _DatumRegex = new Regex("[0-9]{1,2}[.][0-9]{1,2}[.][0-9]{4}[.]");
-
-
-        private Regex _EmailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
-
-        private Regex _StatusRegex = new Regex("[B|S]");
         
         public string this[string columnName]
         {
             get
             {
-                if (columnName == "Prezime")
+                if (columnName == "Ime")
+                {
+
+                    if (string.IsNullOrEmpty(Ime))
+                    {
+
+                        return "Ime ne sme biti prazno";
+
+                    }
+
+                    Match match = _imeRegex.Match(Ime);
+                    if (!match.Success)
+                    {
+
+                        return "Format nije dobar. Pokusaj ponovo.";
+
+                    }
+
+
+                }
+
+                else if (columnName == "Prezime")
                 {
                     if (string.IsNullOrEmpty(Prezime))
-                        return "Prezime je obavezno!";
+                    {
 
-                    Match match = _ImeRegex.Match(Prezime);
+                        return "Prezime ne sme biti prazno";
+
+                    }
+                    Match match = _prezimeRegex.Match(Prezime);
                     if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
+                    {
 
+                        return "Format nije dobar. Pokusaj ponovo.";
+
+                    }
                 }
-                else if (columnName == "Ime")
+
+                else if (columnName == "Ulica")
                 {
-                    if (string.IsNullOrEmpty(Ime))
-                        return "Ime je obavezno!";
+                    if (string.IsNullOrEmpty(Ulica))
+                    {
 
-                    Match match = _ImeRegex.Match(Ime);
+                        return "Ulica ne sme biti prazna";
+
+                    }
+
+                    Match match = _adresaRegex.Match(Ulica);
                     if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
+                    {
 
+                        return "Format nije dobar. Pokusaj ponovo.";
 
+                    }
                 }
-
-                else if (columnName == "Adresa")
+                else if (columnName == "Broj")
                 {
-                    if (string.IsNullOrEmpty(Adresa.ToString()))
-                        return "Adresa je obavezna!";
+                    if (string.IsNullOrEmpty(Broj))
+                    {
 
-                    Match match = _AdresaRegex.Match(Adresa.ToString());
+                        return "Broj ne sme biti prazno";
+
+                    }
+                    Match match = _adresaRegex.Match(Broj);
                     if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
+                    {
 
+                        return "Format nije dobar. Pokusaj ponovo.";
 
+                    }
                 }
-                else if (columnName == "Broj telefona")
+                else if (columnName == "Grad")
                 {
+                    if (string.IsNullOrEmpty(Grad))
+                    {
 
-                    if (string.IsNullOrEmpty(KontaktTelefon))
-                        return "Broj telefona je obavezan!";
+                        return "Grad ne sme biti prazan";
 
-                    Match match = _BrojRegex.Match(KontaktTelefon);
+                    }
+
+                    Match match = _adresaRegex.Match(Grad);
                     if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
+                    {
 
+                        return "Format nije dobar. Pokusaj ponovo";
+
+                    }
 
                 }
+                else if (columnName == "Drzava")
+                {
+                    if (string.IsNullOrEmpty(Drzava))
+                    {
 
+                        return "Drzava ne sme biti prazno";
+
+                    }
+
+                    Match match = _adresaRegex.Match(Drzava);
+                    if (!match.Success)
+                    {
+
+                        return "Format nije dobar. Pokusaj ponovo. ";
+
+                    }
+
+                }
+                else if (columnName == "kontakTelefon")
+                {
+                    if (string.IsNullOrEmpty(kontaktTelefon))
+                    {
+
+                        return "Broj telefona ne sme biti prazan";
+
+                    }
+
+                    Match match = _kontaktTelefonRegex.Match(kontaktTelefon);
+                    if (!match.Success)
+                    {
+
+                        return "Broj zapocinje + , naprimjer : +38766...";
+
+
+                    }
+
+                }
                 else if (columnName == "Email")
                 {
                     if (string.IsNullOrEmpty(EmailAdresa))
-                        return "Email adresa je obavezna!";
-                    Match match = _EmailRegex.Match(EmailAdresa);
+                    {
+
+                        return "Email ne sme biti prazno";
+
+                    }
+
+
+                    Match match = _emailRegex.Match(EmailAdresa);
                     if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
-                }
-                /*
-                else if (columnName == "Indeks")
-                {
-                    if (string.IsNullOrEmpty(Indeks.ToString()))
-                        return "Indeks je obavezan!";
-                    Match match = _IndeksRegex.Match(Indeks.ToString());
-                    if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
-                }*/
+                    {
 
-        
+                        return "Email je napisan kao prezime.ime.smjer@...";
 
-                else if (columnName == "Trenutna godina studija")
-                {
-
-                    if (TrenutnaGodinaStudija < 0)
-                        return "Trenutna godina studija mora biti pozitivan broj!";
-
+                    }
 
                 }
+                else if (columnName == "Id")
+                {
 
+                    Match match = _idRegex.Match(Id.ToString());
+                    if (!match.Success)
+                        return "Id must be in format of nine numbers ";
+                }
+                else if (columnName == "ProsjecnaOcjena")
+                {
+                    Match match = _BrojRegex.Match(ProsjecnaOcjena.ToString());
+                    if (!match.Success)
+                        return "Average must be in format of number";
+                }
+                else if (columnName == "GodinaUpisa")
+                {
+                    if (GodinaUpisa == 0)
+                    {
+
+                        return "Godina studija ne sme biti prazno";
+                    }
+
+
+                    Match match = _BrojRegex.Match(GodinaUpisa.ToString());
+                    if (!match.Success)
+                    {
+
+                        return "Godina mora biti u formatu broja";
+
+                    }
+                }/*
                 else if (columnName == "Status")
                 {
-                    if (string.IsNullOrEmpty(Status.ToString()))
-                        return "Status je obavezan";
-                    Match match = _StatusRegex.Match(Status.ToString());
+                    if (string.IsNullOrEmpty(Status))
+                    {
+                        
+                            return "Status ne sme biti prazan";
+                       
+                    }
+
+                    Match match = _StatusRegex.Match(Status);
                     if (!match.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
+                        return "Status must be 'B' or 'S'";
+                
+
+            }*/
+
+                else if (columnName == "OznakaSmjera")
+                {
+                    if (string.IsNullOrEmpty(OznakaSmjera))
+                    {
+
+                        return "Oznaka smera je obavezna";
+
+                    }
+
+
+                    Match match = _oznakaSmjeraRegex.Match(OznakaSmjera);
+                    if (!match.Success)
+                    {
+
+                        return "Smer je u formatu 2 velika slova";
+
+                    }
                 }
 
                 return null;
             }
-
         }
-        
-        private readonly string[] _validatedProperties = { "Prezime", "Ime", "DatumRodjenja", "KontakTelefon", "EmailAdresa", "IndeksId","OznakaSmjera","BrojUpisa","GodinaUpisa", "TrenutnaGodinaStudija", "Status" };
-        
+
+        private readonly string[] _validatedProperties = {"Ime", "Prezime","DatumRodjenja", "Ulica", "Broj", "Grad", "Drzava",
+                                                           "Kontakttelefon", "EmailAdresa", "Id", "ProsjecnaOcjena",  "GodinaUpisa", "Status",
+                                                          "OznakaSmjera", "BrojUpisa", "IndeksId"};
         public bool IsValid
         {
             get
@@ -552,6 +690,7 @@ namespace GUI.DTO
         {
            // Adresa adresa = new Adresa(ulica, broj, grad, drzava);
             Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+            Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
            
             
            Student student= new Student(prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
@@ -560,7 +699,6 @@ namespace GUI.DTO
 
         public StudentDTO()
         {
-            Adresa = new Adresa();
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -582,7 +720,7 @@ namespace GUI.DTO
             
         }*/
 
-        public StudentDTO(Student student,Indeks indeks)
+        public StudentDTO(Student student,Indeks indeks,Adresa adresa)
         {
             Id = student.StudentId;
             Ime = student.Ime;
@@ -597,6 +735,11 @@ namespace GUI.DTO
 
             status = student.Status;
 
+            adresaId = adresa.AdresaId;
+            ulica = adresa.Ulica;
+            grad = adresa.Grad;
+            drzava = adresa.Drzava;
+            broj = adresa.Broj;
 
             indeksId = indeks.IndeksId;
             oznakaSmjera = indeks.OznakaSmjera;
@@ -609,6 +752,11 @@ namespace GUI.DTO
         public Indeks ToIndeks()
         {
             return new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+        }
+
+        public Adresa ToAdresa()
+        {
+            return new Adresa(adresaId, ulica, broj, grad, drzava);
         }
 
         protected virtual void OnPropertyChanged(string name)

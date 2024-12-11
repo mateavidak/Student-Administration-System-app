@@ -27,34 +27,46 @@ namespace GUI.View
 
         private StudentController studentController;
         private IndeksController indeksController;
+        private AdresaController adresaController;
+       
 
         public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
 
-        public AddStudent(StudentController studentController,IndeksController indeksController)
+        public AddStudent(StudentController studentController,IndeksController indeksController, AdresaController adresaController)
         {
             InitializeComponent();
             DataContext = this;
             Student = new StudentDTO();
             this.studentController = studentController;
             this.indeksController = indeksController;
-
+            this.adresaController = adresaController;
+          
         }
+
+
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            indeksController.Add(Student.ToIndeks());
-            studentController.Add(Student.ToStudent());
-            Close();
+
+           // indeksController.Add(Student.ToIndeks());
+           // adresaController.Add(Student.ToAdresa());
+            //studentController.Add(Student.ToStudent());
+
+           
+          //  Close();
              //ZA VALIDACIJU
-            /*if (Student.IsValid)
-            {
+           // if (Student.IsValid)
+           // {
+
+                indeksController.Add(Student.ToIndeks());
+                adresaController.Add(Student.ToAdresa());
                 studentController.Add(Student.ToStudent());
                 Close();
-            }
-            else
-            {
+           // }
+           // else
+            //{
                 MessageBox.Show("Student can not be created. Not all fields are valid.");
-            }*/
+            //}
         }
 
 
