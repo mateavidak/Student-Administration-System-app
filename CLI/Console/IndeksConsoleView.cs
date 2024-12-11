@@ -84,8 +84,8 @@ namespace CLI.Console
 
         private Indeks InputIndeks()
         {
-            //System.Console.WriteLine("Unesite broj id: ");
-            //int indeksId = ConsoleViewUtils.SafeInputInt();
+            System.Console.WriteLine("Unesite broj id: ");
+            int indeksId = ConsoleViewUtils.SafeInputInt();
 
             System.Console.WriteLine("Unesite oznaku smera: ");
             string oznaka = System.Console.ReadLine() ?? string.Empty;
@@ -96,7 +96,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite godinu upisa: ");
             int godUpisa = ConsoleViewUtils.SafeInputInt();
 
-            return new Indeks(oznaka, brUpisa, godUpisa);
+            return new Indeks(indeksId,oznaka, brUpisa, godUpisa);
 
         }
 

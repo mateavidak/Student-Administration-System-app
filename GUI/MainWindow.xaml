@@ -161,11 +161,12 @@
                 SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
                 SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
                     <DataGrid.Columns>
+                        <DataGridTextColumn Header="Indeks" Width="70" Binding="{Binding PrintIndex}"/>
                         <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
                         <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}"/>
                         <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
-                        <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding Prosek}"/>
+                        <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena}"/>
                         
                         
 

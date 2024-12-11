@@ -202,11 +202,13 @@ namespace GUI
 
             Studenti.Clear();
 
+           
 
+            
             foreach (Student student in StudentController.GetAllStudent())
             {
                 //Address studentAddress = addressController.getAddressById(student.Address.id);
-                foreach(Indeks indeks in IndeksController.GetAllIndexes())
+                Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
                 Studenti.Add(new StudentDTO(student, indeks));
             }
             // Katedre.Clear();
