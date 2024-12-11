@@ -113,6 +113,8 @@ namespace GUI
 
         private IndeksController IndeksController { get; set; }
 
+        private AdresaController AdresaController { get; set; }
+
         private KatedraController KatedraController { get; set; }       
 
         public MainViewModel ViewModel { get; }
@@ -130,6 +132,7 @@ namespace GUI
             StudentController = new StudentController();
             PredmetController = new PredmetController();
             IndeksController = new IndeksController();
+            AdresaController = new AdresaController();
 
 
             ViewModel = new MainViewModel();
@@ -184,7 +187,8 @@ namespace GUI
             {
                 //Address studentAddress = addressController.getAddressById(student.Address.id);
                 Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
-                Studenti.Add(new StudentDTO(student, indeks));
+                Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
+                Studenti.Add(new StudentDTO(student, indeks,adresa));
             }
             // Katedre.Clear();
             // foreach (Katedra katedra in katedraController.GetAllKatedra()) Katedre.Add(new KatedraDTO(katedra));
@@ -204,7 +208,7 @@ namespace GUI
                 // U zavisnosti od selektovanog taba, otvori odgovarajući prozor
                 if (selectedTab.Header.ToString() == "Studenti")
                 {
-                    AddStudent addStudentWindow = new AddStudent(StudentController,IndeksController);
+                    AddStudent addStudentWindow = new AddStudent(StudentController,IndeksController,AdresaController);
                     addStudentWindow.Show();
                 }
                 else if (selectedTab.Header.ToString() == "Profesori")
@@ -652,7 +656,7 @@ namespace GUI
                     Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo profesore u DTO listu
             }
         }
-        
+        /*
         private void UpdateStudenti()
         {
             Studenti.Clear();
@@ -662,9 +666,10 @@ namespace GUI
             {
                 foreach (Student student in studenti)
                     foreach(Indeks indeks in indeksi)
+                        foreach(Adresa adresa in adre)
                     Studenti.Add(new StudentDTO(student,indeks));  // Dodajemo studente u DTO listu
             }
-        }
+        }*/
 
         private void UpdatePredmeti()
         {

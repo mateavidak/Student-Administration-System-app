@@ -24,6 +24,10 @@ namespace GUI.View
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
+
+        private AdresaController adresaController;
+
+        private IndeksController indeksController;
         public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
 
 
@@ -33,6 +37,9 @@ namespace GUI.View
             DataContext = this;
             Student = new StudentDTO();
             this.studentController = studentController;
+           // this.adresaController = adresaController;
+           // this.indeksController = indeksController;
+
             Student = selectedStudent;
 
         }
@@ -54,7 +61,10 @@ namespace GUI.View
             }*/
         }
 
-
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
             studentController.Delete(Student.Id);
@@ -63,7 +73,10 @@ namespace GUI.View
 
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
+            //adresaController.Update(Student.ToAdresa());
+           // indeksController.Update(Student.ToIndeks());
             studentController.Update(Student.ToStudent());
+
 
             Close();
         }

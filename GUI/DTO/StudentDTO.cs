@@ -337,7 +337,20 @@ namespace GUI.DTO
         }
         /// <summary>
 
+        private int adresaId;
 
+        public int AdresaId
+        {
+            get { return adresaId; }
+            set
+            {
+                if (value != adresaId)
+                {
+                    adresaId = value;
+                    OnPropertyChanged("AdresaId");
+                }
+            }
+        }
 
         private string ulica;
 
@@ -552,6 +565,7 @@ namespace GUI.DTO
         {
            // Adresa adresa = new Adresa(ulica, broj, grad, drzava);
             Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+            Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
            
             
            Student student= new Student(prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
@@ -560,7 +574,6 @@ namespace GUI.DTO
 
         public StudentDTO()
         {
-            Adresa = new Adresa();
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -582,7 +595,7 @@ namespace GUI.DTO
             
         }*/
 
-        public StudentDTO(Student student,Indeks indeks)
+        public StudentDTO(Student student,Indeks indeks,Adresa adresa)
         {
             Id = student.StudentId;
             Ime = student.Ime;
@@ -597,6 +610,11 @@ namespace GUI.DTO
 
             status = student.Status;
 
+            adresaId = adresa.AdresaId;
+            ulica = adresa.Ulica;
+            grad = adresa.Grad;
+            drzava = adresa.Drzava;
+            broj = adresa.Broj;
 
             indeksId = indeks.IndeksId;
             oznakaSmjera = indeks.OznakaSmjera;
@@ -609,6 +627,11 @@ namespace GUI.DTO
         public Indeks ToIndeks()
         {
             return new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+        }
+
+        public Adresa ToAdresa()
+        {
+            return new Adresa(adresaId, ulica, broj, grad, drzava);
         }
 
         protected virtual void OnPropertyChanged(string name)
