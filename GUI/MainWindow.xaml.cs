@@ -303,7 +303,7 @@ namespace GUI
             {
                 if (SelectedProfesor != null)
                 {
-                    UpdateProfesor updateProfesor = new UpdateProfesor(SelectedProfesor, ProfesorController);
+                    UpdateProfesor updateProfesor = new UpdateProfesor(SelectedProfesor, ProfesorController, AdresaController);
                     updateProfesor.Show();
                 }
                 else
@@ -678,29 +678,29 @@ namespace GUI
         //    }
         //}
         
-        private void UpdateStudenti()
-        {
-            Studenti.Clear();
-            List<Student>? studenti = StudentController.GetAllStudent(); // Metoda koja vraća sve studente
-            List<Indeks>? indeksi = IndeksController.GetAllIndexes();
-            if (studenti != null)
-            {
-                foreach (Student student in studenti)
-                    foreach(Indeks indeks in indeksi)
-                    Studenti.Add(new StudentDTO(student,indeks));  // Dodajemo studente u DTO listu
-            }
-        }
+        //private void UpdateStudenti()
+        //{
+        //    Studenti.Clear();
+        //    List<Student>? studenti = StudentController.GetAllStudent(); // Metoda koja vraća sve studente
+        //    List<Indeks>? indeksi = IndeksController.GetAllIndexes();
+        //    if (studenti != null)
+        //    {
+        //        foreach (Student student in studenti)
+        //            foreach(Indeks indeks in indeksi)
+        //            Studenti.Add(new StudentDTO(student,indeks));  // Dodajemo studente u DTO listu
+        //    }
+        //}
 
-        private void UpdatePredmeti()
-        {
-            Predmeti.Clear();
-            List<Predmet>? predmeti = PredmetController.DobaviSvePredmete(); // Metoda koja vraća sve predmete
-            if (predmeti != null)
-            {
-                foreach (Predmet predmet in predmeti)
-                    Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo predmete u DTO listu
-            }
-        }
+        //private void UpdatePredmeti()
+        //{
+        //    Predmeti.Clear();
+        //    List<Predmet>? predmeti = PredmetController.DobaviSvePredmete(); // Metoda koja vraća sve predmete
+        //    if (predmeti != null)
+        //    {
+        //        foreach (Predmet predmet in predmeti)
+        //            Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo predmete u DTO listu
+        //    }
+        //}
 
 
 

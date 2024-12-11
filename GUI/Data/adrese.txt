@@ -1,7 +1,5 @@
 0|Zeleznicka|12|Novi Sad|Srbija
-1||||
-2||||
-3||||
-4||||
-5||||
-6||||
+7|Vojvodjanska|20|Novi Sad|Srbija
+8|Vojvodjanska|20|Novi Sad|Sbija
+9|Pap Pavla|12|Novi Sad|Srbija
+10||||
