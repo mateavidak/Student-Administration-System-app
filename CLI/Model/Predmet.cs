@@ -109,6 +109,12 @@ namespace CLI.Model
             else
                 Semestar = Semestar.Zimski;
             GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
+
+            if (Profesor == null)
+            {
+                Profesor = new Profesor(); // Inicijalizujte objekat Profesor
+            }
+
             Profesor.ProfId = int.Parse(vrednosti[5]);
             //string Prezime = vrednosti[6];
            // string Ime = vrednosti[7];

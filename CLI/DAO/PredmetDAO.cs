@@ -23,6 +23,8 @@ namespace CLI.DAO
             _predmeti = _storage.Load();
 
             PredmetSubject = new Subject();
+            ProfesorDAO profesorDAO = new ProfesorDAO();
+
         }
 
         private int GenerateId()

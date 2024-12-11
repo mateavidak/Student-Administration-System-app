@@ -14,7 +14,7 @@ namespace GUI.DTO
     public class PredmetDTO : INotifyPropertyChanged
     {
 
-
+        /*
         public string ProfIdString
              { get
             {
@@ -25,7 +25,7 @@ namespace GUI.DTO
             {
                 Profesor.ProfId = int.Parse(value);
             }
-        }  
+        }  */
 
        /* public string ProfesorString
         {

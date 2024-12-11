@@ -29,7 +29,6 @@
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
-            <RowDefinition Height="*"></RowDefinition>
 
         </Grid.RowDefinitions>
 
@@ -37,11 +36,10 @@
         <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Naziv_predmeta"></Label>
         <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content=" Semestar"></Label>
         <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Godina_izvodjenja"></Label>
-        <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Id profesora"></Label>
-        <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Content="Espb"></Label>
+        <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Espb"></Label>
 
-        <Button Grid.Row="6" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
-        <Button Grid.Row="6" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>
+        <Button Grid.Row="5" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
+        <Button Grid.Row="5" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>
 
     
         <TextBox Grid.Row="0" Grid.Column="1"
@@ -67,13 +65,9 @@
         Margin="0,0,0,20">
         </TextBox>
 
-        <TextBox Grid.Row="4" Grid.Column="2"
-        Text="{Binding Predmet.ProfIdString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-        Margin="0,0,0,20">
-        </TextBox>
+       
 
-        <TextBox Grid.Row="5" Grid.Column="2"
+        <TextBox Grid.Row="4" Grid.Column="2"
         Text="{Binding Predmet.Espb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
         Margin="0,0,0,20">
