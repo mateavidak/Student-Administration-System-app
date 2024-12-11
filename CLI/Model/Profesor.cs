@@ -104,18 +104,18 @@ namespace CLI.Model
             string[] csvVrednosti =
             {
                 ProfId.ToString(),
-                Prezime.ToString(),
-                Ime.ToString(),
+                Prezime,
+                Ime,
                 DatumRodjenja.ToString(),
                 Adresa.AdresaId.ToString(),
                 Adresa.Ulica,
                 Adresa.Broj,
                 Adresa.Grad,
                 Adresa.Drzava,
-                Telefon.ToString(),
-                Email.ToString(),
-                BrojLicneKarte.ToString(),
-                Zvanje.ToString(),
+                Telefon,
+                Email,
+                BrojLicneKarte,
+                Zvanje,
                 GodineStaza.ToString()
             };
 

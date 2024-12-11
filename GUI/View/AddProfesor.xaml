@@ -32,16 +32,23 @@
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
         <Label Grid.Row="0" Grid.Column="0">Prezime</Label>
         <Label Grid.Row="1" Grid.Column="0">Ime</Label>
         <Label Grid.Row="2" Grid.Column="0">Datum rodjenja</Label>
-        <Label Grid.Row="3" Grid.Column="0">Adresa</Label>
-        <Label Grid.Row="4" Grid.Column="0">Telefon</Label>
-        <Label Grid.Row="5" Grid.Column="0">Email</Label>
-        <Label Grid.Row="6" Grid.Column="0">Broj licne karte</Label>
-        <Label Grid.Row="7" Grid.Column="0">Zvanje</Label>
-        <Label Grid.Row="8" Grid.Column="0">Godine staza</Label>
+        <Label Grid.Row="3" Grid.Column="0">Ulica</Label>
+        <Label Grid.Row="4" Grid.Column="0">Broj</Label>
+        <Label Grid.Row="5" Grid.Column="0">Grad</Label>
+        <Label Grid.Row="6" Grid.Column="0">Drzava</Label>     
+        
+        <Label Grid.Row="7" Grid.Column="0">Telefon</Label>
+        <Label Grid.Row="8" Grid.Column="0">Email</Label>
+        <Label Grid.Row="9" Grid.Column="0">Broj licne karte</Label>
+        <Label Grid.Row="10" Grid.Column="0">Zvanje</Label>
+        <Label Grid.Row="11" Grid.Column="0">Godine staza</Label>
 
         <TextBox Grid.Row="0" Grid.Column="1"
                  Text="{Binding Profesor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
@@ -62,38 +69,58 @@
         <DatePicker Focusable="False" x:Name="DatePicker" Grid.Column="1" HorizontalAlignment="Center" Grid.Row="2" VerticalAlignment="Center" Width="200" SelectedDate="{Binding Profesor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, ValidatesOnDataErrors=True}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
         <TextBox Grid.Row="3" Grid.Column="1"
-          Text="{Binding Profesor.AdresaString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+          Text="{Binding Profesor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
+
         <TextBox Grid.Row="4" Grid.Column="1"
+  Text="{Binding Profesor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+  Margin="0 0 0 20">
+        </TextBox>
+
+        <TextBox Grid.Row="5" Grid.Column="1"
+  Text="{Binding Profesor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+  Margin="0 0 0 20">
+        </TextBox>
+
+        <TextBox Grid.Row="6" Grid.Column="1"
+  Text="{Binding Profesor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+  Margin="0 0 0 20">
+        </TextBox>
+
+
+        <TextBox Grid.Row="7" Grid.Column="1"
           Text="{Binding Profesor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
-        <TextBox Grid.Row="5" Grid.Column="1"
+        <TextBox Grid.Row="8" Grid.Column="1"
           Text="{Binding Profesor.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
-        <TextBox Grid.Row="6" Grid.Column="1"
+        <TextBox Grid.Row="9" Grid.Column="1"
           Text="{Binding Profesor.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
 
-        <ComboBox Grid.Row="7" Grid.Column="1" ItemsSource="{Binding Zvanja}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
+        <ComboBox Grid.Row="10" Grid.Column="1" ItemsSource="{Binding Zvanja}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
         </ComboBox>
 
-        <TextBox Grid.Row="8" Grid.Column="1"
+        <TextBox Grid.Row="11" Grid.Column="1"
           Text="{Binding Profesor.GodineStaza, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
           Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
           Margin="0 0 0 20">
         </TextBox>
 
 
-        <Button Grid.Row="9" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
-        <Button Grid.Row="9" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>
+        <Button Grid.Row="12" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
+        <Button Grid.Row="12" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>
     </Grid>
 </Window>
 

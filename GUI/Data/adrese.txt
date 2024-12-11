@@ -1,6 +1,7 @@
-0||||
-1|lo|3|fd|hh
+0|Zeleznicka|12|Novi Sad|Srbija
+1||||
 2||||
 3||||
 4||||
 5||||
+6||||

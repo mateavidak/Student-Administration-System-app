@@ -113,9 +113,9 @@ namespace GUI
 
         private IndeksController IndeksController { get; set; }
 
+        private KatedraController KatedraController { get; set; }  
+        
         private AdresaController AdresaController { get; set; }
-
-        private KatedraController KatedraController { get; set; }       
 
         public MainViewModel ViewModel { get; }
         private StudentDAO studentDao { get; set; }
@@ -142,6 +142,7 @@ namespace GUI
             ProfesorController.Subscribe(this);
             PredmetController.Subscribe(this);
             IndeksController.Subscribe(this);
+            AdresaController.Subscribe(this);
 
             SetInitialWindowSize();
 
@@ -173,7 +174,28 @@ namespace GUI
         public void Update()
         {
             Profesori.Clear();
-            foreach (Profesor profesor in ProfesorController.GetAllProfesori()) Profesori.Add(new ProfesorDTO(profesor));
+
+            foreach (Profesor profesor in ProfesorController.GetAllProfesori())
+            {
+                Adresa adresa = AdresaController.getAddressById(profesor.Adresa.AdresaId);
+                Profesori.Add(new ProfesorDTO(profesor, adresa));
+            }
+            //var adrese = AdresaController.GetAllAdrese();
+            //var profesori = ProfesorController.GetAllProfesori();
+
+
+            //foreach (Adresa adresa in adrese)
+            //{
+
+            //    Profesor profesor = profesori.FirstOrDefault(p => p.Adresa.AdresaId == adresa.AdresaId);
+
+            //    if (profesor != null)
+            //    {
+            //        Profesori.Add(new ProfesorDTO(profesor, adresa));
+            //    }
+
+            //}
+
 
             Predmeti.Clear();
             foreach (Predmet predmet in PredmetController.DobaviSvePredmete()) Predmeti.Add(new PredmetDTO(predmet));
@@ -213,7 +235,7 @@ namespace GUI
                 }
                 else if (selectedTab.Header.ToString() == "Profesori")
                 {
-                    AddProfesor addProfesorWindow = new AddProfesor(ProfesorController);
+                    AddProfesor addProfesorWindow = new AddProfesor(ProfesorController, AdresaController);
                     addProfesorWindow.Show();   
                 }
                 else if (selectedTab.Header.ToString() == "Predmeti")
@@ -646,17 +668,17 @@ namespace GUI
             }
         }
 
-        private void UpdateProfesori()
-        {
-            Profesori.Clear();
-            List<Profesor>? profesori = ProfesorController.GetAllProfesori(); // Metoda koja vraća sve profesore
-            if (profesori != null)
-            {
-                foreach (Profesor profesor in profesori)
-                    Profesori.Add(new ProfesorDTO(profesor));  // Dodajemo profesore u DTO listu
-            }
-        }
-        /*
+        //private void UpdateProfesori()
+        //{
+        //    Profesori.Clear();
+        //    List<Profesor>? profesori = ProfesorController.GetAllProfesori(); // Metoda koja vraća sve profesore
+        //    if (profesori != null)
+        //    {
+        //        foreach (Profesor profesor in profesori)
+        //            Profesori.Add(new ProfesorDTO(profesor, adresa));  // Dodajemo profesore u DTO listu
+        //    }
+        //}
+        
         private void UpdateStudenti()
         {
             Studenti.Clear();
