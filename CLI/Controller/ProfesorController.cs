@@ -43,7 +43,10 @@ namespace CLI.Controller
             }
         }
 
-
+        public Profesor? GetProfesorById(int profesorId)
+        {
+            return _profesori.GetProfesorById(profesorId);
+        }
         public void Save()
         {
             _profesori.Save();

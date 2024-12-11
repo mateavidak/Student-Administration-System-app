@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using GUI.DTO;
 using CLI.Controller;
 using CLI.Model;
+using System.Net;
 
 namespace GUI.View
 {
@@ -27,13 +28,16 @@ namespace GUI.View
 
         private ProfesorController profesorController;
 
-        public AddProfesor(ProfesorController profesorController)
+        private AdresaController adresaController;
+
+        public AddProfesor(ProfesorController profesorController, AdresaController adresaController)
         {
             InitializeComponent();
             DataContext = this;
             Profesor = new ProfesorDTO();
+            this.adresaController = adresaController;
             this.profesorController = profesorController;
-
+            
         }
 
         public List<string> Zvanja { get; set; } = new List<string> { "Redovan", "Vanredan" }; //za realizaciju comboboxa
@@ -41,23 +45,27 @@ namespace GUI.View
       
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            try
-            {
+            
+             
+                    adresaController.Add(Profesor.ToAdresa());
+                    profesorController.Add(Profesor.ToProfesor());
+
+
+
+                    Close();
+                
+               
                 //if (Profesor.IsValid)
                 //{
-                    profesorController.Add(Profesor.ToProfesor());
-                    Close();
-                //}
+                //    profesorController.Add(Profesor.ToProfesor());
+                //    Close();
+                ////}
                 //else 
                 //{
-                  //  MessageBox.Show("Profesor can not be created. Not all fields are valid.");
+                //  MessageBox.Show("Profesor can not be created. Not all fields are valid.");
                 //}
-                
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Došlo je do greške: " + ex.Message);
-            }
+
+            
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)

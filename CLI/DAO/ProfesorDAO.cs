@@ -76,7 +76,7 @@ namespace CLI.DAO
             return profesor;
         }
 
-        private Profesor? GetProfesorById(int id)
+        public Profesor? GetProfesorById(int id)
         {
             return _profesori.Find(p => p.ProfId == id);
         }

@@ -8,31 +8,18 @@ using System.ComponentModel;
 using CLI.Model;
 using System.Text.RegularExpressions;
 using System.Reflection;
+using System.IO;
+using System.Net;
+using System.Xml.Linq;
+using CLI.DAO;
 
 namespace GUI.DTO
 {
     public class ProfesorDTO : INotifyPropertyChanged
     {
 
-        public string AdresaString
-        {
-            get
-            {
-                return $"{Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
-            }
-            set
-            {
-                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length >= 3)
-                {
-                    Adresa.Ulica = parts[0].Trim();
-                    Adresa.Broj = parts[1].Trim();
-                    Adresa.Grad = parts[2].Trim();
-                    Adresa.Drzava = parts[3].Trim();
-                }
-            }
-        }
-        public int ProfId {  get; set; }
+
+        public int ProfId { get; set; }
 
         private string prezime;
 
@@ -170,142 +157,217 @@ namespace GUI.DTO
                 }
             }
         }
-        private Adresa adresa;
-
-        public Adresa Adresa
+        private int adresaId;
+        public int AdresaId
         {
             get
             {
-                return adresa;
+                return adresaId;
             }
             set
             {
-                if (adresa != value)
+                if (value != adresaId)
                 {
-                    adresa = value;
-                    OnPropertyChanged("Adresa");
+                    adresaId = value;
+                    OnPropertyChanged("AdresaId");
                 }
             }
         }
-
-       
-
-        public string Error => null;
-
-        private Regex _ImeRegex = new Regex("[A - Za - z]+");
-
-        private Regex _BrojRegex = new Regex("[0-9]+");
-
-        private Regex _EmailRegex = new Regex("^[a-zA-Z0-9\\.]+@[a-zA-Z0-9\\.]+\\.[a-zA-Z]{2,}$");
-
-        public string this[string columnName]
+        private string ulica;
+        public string Ulica
         {
             get
             {
-                if (columnName == "Prezime")
-                {
-                    if (string.IsNullOrEmpty(Prezime))
-                        return "Surname is required";
-
-                    Match match = _ImeRegex.Match(Prezime);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-
-                }
-                else if (columnName == "Ime")
-                {
-                    if (string.IsNullOrEmpty(Ime))
-                        return "Name is required";
-
-                    Match match = _ImeRegex.Match(Ime);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-
-
-                }
-                else if (columnName == "Telefon")
-                {
-
-                    if (string.IsNullOrEmpty(Telefon))
-                        return "Telephone is required";
-
-                    Match match = _BrojRegex.Match(Telefon);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-
-
-                }
-
-                else if (columnName == "Email")
-                {
-                    if (string.IsNullOrEmpty(Email))
-                        return "Email is required";
-                    Match match = _EmailRegex.Match(Email);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-                }
-
-                else if (columnName == "Broj licne karte")
-                {
-                    if (string.IsNullOrEmpty(BrojLicneKarte))
-                        return "ID number is required";
-                    Match match = _BrojRegex.Match(BrojLicneKarte);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-                }
-
-                else if (columnName == "Godine staza")
-                {
-
-                    if (GodineStaza < 0)
-                        return "Work years must be non-negative ";
-
-
-                }
-
-                return null;
+                return ulica;
             }
-
+            set
+            {
+                if (value != ulica)
+                {
+                    ulica = value;
+                    OnPropertyChanged("Ulica");
+                }
+            }
         }
-
-
-        private readonly string[] _validatedProperties = { "Prezime", "Ime",  "Telefon", "Email", "Broj licne karte", "Godine staza" };
-
-        public bool IsValid
+        private string broj;
+        public string Broj
         {
             get
             {
-                foreach (var property in _validatedProperties)
+                return broj;
+            }
+            set
+            {
+                if (value != broj)
                 {
-                    if (this[property] != null)
-                    {
-
-                        return false;
-                    }
+                    broj = value;
+                    OnPropertyChanged("Broj");
                 }
-                return true;
-
             }
         }
+        private string grad;
+        public string Grad
+        {
+            get
+            {
+                return grad;
+            }
+            set
+            {
+                if (value != grad)
+                {
+                    grad = value;
+                    OnPropertyChanged("Grad");
+                }
+            }
+        }
+        private string drzava;
+        public string Drzava
+        {
+            get
+            {
+                return drzava;
+            }
+            set
+            {
+                if (value != drzava)
+                {
+                    drzava = value;
+                    OnPropertyChanged("Drzava");
+                }
+            }
+        }
+
+
+
+        //public string Error => null;
+
+        //private Regex _ImeRegex = new Regex("[A - Za - z]+");
+
+        //private Regex _BrojRegex = new Regex("[0-9]+");
+
+        //private Regex _EmailRegex = new Regex("^[a-zA-Z0-9\\.]+@[a-zA-Z0-9\\.]+\\.[a-zA-Z]{2,}$");
+
+        //public string this[string columnName]
+        //{
+        //    get
+        //    {
+        //        if (columnName == "Prezime")
+        //        {
+        //            if (string.IsNullOrEmpty(Prezime))
+        //                return "Surname is required";
+
+        //            Match match = _ImeRegex.Match(Prezime);
+        //            if (!match.Success)
+        //                return "Format not good. Try again";
+
+        //        }
+        //        else if (columnName == "Ime")
+        //        {
+        //            if (string.IsNullOrEmpty(Ime))
+        //                return "Name is required";
+
+        //            Match match = _ImeRegex.Match(Ime);
+        //            if (!match.Success)
+        //                return "Format not good. Try again";
+
+
+        //        }
+        //        else if (columnName == "Telefon")
+        //        {
+
+        //            if (string.IsNullOrEmpty(Telefon))
+        //                return "Telephone is required";
+
+        //            Match match = _BrojRegex.Match(Telefon);
+        //            if (!match.Success)
+        //                return "Format not good. Try again";
+
+
+        //        }
+
+        //        else if (columnName == "Email")
+        //        {
+        //            if (string.IsNullOrEmpty(Email))
+        //                return "Email is required";
+        //            Match match = _EmailRegex.Match(Email);
+        //            if (!match.Success)
+        //                return "Format not good. Try again";
+        //        }
+
+        //        else if (columnName == "Broj licne karte")
+        //        {
+        //            if (string.IsNullOrEmpty(BrojLicneKarte))
+        //                return "ID number is required";
+        //            Match match = _BrojRegex.Match(BrojLicneKarte);
+        //            if (!match.Success)
+        //                return "Format not good. Try again";
+        //        }
+
+        //        else if (columnName == "Godine staza")
+        //        {
+
+        //            if (GodineStaza < 0)
+        //                return "Work years must be non-negative ";
+
+
+        //        }
+
+        //        return null;
+        //    }
+
+        //}
+
+
+        //private readonly string[] _validatedProperties = { "Prezime", "Ime",  "Telefon", "Email", "Broj licne karte", "Godine staza" };
+
+        //public bool IsValid
+        //{
+        //    get
+        //    {
+        //        foreach (var property in _validatedProperties)
+        //        {
+        //            if (this[property] != null)
+        //            {
+
+        //                return false;
+        //            }
+        //        }
+        //        return true;
+
+        //    }
+        //}
 
 
         public Profesor ToProfesor()
         {
-            return new Profesor(prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza);
+            Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
+            return new Profesor(ProfId, prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza);
         }
 
-        public ProfesorDTO() {
-            adresa = new Adresa();
+        public Adresa ToAdresa()
+        {
+            return new Adresa(adresaId, ulica, broj, grad, drzava);
+
+        }
+        public ProfesorDTO()
+        {
+
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public ProfesorDTO(Profesor profesor)
+        public ProfesorDTO(Profesor profesor, Adresa adresa)
         {
             ProfId = profesor.ProfId;
             Prezime = profesor.Prezime;
             Ime = profesor.Ime;
             DatumRodjenja = profesor.DatumRodjenja.ToDateTime(TimeOnly.MinValue);
+            adresaId = adresa.AdresaId;
+            ulica = adresa.Ulica;
+            broj = adresa.Broj;
+            grad = adresa.Grad;
+            drzava = adresa.Drzava;
             adresa = profesor.Adresa;
             telefon = profesor.Telefon;
             Email = profesor.Email;
@@ -321,5 +383,6 @@ namespace GUI.DTO
                 PropertyChanged(this, new PropertyChangedEventArgs(name));
             }
         }
+
     }
 }
