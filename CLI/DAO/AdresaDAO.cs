@@ -26,7 +26,7 @@ namespace CLI.DAO
             AdresaSubject=new Subject();
         }
 
-        private int GenerateId()
+        public int GenerateId()
         {
             if (_adrese.Count == 0) return 0;
             return _adrese[^1].AdresaId + 1;

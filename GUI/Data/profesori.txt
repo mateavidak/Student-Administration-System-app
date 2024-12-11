@@ -1,3 +1,0 @@
-0|Milic|Milica|11/2/2024|0|Zeleznicka|12|Novi Sad|Srbija|069876543|milic.milica@uns.ac.rs|112233445|Redovan|3
-1|Miric|Mira|7/1/1979|0|Vojvodjanska|20|Novi Sad|Sbija|0692286954|miric.mira@uns.ac.rs|982260541|Redovan|10
-2|Vujovic|Nikola|8/1/1989|0|Pap Pavla|12|Novi Sad|Srbija|0628769928|vujovic.nikola@uns.ac.rs|47662942|Vanredan|5

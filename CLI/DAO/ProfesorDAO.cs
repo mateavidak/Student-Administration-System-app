@@ -24,6 +24,11 @@ namespace CLI.DAO
             _storage = new Storage<Profesor>("profesori.txt");
             _profesori = _storage.Load();
             ProfesorSubject = new Subject();
+            /*
+            foreach (Profesor profesor in DobaviSveProfesore())
+            {
+                profesor.Adresa.AdresaId = AdresaDAO.GetAdresaById(profesor.Adresa.AdresaId);
+            }*/
         }
 
         private int GenerateId()
