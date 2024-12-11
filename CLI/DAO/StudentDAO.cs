@@ -35,7 +35,10 @@ namespace CLI.DAO
         public Student AddStudent(Student student)
         {
             student.StudentId = GenerateId();
-            _studenti.Add(student);
+            AdresaDAO adresaDAO = new AdresaDAO();
+            student.Adresa.AdresaId = adresaDAO.GenerateId();
+
+
             _storage.Save(_studenti);
             StudentSubject.NotifyObservers();
 

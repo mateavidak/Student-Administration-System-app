@@ -323,8 +323,8 @@ namespace GUI
                 if (SelectedPredmet != null)
                 {
 
-                    UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet,PredmetController);
-                    updatePredmet.ShowDialog();
+                    UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet,PredmetController,ProfesorController);
+                    updatePredmet.Show();
                 }
                 else
                 {

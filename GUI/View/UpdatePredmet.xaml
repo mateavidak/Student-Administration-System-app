@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
         Title="UpdatePredmet" Height="450" Width="800">
-    
-    
+
+
     <TabControl x:Name="TabControl_IzmenaProfesora">
         <TabItem Header="Informacije" Margin="-2,-4,-2,0">
 
@@ -29,6 +29,7 @@
                     <RowDefinition Height="*"></RowDefinition>
                     <RowDefinition Height="*"></RowDefinition>
                     <RowDefinition Height="*"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
 
                 </Grid.RowDefinitions>
 
@@ -37,8 +38,8 @@
                 <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"  Content="Naziv predmeta"></Label>
                 <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Semestar"></Label>
                 <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Godina izvodjenja"></Label>
-                <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Content="Predmetni profesor"></Label>
-                <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Content="Espb"></Label>
+                <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Content="Espb"></Label>
+
 
 
                 <TextBox Grid.Row="0" Grid.Column="1"
@@ -59,21 +60,31 @@
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <TextBox Grid.Row="4" Grid.Column="1" x:Name="TextBoxPredmetniProf"
-                Text="{Binding Path=Predmet.ProfIdString, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                Margin="6,10,90,10">
+                <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Content="Predmetni profesor"></Label>
 
-                </TextBox>
+                <TextBox x:Name="ProfaString" Margin="6,10,10,10" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Height="25" IsReadOnly="True" Grid.Row="5" Grid.Column="1"/>
 
 
-                <TextBox Grid.Row="5" Grid.Column="1"
+
+                <TextBox Grid.Row="4" Grid.Column="1"
                 Text="{Binding Path=Predmet.Espb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <Button Grid.Row="6" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Sacuvaj</Button>
-                <Button Grid.Row="6" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="37,13,0,8" Grid.Column="1">Ponisti</Button>
+                <Button Grid.Row="7" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Sacuvaj</Button>
+                <Button Grid.Row="7" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="37,13,0,8" Grid.Column="1">Ponisti</Button>
 
+                
+
+                <Button x:Name="DodajDugme" Content="Dodaj profesora" 
+        HorizontalAlignment="Left" VerticalAlignment="Center"
+        Width="110" Height="35" FontSize="14" Click="DodajProfu_Click"
+        Grid.Row="6" Grid.Column="1" Margin="50,0,0,0"/>
+
+                <Button x:Name="ObrisiDugme" Content="Obrisi profesora" 
+        HorizontalAlignment="Left" VerticalAlignment="Center"
+        Width="103" Height="35" FontSize="12" Click="ObrisiProfu_Click"
+        Grid.Row="6" Grid.Column="1" Margin="197,0,0,0"/>
             </Grid>
         </TabItem>
     </TabControl>

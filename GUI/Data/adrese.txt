@@ -1,6 +1,0 @@
-0||||
-1||||
-2||||
-3|Vojvodjanska|50|Beograd|Srbija
-4|Novosadska|12|Beograd|Srbija
-5|Zeleznicka|12|Novi Sad|Srbija
