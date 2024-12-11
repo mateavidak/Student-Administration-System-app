@@ -304,7 +304,7 @@ namespace GUI
             {
                 if (SelectedProfesor != null)
                 {
-                    UpdateProfesor updateProfesor = new UpdateProfesor(SelectedProfesor, ProfesorController);
+                    UpdateProfesor updateProfesor = new UpdateProfesor(SelectedProfesor, ProfesorController, AdresaController);
                     updateProfesor.Show();
                 }
                 else
@@ -693,16 +693,16 @@ namespace GUI
             }
         }*/
 
-        private void UpdatePredmeti()
-        {
-            Predmeti.Clear();
-            List<Predmet>? predmeti = PredmetController.DobaviSvePredmete(); // Metoda koja vraća sve predmete
-            if (predmeti != null)
-            {
-                foreach (Predmet predmet in predmeti)
-                    Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo predmete u DTO listu
-            }
-        }
+        //private void UpdatePredmeti()
+        //{
+        //    Predmeti.Clear();
+        //    List<Predmet>? predmeti = PredmetController.DobaviSvePredmete(); // Metoda koja vraća sve predmete
+        //    if (predmeti != null)
+        //    {
+        //        foreach (Predmet predmet in predmeti)
+        //            Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo predmete u DTO listu
+        //    }
+        //}
 
 
 

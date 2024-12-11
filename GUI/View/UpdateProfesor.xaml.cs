@@ -22,7 +22,7 @@ using System.Windows.Shapes;
 
 namespace GUI.View
 {
-    public partial class UpdateProfesor : Window, INotifyPropertyChanged
+    public partial class UpdateProfesor : Window//, INotifyPropertyChanged
     {
 
         public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan" };
@@ -31,21 +31,25 @@ namespace GUI.View
 
         public ProfesorDTO Profesor { get; set; }
         private ProfesorController profesorController;
-        public event PropertyChangedEventHandler? PropertyChanged;
-        public ObservableCollection<PredmetDTO> Predmeti { get; set; }
+        private AdresaController adresaController;
+       // public event PropertyChangedEventHandler? PropertyChanged;
+        //public ObservableCollection<PredmetDTO> Predmeti { get; set; }
 
-        public UpdateProfesor(ProfesorDTO selectedProfesor, ProfesorController profesorController)
+        public UpdateProfesor(ProfesorDTO selectedProfesor, ProfesorController profesorController, AdresaController adresaController)
         {
             InitializeComponent();
             DataContext = this;
             Profesor = selectedProfesor; //selektovani profesor
             profesorController = new ProfesorController();
+            this.profesorController = profesorController;
+            this.adresaController = adresaController;
         }
 
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                adresaController.Update(Profesor.ToAdresa());
                 profesorController.Update(Profesor.ToProfesor());
                 Close();
             }
@@ -55,13 +59,15 @@ namespace GUI.View
             }
         }
 
-      //  private void Delete_Click(object sender, RoutedEventArgs e)
-       // {
-         //   profesorController.Delete(Profesor.ProfId);
-          //  Close();
+        //  private void Delete_Click(object sender, RoutedEventArgs e)
+        // {
+        //   profesorController.Delete(Profesor.ProfId);
+        //  Close();
         //}
 
-        private void Cancel_Click(object sender, RoutedEventArgs e)
+      
+
+            private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }
