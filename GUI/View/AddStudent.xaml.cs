@@ -48,22 +48,25 @@ namespace GUI.View
         private void Add_Click(object sender, RoutedEventArgs e)
         {
 
-            indeksController.Add(Student.ToIndeks());
-            adresaController.Add(Student.ToAdresa());
-            studentController.Add(Student.ToStudent());
+           // indeksController.Add(Student.ToIndeks());
+           // adresaController.Add(Student.ToAdresa());
+            //studentController.Add(Student.ToStudent());
 
            
-            Close();
+          //  Close();
              //ZA VALIDACIJU
-            /*if (Student.IsValid)
-            {
+           // if (Student.IsValid)
+           // {
+
+                indeksController.Add(Student.ToIndeks());
+                adresaController.Add(Student.ToAdresa());
                 studentController.Add(Student.ToStudent());
                 Close();
-            }
-            else
-            {
+           // }
+           // else
+            //{
                 MessageBox.Show("Student can not be created. Not all fields are valid.");
-            }*/
+            //}
         }
 
 

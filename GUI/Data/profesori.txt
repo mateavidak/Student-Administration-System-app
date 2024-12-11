@@ -1,3 +1,0 @@
-0|Milic|Milica|11/24/2024|0|Zeleznicka|12|Novi Sad|Srbija|069876543|milic.milica@uns.ac.rs|112233445|Redovan|3
-1|dfg||1/1/0001|0|||||||||0
-2||szxd|1/1/0001|0|||||||||0

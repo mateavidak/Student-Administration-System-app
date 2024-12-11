@@ -329,7 +329,7 @@ namespace GUI
             {
                 if (SelectedStudent != null)
                 {
-                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent);
+                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent,AdresaController,IndeksController);
                     updateStudent.Show();
                     
                 }
@@ -678,7 +678,7 @@ namespace GUI
         //            Profesori.Add(new ProfesorDTO(profesor, adresa));  // Dodajemo profesore u DTO listu
         //    }
         //}
-        
+        /*
         private void UpdateStudenti()
         {
             Studenti.Clear();

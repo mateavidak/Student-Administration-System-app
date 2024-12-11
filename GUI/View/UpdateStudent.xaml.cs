@@ -13,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using CLI.Model;
 
 namespace GUI.View
 {
@@ -21,6 +22,31 @@ namespace GUI.View
     /// </summary>
     public partial class UpdateStudent : Window
     {
+
+
+
+        public MainWindow SelectedStudent { get; set; }
+        public string prezime;
+        public string ime;
+        public DateOnly datumRodjenja;
+        public string kontaktTelefon;
+        public int adresaId;
+        public string ulica;
+        public string broj;
+        public string grad;
+        public string drzava;
+        public Adresa adresa;
+        public int indeksId;
+        public string oznakaSmjera;
+        public int brojUpisa;
+        public int godinaUpisa;
+        public int Espb;
+        public DateTime dateTime { get; set; }
+        public string Email;
+        public Indeks indeks;
+
+       public int Id;
+
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
@@ -31,35 +57,44 @@ namespace GUI.View
         public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
 
 
-        public UpdateStudent(StudentController studentController,StudentDTO selectedStudent)
+        public UpdateStudent(StudentController studentController,StudentDTO selectedStudent,AdresaController adresaController,IndeksController indeksController)
         {
             InitializeComponent();
             DataContext = this;
             Student = new StudentDTO();
+
+            ime = this.Student.Ime;
+            prezime = this.Student.Prezime;
+            Email = this.Student.EmailAdresa;
+            Id = this.Student.Id;
+            this.datumRodjenja = new DateOnly(datumRodjenja.Year, datumRodjenja.Month, datumRodjenja.Day);
+            kontaktTelefon = this.Student.KontaktTelefon;
+
+            indeksId = this.Student.IndeksId;
+            oznakaSmjera = this.Student.OznakaSmjera;
+            brojUpisa = this.Student.BrojUpisa;
+            godinaUpisa = this.Student.GodinaUpisa;
+            Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+
+            adresaId = this.Student.AdresaId;
+            ulica = this.Student.Ulica;
+            broj = this.Student.Broj;
+            grad = this.Student.Grad;
+            drzava = this.Student.Drzava;
+            Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
+
+
+
+            DataContext = this;
+
             this.studentController = studentController;
-           // this.adresaController = adresaController;
-           // this.indeksController = indeksController;
+            this.adresaController = adresaController;
+            this.indeksController = indeksController;
 
             Student = selectedStudent;
 
         }
 
-        private void Add_Click(object sender, RoutedEventArgs e)
-        {
-
-            studentController.Add(Student.ToStudent());
-            Close();
-            /* ZA VALIDACIJU
-            if (Student.IsValid)
-            {
-                vehiclesController.Add(Vehicle.ToVehicle());
-                Close();
-            }
-            else
-            {
-                MessageBox.Show("Vehicle can not be created. Not all fields are valid.");
-            }*/
-        }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
@@ -73,8 +108,9 @@ namespace GUI.View
 
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
-            //adresaController.Update(Student.ToAdresa());
-           // indeksController.Update(Student.ToIndeks());
+
+            adresaController.Update(Student.ToAdresa());
+            indeksController.Update(Student.ToIndeks());
             studentController.Update(Student.ToStudent());
 
 
