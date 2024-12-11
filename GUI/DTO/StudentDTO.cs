@@ -593,6 +593,7 @@ namespace GUI.DTO
             indeks = student.Indeks;
             trenutnaGodinaStudija = student.TrenutnaGodinaStudija;
             adresa = student.Adresa;
+            prosjecnaOcjena = student.ProsjecnaOcjena;
 
             status = student.Status;
 
@@ -601,7 +602,7 @@ namespace GUI.DTO
             oznakaSmjera = indeks.OznakaSmjera;
             brojUpisa = indeks.BrojUpisa;
             godinaUpisa = indeks.GodinaUpisa;
-           // printIndex = indeks.OznakaSmjera + indeks.BrojUpisa + "/" + indeks.GodinaUpisa;
+            printIndex = indeks.OznakaSmjera + indeks.BrojUpisa + "/" + indeks.GodinaUpisa;
         }
 
 

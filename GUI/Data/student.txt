@@ -1,1 +1,2 @@
-0|Jankovic|Jana|4.12.2024.|fd|fd|fd|fd|0643|dss|0|ra|104|2022|1|0|B
+0|jankic|janko|7.11.2024.|1|jgg|ddddd|d|dd|43423|gmaiil|0|RA|104|2023|3|0|S
+1|jankic|janko|7.11.2024.|1|jgg|ddddd|d|dd|43423|gmaiil|0|RA|104|2022|3|0|S

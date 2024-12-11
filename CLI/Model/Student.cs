@@ -122,14 +122,14 @@ namespace CLI.Model
             KontaktTelefon = values[9];
             EmailAdresa = values[10];
 
-            int indeksId = int.Parse(values[10]);
-            string oznakaSmjera = values[11];
-            int brojUpisa =int.Parse( values[12]);
-            int godinaUpisa = int.Parse(values[13]);
-            Indeks = new Indeks(oznakaSmjera,brojUpisa,godinaUpisa);
-            TrenutnaGodinaStudija = int.Parse(values[14]);
-            ProsjecnaOcjena = double.Parse(values[15]);
-            if (values[16].Equals("B"))
+            int indeksId = int.Parse(values[11]);
+            string oznakaSmjera = values[12];
+            int brojUpisa =int.Parse( values[13]);
+            int godinaUpisa = int.Parse(values[14]);
+            Indeks = new Indeks(indeksId,oznakaSmjera,brojUpisa,godinaUpisa);
+            TrenutnaGodinaStudija = int.Parse(values[15]);
+            ProsjecnaOcjena = double.Parse(values[16]);
+            if (values[17].Equals("B"))
             {
                 Status = Status.B; 
             }
