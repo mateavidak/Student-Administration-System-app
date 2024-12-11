@@ -1,1 +1,2 @@
-0|Jankovic|Jna|1.1.0001.|0|||||||0||0|0|0|0|B
+0|Maric|Mara|11/25/2024|0|Novosadska|12|Beograd|Srbija|1234567890|asdfgh|0|RA|123|1234|2|0|B
+1|Viktorovic|Viktor|11/25/2024|0|Zeleznicka|12|Novi Sad|Srbija|12345678|asdfg|0|EE|123|4321|2|0|B

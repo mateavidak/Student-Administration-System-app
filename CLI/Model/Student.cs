@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace CLI.Model
 {
-    public enum Status { B,S};
+    public enum Status { B, S };
     public class Student : ISerializable
     {
         public int StudentId {  get; set; } //DAO
@@ -30,6 +30,7 @@ namespace CLI.Model
 
         public double ProsjecnaOcjena { get; set; }
 
+        
         public Status Status { get; set; }
 
 
