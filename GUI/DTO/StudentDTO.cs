@@ -16,25 +16,25 @@ namespace GUI.DTO
     public class StudentDTO:INotifyPropertyChanged,IDataErrorInfo
     {
 
-        public string AdresaString
-        {
-            get
-            {
-                return $"{Adresa.AdresaId}, {Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
-            }
-            set
-            {
-                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length >= 3)
-                {
-                    Adresa.AdresaId = int.Parse(parts[0].Trim());
-                    Adresa.Ulica = parts[1].Trim();
-                    Adresa.Broj = parts[2].Trim();
-                    Adresa.Grad = parts[3].Trim();
-                    Adresa.Drzava = parts[4].Trim();
-                }
-            }
-        }
+        //public string AdresaString
+        //{
+        //    get
+        //    {
+        //        return $"{Adresa.AdresaId}, {Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
+        //    }
+        //    set
+        //    {
+        //        var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+        //        if (parts.Length >= 3)
+        //        {
+        //            Adresa.AdresaId = int.Parse(parts[0].Trim());
+        //            Adresa.Ulica = parts[1].Trim();
+        //            Adresa.Broj = parts[2].Trim();
+        //            Adresa.Grad = parts[3].Trim();
+        //            Adresa.Drzava = parts[4].Trim();
+        //        }
+        //    }
+        //}
         /*
         public string IndeksString
         {
@@ -325,19 +325,19 @@ namespace GUI.DTO
         }
 
 
-        private Adresa adresa;
-        public Adresa Adresa
-        {
-            get { return adresa; }
-            set
-            {
-                if (value != adresa)
-                {
-                    adresa = value;
-                    OnPropertyChanged("Adresa");
-                }
-            }
-        }
+        //private Adresa adresa;
+        //public Adresa Adresa
+        //{
+        //    get { return adresa; }
+        //    set
+        //    {
+        //        if (value != adresa)
+        //        {
+        //            adresa = value;
+        //            OnPropertyChanged("Adresa");
+        //        }
+        //    }
+        //}
         /// <summary>
 
         private int adresaId;
@@ -439,7 +439,7 @@ namespace GUI.DTO
 
 
 
-
+        /*
         private Regex _imeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _adresaRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _prezimeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
@@ -722,7 +722,7 @@ namespace GUI.DTO
                 return true;
 
             }
-        }
+        }*/
         public Student ToStudent()
         {
            // Adresa adresa = new Adresa(ulica, broj, grad, drzava);

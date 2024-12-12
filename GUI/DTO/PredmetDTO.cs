@@ -11,7 +11,7 @@ using System.Reflection;
 
 namespace GUI.DTO
 {
-    public class PredmetDTO : INotifyPropertyChanged
+    public class PredmetDTO : INotifyPropertyChanged, IDataErrorInfo
     {
 
         /*
@@ -163,18 +163,19 @@ namespace GUI.DTO
 
         private Regex _NameRegex = new Regex("[A - Za - z0-9]+");
         private Regex _NameRegex2 = new Regex("[A - Za - z]+");
-        /*
+
+       
         public string this[string columnName]
         {
             get
             {
-                if (columnName == "Sifra predmeta")
+                if (columnName == "Sifra")
                 {
                     if (Sifra < 0)
                         return "Sifra predmeta mora biti pozitivna vrednost!";
 
                 }
-                else if (columnName == "Naziv predmeta")
+                else if (columnName == "Naziv")
                 {
                     if (string.IsNullOrEmpty(Naziv))
                         return "Ime predmeta je obavezno!";
@@ -195,14 +196,25 @@ namespace GUI.DTO
 
 
                 }
-                else if (columnName == "Godina izvodjenja")
+                else if (columnName == "GodIzvodjenja")
                 {
                     if (GodIzvodjenja < 0)
 
                         return "Godina izvodjenja predmeta mora biti pozitivna vrednost! ";
 
 
-                }*/
+                }
+                else if (columnName == "Espb")
+                {
+                    if (Espb < 0)
+                        return "ESPB mora biti pozitivna vrednost";
+                }
+
+                return null;
+            }
+
+            
+        }
 
                /* else if (columnName == "Predmetni profesor")
                 {
@@ -226,8 +238,8 @@ namespace GUI.DTO
         }*/
 
 
-        private readonly string[] _validatedProperties = { "Sifra predmeta", "Naziv predmeta", "Semsetar", "Godina izvodjenja", "Predmetni profesor", "ESPB" };
-        /*
+        private readonly string[] _validatedProperties = { "Sifra", "Naziv", "Semsetar", "GodIzvodjenja", "Espb" };
+        
         public bool IsValid
         {
             get
@@ -240,7 +252,7 @@ namespace GUI.DTO
                 return true;
 
             }
-        }*/
+        }
 
         public Predmet ToPredmet()
         {

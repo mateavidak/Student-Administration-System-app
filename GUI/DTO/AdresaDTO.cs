@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using System.ComponentModel;
 using CLI.Model;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace GUI.DTO
 {
@@ -79,9 +81,80 @@ namespace GUI.DTO
             }
         }
 
+        public string Error => null;
+
+        private Regex _NameRegex = new Regex("[A-Za-z0-9-]+");
+        private Regex _NumberRegex = new Regex("[0-9]+");
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == "Ulica")
+                {
+                    if (string.IsNullOrEmpty(Ulica))
+                        return "Ulica is required";
+
+                    Match match = _NameRegex.Match(Ulica);
+                    if (!match.Success)
+                        return "Format not good. Try again.";
+
+                }
+                else if (columnName == "Broj")
+                {
+                    if (string.IsNullOrEmpty(Broj))
+                        return "Broj is required";
+
+                    Match match = _NumberRegex.Match(Broj);
+                    if (!match.Success)
+                        return "Format not good. Try again.";
+
+                }
+                else if (columnName == "Grad")
+                {
+                    if (string.IsNullOrEmpty(Grad))
+                        return "Grad is required";
+
+                    Match match = _NameRegex.Match(Grad);
+                    if (!match.Success)
+                        return "Format not good. Try again.";
+
+                }
+                else if (columnName == "Drzava")
+                {
+                    if (string.IsNullOrEmpty(Drzava))
+                        return "Drzava is required";
+
+                    Match match = _NameRegex.Match(Drzava);
+                    if (!match.Success)
+                        return "Format not good. Try again.";
+
+                }
+
+
+                return null;
+            }
+        }
+
+        private readonly string[] _validatedProperties = { "Ulica", "Broj", "Grad", "Drzava" };
+
+        public bool IsValid
+        {
+            get
+            {
+                foreach (var property in _validatedProperties)
+                {
+                    if (this[property] != null)
+                        return false;
+                }
+
+                return true;
+            }
+        }
+
+
         public Adresa ToAdresa()
         {
-            return new Adresa(AdresaId, Ulica, Broj, Grad, Drzava);
+            return new Adresa(Ulica, Broj, Grad, Drzava); //adresaId
         }
 
         public AdresaDTO() { }

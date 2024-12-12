@@ -37,22 +37,29 @@ namespace GUI.View
             Profesor = new ProfesorDTO();
             this.adresaController = adresaController;
             this.profesorController = profesorController;
-            
+
         }
 
         public List<string> Zvanja { get; set; } = new List<string> { "Redovan", "Vanredan" }; //za realizaciju comboboxa
 
-      
+
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            
-             
-                    adresaController.Add(Profesor.ToAdresa());
-                    profesorController.Add(Profesor.ToProfesor());
 
+            if (Profesor.IsValid)
+            { 
+            adresaController.Add(Profesor.ToAdresa());
+            profesorController.Add(Profesor.ToProfesor());
+                Close();
+            }
+            else
+          {
+                  MessageBox.Show("Profesor can not be created. Not all fields are valid.");
+          }
 
+}
 
-                    Close();
+    
                 
                
                 //if (Profesor.IsValid)
@@ -65,9 +72,7 @@ namespace GUI.View
                 //  MessageBox.Show("Profesor can not be created. Not all fields are valid.");
                 //}
 
-            
-        }
-
+      
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();

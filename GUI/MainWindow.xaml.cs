@@ -24,6 +24,7 @@ using System.Runtime.CompilerServices;
 using System.Windows.Threading;
 using System.Net;
 using System.Diagnostics.Contracts;
+using System.DirectoryServices;
 
 
 
@@ -200,18 +201,23 @@ namespace GUI
             Predmeti.Clear();
             foreach (Predmet predmet in PredmetController.DobaviSvePredmete()) Predmeti.Add(new PredmetDTO(predmet));
 
+
             Studenti.Clear();
-
-           
-
-            
             foreach (Student student in StudentController.GetAllStudent())
             {
-                //Address studentAddress = addressController.getAddressById(student.Address.id);
                 Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
                 Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
                 Studenti.Add(new StudentDTO(student, indeks,adresa));
             }
+
+            //Studenti.Clear();
+            //foreach (Student student in StudentController.GetAllStudent())
+            //{
+            //    //Address studentAddress = addressController.getAddressById(student.Address.id);
+            //    Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
+            //    Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
+            //    Studenti.Add(new StudentDTO(student, indeks,adresa));
+            //}
             // Katedre.Clear();
             // foreach (Katedra katedra in katedraController.GetAllKatedra()) Katedre.Add(new KatedraDTO(katedra));
         }
@@ -231,17 +237,17 @@ namespace GUI
                 if (selectedTab.Header.ToString() == "Studenti")
                 {
                     AddStudent addStudentWindow = new AddStudent(StudentController,IndeksController,AdresaController);
-                    addStudentWindow.Show();
+                    addStudentWindow.ShowDialog();
                 }
                 else if (selectedTab.Header.ToString() == "Profesori")
                 {
                     AddProfesor addProfesorWindow = new AddProfesor(ProfesorController, AdresaController);
-                    addProfesorWindow.Show();   
+                    addProfesorWindow.ShowDialog();   
                 }
                 else if (selectedTab.Header.ToString() == "Predmeti")
                 {
                     AddPredmet addPredmetWindow = new AddPredmet(PredmetController);
-                    addPredmetWindow.Show();    
+                    addPredmetWindow.ShowDialog();    
 
                 }
             }
@@ -265,7 +271,7 @@ namespace GUI
         private void Katedre_Open(object sender, RoutedEventArgs e)
         {
             KatedraProzor katedra = new KatedraProzor(KatedraController);
-            katedra.Show();
+            katedra.ShowDialog();
             Update();
         }
 
@@ -305,7 +311,7 @@ namespace GUI
                 if (SelectedProfesor != null)
                 {
                     UpdateProfesor updateProfesor = new UpdateProfesor(SelectedProfesor, ProfesorController, AdresaController);
-                    updateProfesor.Show();
+                    updateProfesor.ShowDialog();
                 }
                 else
                 {
@@ -329,7 +335,7 @@ namespace GUI
             {
                 if (SelectedStudent != null)
                 {
-                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent,AdresaController,IndeksController);
+                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent, IndeksController, AdresaController);
                     updateStudent.Show();
                     
                 }
@@ -344,7 +350,7 @@ namespace GUI
         private void About_Click(object sender, RoutedEventArgs e)
         {
             About about = new About();
-            about.Show();
+            about.ShowDialog();
         }
         private void Delete_Click(object sender, RoutedEventArgs e)
 
