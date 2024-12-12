@@ -1,0 +1,13 @@
+0|Zeleznicka|2|Novi Sad|Srbija
+1|Maksima Gorkog|33|Novi Sad|Srbija
+0|Maksima Gorkog|33|Novi Sad|Srbija
+1|asdf|2|sdf|asdf
+2|wesdrf|2|wed|sdf
+3|sadfg|2|asdfcv|sdcfv
+4|sdfg|12|wsed|asdf
+5|Sremska|12|Novi Sad|Srbija
+6|xdcfgh|4|dfgh|hgj
+7||||
+8|Sremska|12|Novi Sad|Srbija
+9||||
+10|dfghu|6|fghu|vhbgjj

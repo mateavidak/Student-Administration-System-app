@@ -438,7 +438,7 @@ namespace GUI.DTO
 
 
 
-
+        /*
         private Regex _imeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _adresaRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _prezimeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
@@ -645,7 +645,7 @@ namespace GUI.DTO
                         return "Status must be 'B' or 'S'";
                 
 
-            }*/
+            }**
 
                 else if (columnName == "OznakaSmjera")
                 {
@@ -685,7 +685,7 @@ namespace GUI.DTO
                 return true;
 
             }
-        }
+        }*/
         public Student ToStudent()
         {
            // Adresa adresa = new Adresa(ulica, broj, grad, drzava);

@@ -11,17 +11,19 @@ namespace CLI.Model
     public enum Status { B, S };
     public class Student : ISerializable
     {
-        public int StudentId {  get; set; } //DAO
+        public int StudentId { get; set; } //DAO
         public string Prezime { get; set; }
         public string Ime { get; set; }
         public DateOnly DatumRodjenja { get; set; }
 
+        public int AdresaId { get; set; }
         public Adresa Adresa { get; set; }
 
         public string KontaktTelefon { get; set; }
 
         public string EmailAdresa { get; set; }
 
+        public int IndeksId { get; set; }
         public Indeks Indeks { get; set; }
 
         public int TrenutnaGodinaStudija { get; set; }
@@ -30,17 +32,17 @@ namespace CLI.Model
 
         public double ProsjecnaOcjena { get; set; }
 
-        
+
         public Status Status { get; set; }
 
 
-         public List<Predmet> SpisakPolozenihIspita { get; set; }
-         public List<Predmet> SpisakNepolozenihIspita { get; set; }
+        public List<Predmet> SpisakPolozenihIspita { get; set; }
+        public List<Predmet> SpisakNepolozenihIspita { get; set; }
 
 
         //implementirati konstrukture
 
-        
+
 
         public Student()
         {
@@ -64,7 +66,7 @@ namespace CLI.Model
             SpisakNepolozenihIspita = new List<Predmet>();
         }
 
-        public Student(string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, Indeks indeks, int trenutnaGodinaStudija, double prosjecnaOcjena,Status status)
+        public Student(string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, Indeks indeks, int trenutnaGodinaStudija, double prosjecnaOcjena, Status status)
         {
             this.Prezime = prezime;
             this.Ime = ime;
@@ -82,7 +84,7 @@ namespace CLI.Model
 
         public string[] ToCSV()
         {
-            
+
             string[] csvValues =
             {
             StudentId.ToString(),
@@ -90,7 +92,7 @@ namespace CLI.Model
             Ime,
             DatumRodjenja.ToString(),
             Adresa.AdresaId.ToString(),
-            Adresa.Ulica, 
+            Adresa.Ulica,
             Adresa.Broj,
             Adresa.Grad,
             Adresa.Drzava,
@@ -118,35 +120,43 @@ namespace CLI.Model
             string broj = values[6];
             string grad = values[7];
             string drzava = values[8];
-            Adresa = new Adresa(id,ulica, broj, grad, drzava);
+            Adresa = new Adresa(id, ulica, broj, grad, drzava);
 
             KontaktTelefon = values[9];
             EmailAdresa = values[10];
 
             int indeksId = int.Parse(values[11]);
             string oznakaSmjera = values[12];
-            int brojUpisa =int.Parse( values[13]);
+            int brojUpisa = int.Parse(values[13]);
             int godinaUpisa = int.Parse(values[14]);
-            Indeks = new Indeks(indeksId,oznakaSmjera,brojUpisa,godinaUpisa);
+            Indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
             TrenutnaGodinaStudija = int.Parse(values[15]);
             ProsjecnaOcjena = double.Parse(values[16]);
             if (values[17].Equals("B"))
             {
-                Status = Status.B; 
+                Status = Status.B;
             }
             else
             {
                 Status = Status.S;
             }
-            
+
 
         }
 
         public override string ToString()
         {
-            return $"\nStudent id: {StudentId} | Prezime: {Prezime} | Ime: {Ime} | Datum rodjenja: {DatumRodjenja} \nAdresa-->{Adresa} \nKontakt telefon: {KontaktTelefon,10} | Email adresa: {EmailAdresa}  \nIndeks-->  {Indeks} \nTrenutna godina studija: {TrenutnaGodinaStudija,1} | Prosjecna ocjena: { ProsjecnaOcjena,4}  | Status: {Status} | "; 
+            return $"\nStudent id: {StudentId} | Prezime: {Prezime} | Ime: {Ime} | Datum rodjenja: {DatumRodjenja} \nAdresa-->{Adresa} \nKontakt telefon: {KontaktTelefon,10} | Email adresa: {EmailAdresa}  \nIndeks-->  {Indeks} \nTrenutna godina studija: {TrenutnaGodinaStudija,1} | Prosjecna ocjena: {ProsjecnaOcjena,4}  | Status: {Status} | ";
         }
 
+        public Adresa GetAdresa()
+        {
+            return Adresa;
+        }
 
+        public Indeks GetIndeks()
+        {
+            return Indeks;
+        }
     }
 }
