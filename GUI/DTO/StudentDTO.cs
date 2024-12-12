@@ -13,7 +13,7 @@ using System.Xml.Linq;
 
 namespace GUI.DTO
 {
-    public class StudentDTO:INotifyPropertyChanged
+    public class StudentDTO:INotifyPropertyChanged,IDataErrorInfo
     {
 
         public string AdresaString
@@ -299,6 +299,7 @@ namespace GUI.DTO
 
         }
 
+
         public double prosjecnaOcjena;
 
         public double ProsjecnaOcjena
@@ -446,9 +447,10 @@ namespace GUI.DTO
         private Regex _kontaktTelefonRegex = new Regex("[+][0-9]{7,15}");
         private Regex _StatusRegex = new Regex("[BS]");
         private Regex _datumRodjenjaRegex = new Regex("[0-9]{1,2}[/][0-9]{1,2}[/][0-9]{4}");
-        private Regex _emailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
+        private Regex _emailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
         private Regex _BrojRegex = new Regex("[1-9][0-9]*[A-Za-z]*");
         private Regex _oznakaSmjeraRegex = new Regex("[A-Z]{2}");
+        //private Regex _intRegex = new Regex("[1-9][0-9]+");
 
         public string Error => null;
         
@@ -456,6 +458,7 @@ namespace GUI.DTO
         {
             get
             {
+                
                 if (columnName == "Ime")
                 {
 
@@ -519,7 +522,7 @@ namespace GUI.DTO
                         return "Broj ne sme biti prazno";
 
                     }
-                    Match match = _adresaRegex.Match(Broj);
+                    Match match = _BrojRegex.Match(Broj);
                     if (!match.Success)
                     {
 
@@ -563,7 +566,7 @@ namespace GUI.DTO
                     }
 
                 }
-                else if (columnName == "kontakTelefon")
+                else if (columnName == "KontaktTelefon")
                 {
                     if (string.IsNullOrEmpty(kontaktTelefon))
                     {
@@ -582,7 +585,7 @@ namespace GUI.DTO
                     }
 
                 }
-                else if (columnName == "Email")
+                else if (columnName == "EmailAdresa")
                 {
                     if (string.IsNullOrEmpty(EmailAdresa))
                     {
@@ -596,7 +599,7 @@ namespace GUI.DTO
                     if (!match.Success)
                     {
 
-                        return "Email je napisan kao prezime.ime.smjer@...";
+                        return "Email je napisan kao prezime.smjer.brojupisa@nesto.nesto";
 
                     }
 
@@ -610,7 +613,7 @@ namespace GUI.DTO
                 }
                 else if (columnName == "ProsjecnaOcjena")
                 {
-                    Match match = _BrojRegex.Match(ProsjecnaOcjena.ToString());
+                    Match match = _idRegex.Match(ProsjecnaOcjena.ToString());
                     if (!match.Success)
                         return "Average must be in format of number";
                 }
@@ -619,33 +622,33 @@ namespace GUI.DTO
                     if (GodinaUpisa == 0)
                     {
 
-                        return "Godina studija ne sme biti prazno";
+                        return "Godina upisa ne sme biti prazno";
                     }
 
 
-                    Match match = _BrojRegex.Match(GodinaUpisa.ToString());
+                    Match match = _idRegex.Match(GodinaUpisa.ToString());
                     if (!match.Success)
                     {
 
                         return "Godina mora biti u formatu broja";
 
                     }
-                }/*
+                }
                 else if (columnName == "Status")
                 {
-                    if (string.IsNullOrEmpty(Status))
+                    if (string.IsNullOrEmpty(Status.ToString()))
                     {
                         
                             return "Status ne sme biti prazan";
                        
                     }
 
-                    Match match = _StatusRegex.Match(Status);
+                    Match match = _StatusRegex.Match(Status.ToString());
                     if (!match.Success)
                         return "Status must be 'B' or 'S'";
                 
 
-            }*/
+            }
 
                 else if (columnName == "OznakaSmjera")
                 {
@@ -665,13 +668,47 @@ namespace GUI.DTO
 
                     }
                 }
+                else if (columnName == "BrojUpisa")
+                {
+                    if (BrojUpisa == 0)
+                    {
+
+                        return "BrojUpisa ne sme biti prazno";
+                    }
+
+
+                    Match match = _idRegex.Match(BrojUpisa.ToString());
+                    if (!match.Success)
+                    {
+
+                        return "Broj upisa mora biti u formatu broja";
+
+                    }
+                }
+                else if (columnName == "TrenutnaGodinaStudija")
+                {
+                    if (TrenutnaGodinaStudija == 0)
+                    {
+
+                        return "Godina studija ne sme biti prazno";
+                    }
+
+
+                    Match match = _idRegex.Match(TrenutnaGodinaStudija.ToString());
+                    if (!match.Success)
+                    {
+
+                        return "Godina mora biti u formatu broja";
+
+                    }
+                }
 
                 return null;
             }
         }
 
         private readonly string[] _validatedProperties = {"Ime", "Prezime","DatumRodjenja", "Ulica", "Broj", "Grad", "Drzava",
-                                                           "Kontakttelefon", "EmailAdresa", "Id", "ProsjecnaOcjena",  "GodinaUpisa", "Status",
+                                                           "KontaktTelefon", "EmailAdresa", "Id", "ProsjecnaOcjena",  "GodinaUpisa", "Status",
                                                           "OznakaSmjera", "BrojUpisa", "IndeksId"};
         public bool IsValid
         {
@@ -723,7 +760,7 @@ namespace GUI.DTO
         public StudentDTO(Student student,Indeks indeks,Adresa adresa)
         {
             Id = student.StudentId;
-            Ime = student.Ime;
+            ime = student.Ime;
             Prezime = student.Prezime;
             DatumRodjenja = student.DatumRodjenja.ToDateTime(TimeOnly.MinValue);
             KontaktTelefon = student.KontaktTelefon;
@@ -766,5 +803,9 @@ namespace GUI.DTO
                 PropertyChanged(this, new PropertyChangedEventArgs(name));
             }
         }
+
+
+
+
     }
 }

@@ -27,7 +27,7 @@ namespace CLI.DAO
             IndeksSubject = new Subject();
         }
 
-        private int GenerateId()
+        public int GenerateId()
         {
             if (_indeksi.Count == 0) return 0;
             return _indeksi[^1].IndeksId + 1;

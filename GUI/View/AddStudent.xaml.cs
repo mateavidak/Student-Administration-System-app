@@ -55,18 +55,18 @@ namespace GUI.View
            
           //  Close();
              //ZA VALIDACIJU
-           // if (Student.IsValid)
-           // {
+            if (Student.IsValid)
+            {
 
                 indeksController.Add(Student.ToIndeks());
                 adresaController.Add(Student.ToAdresa());
                 studentController.Add(Student.ToStudent());
                 Close();
-           // }
-           // else
-            //{
+            }
+            else
+            {
                 MessageBox.Show("Student can not be created. Not all fields are valid.");
-            //}
+            }
         }
 
 

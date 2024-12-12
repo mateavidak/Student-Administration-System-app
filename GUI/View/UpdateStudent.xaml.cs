@@ -108,13 +108,20 @@ namespace GUI.View
 
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
+            if (Student.IsValid)
+            {
+                adresaController.Update(Student.ToAdresa());
+                indeksController.Update(Student.ToIndeks());
+                studentController.Update(Student.ToStudent());
 
-            adresaController.Update(Student.ToAdresa());
-            indeksController.Update(Student.ToIndeks());
-            studentController.Update(Student.ToStudent());
 
+                Close();
+            }
+            else
+            {
+                MessageBox.Show("Student can not be updated. Not all fields are valid.");
 
-            Close();
+            }
         }
 
         private void Update_Click(object sender, RoutedEventArgs e)

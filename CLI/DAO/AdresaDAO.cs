@@ -29,7 +29,7 @@ namespace CLI.DAO
         public int GenerateId()
         {
             if (_adrese.Count == 0) return 0;
-            return _adrese[^1].AdresaId + 1;
+            return _adrese[^1].AdresaId +1;
         }
 
         public Adresa AddAdresa(Adresa adresa)
