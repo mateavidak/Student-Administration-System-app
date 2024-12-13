@@ -146,8 +146,22 @@ namespace GUI.DTO
         }
 
 
+        private int id;
+        public int Id { 
+            get
+            {
+                return id;
+            }
+            set
+            {
+                if (value != id)
+                {
+                    id = value;
+                    OnPropertyChanged("Ïd");
+                }
+            }
+        }
 
-        public int Id { get; set; }
 
         private string prezime;
         public string Prezime
@@ -707,7 +721,7 @@ namespace GUI.DTO
             }
         }
 
-        private readonly string[] _validatedProperties = {"Ime", "Prezime","DatumRodjenja", "Ulica", "Broj", "Grad", "Drzava",
+        private readonly string[] _validatedProperties = {"Id","Ime", "Prezime","DatumRodjenja", "Ulica", "Broj", "Grad", "Drzava",
                                                            "KontaktTelefon", "EmailAdresa", "Id", "ProsjecnaOcjena",  "GodinaUpisa", "Status",
                                                           "OznakaSmjera", "BrojUpisa", "IndeksId"};
         public bool IsValid
@@ -730,7 +744,7 @@ namespace GUI.DTO
             Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
            
             
-           Student student= new Student(prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
+           Student student= new Student(id,prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
             return student;
         }
 

@@ -1,4 +1,0 @@
-0|asdf|sdfg|11/25/2024|0|asdf|2|sdf|asdf|123456|sadfg|1234|Redovan|32
-1|qawser|wsedf|11/26/2024|0|wesdrf|2|wed|sdf|765432|sdfgh|2345678|Redovan|3
-2|sxdcfvgb|xcvbn|11/26/2024|0|sadfg|2|asdfcv|sdcfv|12345|asdcfvg|1234|Redovan|12
-3|Nikolic|Nikola|6/3/1974|0|Sremska|12|Novi Sad|Srbija|+38164123456789|nikola.nikolic@gmail.com|0192834756|Redovan|8
