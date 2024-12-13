@@ -396,7 +396,7 @@ namespace GUI.DTO
         public Profesor ToProfesor()
         {
             Adresa adresa = new Adresa( adresaId, ulica, broj, grad, drzava);
-            return new Profesor(prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza); //profId
+            return new Profesor(ProfId, prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza); 
         }
 
         public Adresa ToAdresa()

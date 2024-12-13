@@ -312,6 +312,7 @@ namespace GUI
                 {
                     UpdateProfesor updateProfesor = new UpdateProfesor(ProfesorController, SelectedProfesor, AdresaController);
                     updateProfesor.ShowDialog();
+                    Update();
                 }
                 else
                 {
@@ -325,6 +326,7 @@ namespace GUI
 
                     UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet,PredmetController,ProfesorController);
                     updatePredmet.Show();
+                    Update();
                 }
                 else
                 {
