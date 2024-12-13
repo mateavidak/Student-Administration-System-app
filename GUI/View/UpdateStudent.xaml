@@ -15,7 +15,11 @@
             </StackPanel>
 
         </ControlTemplate>
+
+      
     </Window.Resources>
+
+   
     <Grid>
         <TabControl x:Name="TabControl_Student">
             <TabItem Header="Informacije">
@@ -108,7 +112,8 @@
          Margin="0 0 0 20">
         </TextBox>-->
 
-                    <ComboBox Grid.Row="6" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Statusi, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20" Name="ddlStatus">
+
+                    <ComboBox Grid.Row="6" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Statusi, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20" Name="StatusComboBox" >
                     </ComboBox>
 
                     <TextBox Grid.Row="7" Grid.Column="1"

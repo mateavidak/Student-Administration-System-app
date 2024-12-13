@@ -48,10 +48,7 @@ namespace GUI.View
          public Indeks indeks;
 
         public int Id;
-    
-
-      
-
+        public Status statusStudenta{ get; set; }    
        
 
         private Student studentObjekat = new Student();
@@ -65,7 +62,7 @@ namespace GUI.View
         private AdresaController adresaController;
 
         private IndeksController indeksController;
-        public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
+        public List<Status> Statusi { get; set; }// = new List<Status> { B, S };
 
        /* public UpdateStudent(StudentController studentController,  StudentDTO SelectedStudent, IndeksController indeksController, AdresaController adresaController)
         {
@@ -120,6 +117,17 @@ namespace GUI.View
             Id = this.Student.Id;
             this.datumRodjenja = new DateOnly(datumRodjenja.Year, datumRodjenja.Month, datumRodjenja.Day);
             kontaktTelefon = this.Student.KontaktTelefon;
+
+
+            StatusComboBox.ItemsSource = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
+        
+
+            // Statusi = new List<string> { "B", "S" };
+
+            statusStudenta = this.Student.Status;
+            StatusComboBox.SelectedItem = statusStudenta;
+
+
 
             indeksId = this.Student.IndeksId;
             oznakaSmjera = this.Student.OznakaSmjera;

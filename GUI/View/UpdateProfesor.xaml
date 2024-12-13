@@ -127,7 +127,7 @@
                         Margin="6,10,10,10">
                     </TextBox> -->
 
-                    <ComboBox Grid.Row="10" Grid.Column="1" ItemsSource="{Binding Zvanje}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}"  Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="6,10,9,10">
+                    <ComboBox Grid.Row="10" Grid.Column="1" ItemsSource="{Binding Zvanje}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}"  Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="6,10,10,0">
                     </ComboBox>
 
                     <TextBox Grid.Row="11" Grid.Column="1"

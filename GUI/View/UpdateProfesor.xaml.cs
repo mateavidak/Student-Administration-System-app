@@ -56,6 +56,8 @@ namespace GUI.View
         private ProfesorController profesorController;
         private AdresaController adresaController;
 
+        public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan", "Docent", "Asistent" };
+
 
         // public ObservableCollection<SubjectDTO> Subjects { get; set; }
         public UpdateProfesor(ProfesorController profesorcontroller, ProfesorDTO selectedProfesor, AdresaController adresaController)
@@ -78,6 +80,9 @@ namespace GUI.View
             Telefon = this.Profesor.Telefon;
             Email = this.Profesor.Email;
             ProfId = this.Profesor.ProfId;
+
+            Zvanje = new List<string> { "Redovan", "Vanredan", "Docent", "Asistent" };
+
             ZvanjeProf = this.Profesor.Zvanje;
             GodineStazaProf = this.Profesor.GodineStaza;
             DataContext = this;
@@ -103,8 +108,7 @@ namespace GUI.View
             }
         }
 
-        public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan" };
-
+       
 
         
   
