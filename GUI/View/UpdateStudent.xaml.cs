@@ -27,27 +27,27 @@ namespace GUI.View
 
 
 
-        // public MainWindow SelectedStudent { get; set; }
-        // public string prezime;
-        // public string ime;
-        // public DateOnly datumRodjenja;
-        // public string kontaktTelefon;
-        // public int adresaId;
-        // public string ulica;
-        // public string broj;
-        // public string grad;
-        // public string drzava;
-        // public Adresa adresa;
-        // public int indeksId;
-        // public string oznakaSmjera;
-        // public int brojUpisa;
-        // public int godinaUpisa;
-        // public int Espb;
-        // public DateTime dateTime { get; set; }
-        // public string Email;
-        // public Indeks indeks;
+         public MainWindow SelectedStudent { get; set; }
+         public string prezime;
+         public string ime;
+         public DateOnly datumRodjenja;
+         public string kontaktTelefon;
+         public int adresaId;
+         public string ulica;
+         public string broj;
+         public string grad;
+         public string drzava;
+         public Adresa adresa;
+         public int indeksId;
+         public string oznakaSmjera;
+         public int brojUpisa;
+         public int godinaUpisa;
+         public int Espb;
+         public DateTime dateTime { get; set; }
+         public string Email;
+         public Indeks indeks;
 
-        //public int Id;
+        public int Id;
     
 
       
@@ -67,7 +67,7 @@ namespace GUI.View
         private IndeksController indeksController;
         public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
 
-        public UpdateStudent(StudentController studentController,  StudentDTO SelectedStudent, IndeksController indeksController, AdresaController adresaController)
+       /* public UpdateStudent(StudentController studentController,  StudentDTO SelectedStudent, IndeksController indeksController, AdresaController adresaController)
         {
             InitializeComponent();
             DataContext = this;
@@ -105,46 +105,46 @@ namespace GUI.View
             //Update();
 
            
-        }
+        }*/
 
      
-        //public UpdateStudent(StudentController studentController,StudentDTO selectedStudent,AdresaController adresaController,IndeksController indeksController)
-        //{
-        //    InitializeComponent();
+        public UpdateStudent(StudentController studentController,StudentDTO selectedStudent,AdresaController adresaController,IndeksController indeksController)
+        {
+            InitializeComponent();
+            DataContext = this;
+            Student = new StudentDTO();
+
+            ime = this.Student.Ime;
+            prezime = this.Student.Prezime;
+            Email = this.Student.EmailAdresa;
+            Id = this.Student.Id;
+            this.datumRodjenja = new DateOnly(datumRodjenja.Year, datumRodjenja.Month, datumRodjenja.Day);
+            kontaktTelefon = this.Student.KontaktTelefon;
+
+            indeksId = this.Student.IndeksId;
+            oznakaSmjera = this.Student.OznakaSmjera;
+            brojUpisa = this.Student.BrojUpisa;
+            godinaUpisa = this.Student.GodinaUpisa;
+            Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+
+            adresaId = this.Student.AdresaId;
+            ulica = this.Student.Ulica;
+            broj = this.Student.Broj;
+            grad = this.Student.Grad;
+            drzava = this.Student.Drzava;
+            Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
+
+
+
         //    DataContext = this;
-        //    Student = new StudentDTO();
 
-        //    ime = this.Student.Ime;
-        //    prezime = this.Student.Prezime;
-        //    Email = this.Student.EmailAdresa;
-        //    Id = this.Student.Id;
-        //    this.datumRodjenja = new DateOnly(datumRodjenja.Year, datumRodjenja.Month, datumRodjenja.Day);
-        //    kontaktTelefon = this.Student.KontaktTelefon;
+            this.studentController = studentController;
+            this.adresaController = adresaController;
+            this.indeksController = indeksController;
 
-        //    indeksId = this.Student.IndeksId;
-        //    oznakaSmjera = this.Student.OznakaSmjera;
-        //    brojUpisa = this.Student.BrojUpisa;
-        //    godinaUpisa = this.Student.GodinaUpisa;
-        //    Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
+            Student = selectedStudent;
 
-        //    adresaId = this.Student.AdresaId;
-        //    ulica = this.Student.Ulica;
-        //    broj = this.Student.Broj;
-        //    grad = this.Student.Grad;
-        //    drzava = this.Student.Drzava;
-        //    Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
-
-
-
-        //    DataContext = this;
-
-        //    this.studentController = studentController;
-        //    this.adresaController = adresaController;
-        //    this.indeksController = indeksController;
-
-        //    Student = selectedStudent;
-
-        //}
+        }
 
 
         private void Cancel_Click(object sender, RoutedEventArgs e)

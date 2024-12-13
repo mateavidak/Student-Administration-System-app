@@ -335,7 +335,7 @@ namespace GUI
             {
                 if (SelectedStudent != null)
                 {
-                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent, IndeksController, AdresaController);
+                    UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent, AdresaController, IndeksController);
                     updateStudent.Show();
                     Update();
                 }
