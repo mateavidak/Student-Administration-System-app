@@ -82,6 +82,32 @@ namespace CLI.DAO
             Student? student = GetStudentById(id);
             if (student == null) return null;
 
+            if (student.Adresa != null)
+            {
+                AdresaDAO adresaDAO = new AdresaDAO();
+
+                // Proveri da li je adresa povezana sa drugim studentima
+                bool isShared = _studenti.Any(s => s.Adresa?.AdresaId == student.Adresa.AdresaId && s.StudentId != student.StudentId);
+
+                if (!isShared)
+                {
+                    adresaDAO.RemoveAdresa(student.Adresa.AdresaId);
+                }
+            }
+
+            if (student.Indeks != null)
+            {
+                IndeksDAO indeksDAO = new IndeksDAO();
+
+               
+                bool isShared = _studenti.Any(s => s.Indeks?.IndeksId == student.Indeks.IndeksId && s.IndeksId != student.IndeksId);
+
+                if (!isShared)
+                {
+                    indeksDAO.RemoveIndeks(student.Indeks.IndeksId);
+                }
+            }
+
             _studenti.Remove(student);
             _storage.Save(_studenti);
             StudentSubject.NotifyObservers();

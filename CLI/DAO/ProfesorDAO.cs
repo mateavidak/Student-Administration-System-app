@@ -40,6 +40,9 @@ namespace CLI.DAO
         public Profesor AddProfesor(Profesor profesor)
         {
             profesor.ProfId = GenerateId();
+            AdresaDAO adresaDAO = new AdresaDAO();
+            profesor.Adresa.AdresaId = adresaDAO.GenerateId() - 1;
+
             _profesori.Add(profesor);
             _storage.Save(_profesori);
             ProfesorSubject.NotifyObservers();
@@ -73,6 +76,18 @@ namespace CLI.DAO
         {
             Profesor? profesor = GetProfesorById(id);
             if (profesor == null) return null;
+
+            if (profesor.Adresa != null)
+            {
+                AdresaDAO adresaDAO = new AdresaDAO();
+
+                bool isShared = _profesori.Any(s => s.Adresa?.AdresaId == profesor.Adresa.AdresaId && s.ProfId != profesor.ProfId);
+
+                if (!isShared)
+                {
+                    adresaDAO.RemoveAdresa(profesor.Adresa.AdresaId);
+                }
+            }
 
             _profesori.Remove(profesor);
             _storage.Save(_profesori);
