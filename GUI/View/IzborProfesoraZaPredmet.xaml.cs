@@ -16,7 +16,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using CLI.Model;
 using GUI.DTO;
-
+using System.Collections.ObjectModel;
+using CLI.Observer;
 
 namespace GUI.View
 {
@@ -29,6 +30,9 @@ namespace GUI.View
         private PredmetController predmetController;
         private ProfesorController profesorController;
         private PredmetDTO predmet;
+        private AdresaController adresaController;
+        public ObservableCollection<ProfesorDTO> Profesori { get; set; }
+
 
         private List<Profesor> listpredmeti = new List<Profesor>(); 
         private List<string> list = new List<string>(); 
@@ -48,7 +52,25 @@ namespace GUI.View
                 list.Add(pomocni);
             }
             listaprofa.ItemsSource = list;
+
+           // Update();
         }
+        /*
+        public void Update()
+        {
+
+            predmetController.Update(predmet.ToPredmet());
+
+            foreach (Profesor profesor in profesorController.GetAllProfesori())
+            {
+                Adresa adresa = adresaController.getAddressById(profesor.Adresa.AdresaId);
+                Profesori.Add(new ProfesorDTO(profesor, adresa));
+            }
+
+
+
+
+        }*/
 
         private void DodajProfesora(object sender, RoutedEventArgs e)
         {
@@ -57,8 +79,9 @@ namespace GUI.View
                 string pred = listaprofa.SelectedItem.ToString();
                 string[] ProfesorKojiPredaje = pred.Split(" ");
                 predmet.Profesor = listpredmeti.Find(prof => prof.Ime == ProfesorKojiPredaje[0] && prof.Prezime == ProfesorKojiPredaje[1]);
-
-                predmetController.Update(predmet.ToPredmet());
+                
+                predmet.Profesor.PredmetiPredaje.Add(predmet.ToPredmet());
+               // predmetController.Update(predmet.ToPredmet());
                 this.Close();
             }
         }
