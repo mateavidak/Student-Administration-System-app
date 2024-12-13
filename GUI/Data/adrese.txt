@@ -1,2 +1,3 @@
 0|promjena adrese|21|Novi|Srpska
 1|AZURIRANJE|32|FDF|FDFD
+2|NOVAADRESA DA VIDM|32|FDD|GGDD
