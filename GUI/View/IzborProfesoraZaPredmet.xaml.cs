@@ -34,7 +34,7 @@ namespace GUI.View
         private List<string> list = new List<string>(); 
         public IzborProfesoraZaPredmet(PredmetDTO SelectedPredmet,ProfesorController profesorController,PredmetController predmetController)
         {
-
+            InitializeComponent();
             DataContext = this;
             this.predmetController = predmetController;
             this.profesorController = profesorController;
@@ -48,7 +48,6 @@ namespace GUI.View
                 list.Add(pomocni);
             }
             listaprofa.ItemsSource = list;
-            InitializeComponent();
         }
 
         private void DodajProfesora(object sender, RoutedEventArgs e)

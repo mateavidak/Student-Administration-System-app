@@ -310,7 +310,7 @@ namespace GUI
             {
                 if (SelectedProfesor != null)
                 {
-                    UpdateProfesor updateProfesor = new UpdateProfesor(SelectedProfesor, ProfesorController, AdresaController);
+                    UpdateProfesor updateProfesor = new UpdateProfesor(ProfesorController, SelectedProfesor, AdresaController);
                     updateProfesor.ShowDialog();
                 }
                 else

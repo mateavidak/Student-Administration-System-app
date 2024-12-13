@@ -421,7 +421,7 @@ namespace GUI.DTO
         }
         /// </summary>
 
-        /*
+        
 
         private Indeks indeks;
         public Indeks Indeks
@@ -435,11 +435,11 @@ namespace GUI.DTO
                     OnPropertyChanged("Indeks");
                 }
             }
-        }*/
+        }
 
 
 
-        /*
+        
         private Regex _imeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _adresaRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _prezimeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
@@ -722,7 +722,7 @@ namespace GUI.DTO
                 return true;
 
             }
-        }*/
+        }
         public Student ToStudent()
         {
            // Adresa adresa = new Adresa(ulica, broj, grad, drzava);

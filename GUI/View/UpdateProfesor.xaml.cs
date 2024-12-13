@@ -17,6 +17,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using System.Net;
 
 
 
@@ -25,16 +26,91 @@ namespace GUI.View
     public partial class UpdateProfesor : Window//, INotifyPropertyChanged
     {
 
-        public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan" };
+        public string Prezime;
+
+        public string Ime;
+
+        public DateTime DatumRodjenja;
+        public int AdresaId;
+        public string Ulica;
+        public string Broj;
+        public string Grad;
+        public string Drzava;
+        public Adresa Adresa;
+        public string Telefon;
+       // public DateTime dateTime { get; set; }
+
+        public string Email;
+
+        public int ProfId;
 
 
+        public string ZvanjeProf;
+        public int GodineStazaProf;
+       // public ProfesorDTO Professor { get; set; }
+       // public SubjectDTO subject { get; set; }
 
+        private ProfesorController ProfesorController;
+        private AdresaController AdresaController;
         public ProfesorDTO Profesor { get; set; }
         private ProfesorController profesorController;
         private AdresaController adresaController;
+
+
+        // public ObservableCollection<SubjectDTO> Subjects { get; set; }
+        public UpdateProfesor(ProfesorController profesorcontroller, ProfesorDTO selectedProfesor, AdresaController adresaController)
+        {
+            InitializeComponent();
+            DataContext = this;
+            this.Profesor = selectedProfesor;
+            Prezime = this.Profesor.Prezime;
+            Ime = this.Profesor.Ime;
+            DatumRodjenja = this.Profesor.DatumRodjenja;
+
+            AdresaId = this.Profesor.AdresaId;
+            Ulica = this.Profesor.Ulica;
+            Broj = this.Profesor.Broj;
+            Grad = this.Profesor.Grad;
+            Drzava = this.Profesor.Drzava;
+            Adresa Adresa = new Adresa(AdresaId, Ulica, Broj, Grad, Drzava);
+            this.DatumRodjenja = new DateTime(DatumRodjenja.Year, DatumRodjenja.Month, DatumRodjenja.Day);
+
+            Telefon = this.Profesor.Telefon;
+            Email = this.Profesor.Email;
+            ProfId = this.Profesor.ProfId;
+            ZvanjeProf = this.Profesor.Zvanje;
+            GodineStazaProf = this.Profesor.GodineStaza;
+            DataContext = this;
+            this.ProfesorController = profesorcontroller;
+            this.AdresaController = adresaController;
+    
+
+        }
+
+        private void Update_Click(object sender, RoutedEventArgs e)
+        {
+            if (Profesor.IsValid)
+            {
+                // Profesor.DatumRodjenja = new DateOnly(DatumRodjenja.Year, DatumRodjenja.Month, DatumRodjenja.Day);
+                AdresaController.Update(Profesor.ToAdresa());
+                ProfesorController.Update(Profesor.ToProfesor());
+                Close();
+            }
+            else
+            {
+                MessageBox.Show("Professor can not be updated. Not all fields are valid.");
+
+            }
+        }
+
+        public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan" };
+
+
+        
+  
        // public event PropertyChangedEventHandler? PropertyChanged;
         //public ObservableCollection<PredmetDTO> Predmeti { get; set; }
-
+        /*
         public UpdateProfesor(ProfesorDTO selectedProfesor, ProfesorController profesorController, AdresaController adresaController)
         {
             InitializeComponent();
@@ -44,13 +120,13 @@ namespace GUI.View
             this.profesorController = profesorController;
             this.adresaController = adresaController;
         }
-
+        */
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                adresaController.Update(Profesor.ToAdresa());
-                profesorController.Update(Profesor.ToProfesor());
+                AdresaController.Update(Profesor.ToAdresa());
+                ProfesorController.Update(Profesor.ToProfesor());
                 Close();
             }
             catch (Exception ex)
