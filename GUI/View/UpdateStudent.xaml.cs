@@ -62,49 +62,53 @@ namespace GUI.View
         private AdresaController adresaController;
 
         private IndeksController indeksController;
-        public List<Status> Statusi { get; set; }// = new List<Status> { B, S };
+        //public List<Status> Statusi { get; set; }// = new List<Status> { B, S };
+        public List<Status> Statusi { get; set; } = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
 
-       /* public UpdateStudent(StudentController studentController,  StudentDTO SelectedStudent, IndeksController indeksController, AdresaController adresaController)
-        {
-            InitializeComponent();
-            DataContext = this;
-            this.studentController = studentController;
-            this.indeksController = indeksController;
-            this.adresaController = adresaController;
-
-            Student = SelectedStudent;
-            studentObjekat = SelectedStudent.ToStudent();
-
-            txtGodinaStudija.Text = SelectedStudent.TrenutnaGodinaStudija.ToString();
-
-           // ddlStatus.Items.Add("B");
-            //ddlStatus.Items.Add("S");
+       // public static IEnumerable<Status> Statusi => Enum.GetValues(typeof(Status)).Cast<Status>();
 
 
-            txtIme.Text = SelectedStudent.Ime;
-            txtPrezime.Text = SelectedStudent.Prezime;
-            txtEmail.Text = SelectedStudent.EmailAdresa;
-            txtDatum.Text = SelectedStudent.DatumRodjenja.ToString("dd.MM.yyyy");
+        /* public UpdateStudent(StudentController studentController,  StudentDTO SelectedStudent, IndeksController indeksController, AdresaController adresaController)
+         {
+             InitializeComponent();
+             DataContext = this;
+             this.studentController = studentController;
+             this.indeksController = indeksController;
+             this.adresaController = adresaController;
 
-            txtUlica.Text = SelectedStudent.Ulica;
-            txtBroj.Text = SelectedStudent.Broj;
-            txtGrad.Text = SelectedStudent.Grad;
-            txtDrzava.Text = SelectedStudent.Drzava;
-                     
+             Student = SelectedStudent;
+             studentObjekat = SelectedStudent.ToStudent();
 
-            txtTelefon.Text = SelectedStudent.KontaktTelefon.ToString();
-            txtOznakaSmera.Text = SelectedStudent.OznakaSmjera;
-            txtBrojUpisa.Text = SelectedStudent.BrojUpisa.ToString();
-            txtGodinaUpisa.Text = SelectedStudent.GodinaUpisa.ToString();
-            
-            ddlStatus.SelectedItem = (SelectedStudent.Status == 0 ? "B" : "S");
+             txtGodinaStudija.Text = SelectedStudent.TrenutnaGodinaStudija.ToString();
 
-            //Update();
+            // ddlStatus.Items.Add("B");
+             //ddlStatus.Items.Add("S");
 
-           
-        }*/
 
-     
+             txtIme.Text = SelectedStudent.Ime;
+             txtPrezime.Text = SelectedStudent.Prezime;
+             txtEmail.Text = SelectedStudent.EmailAdresa;
+             txtDatum.Text = SelectedStudent.DatumRodjenja.ToString("dd.MM.yyyy");
+
+             txtUlica.Text = SelectedStudent.Ulica;
+             txtBroj.Text = SelectedStudent.Broj;
+             txtGrad.Text = SelectedStudent.Grad;
+             txtDrzava.Text = SelectedStudent.Drzava;
+
+
+             txtTelefon.Text = SelectedStudent.KontaktTelefon.ToString();
+             txtOznakaSmera.Text = SelectedStudent.OznakaSmjera;
+             txtBrojUpisa.Text = SelectedStudent.BrojUpisa.ToString();
+             txtGodinaUpisa.Text = SelectedStudent.GodinaUpisa.ToString();
+
+             ddlStatus.SelectedItem = (SelectedStudent.Status == 0 ? "B" : "S");
+
+             //Update();
+
+
+         }*/
+
+
         public UpdateStudent(StudentController studentController,StudentDTO selectedStudent,AdresaController adresaController,IndeksController indeksController)
         {
             InitializeComponent();
@@ -119,17 +123,26 @@ namespace GUI.View
             kontaktTelefon = this.Student.KontaktTelefon;
 
 
-            StatusComboBox.ItemsSource = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
-        
-
-            // Statusi = new List<string> { "B", "S" };
-
-            statusStudenta = this.Student.Status;
-            StatusComboBox.SelectedItem = statusStudenta;
+            //StatusComboBox.ItemsSource = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
 
 
 
-            indeksId = this.Student.IndeksId;
+
+            Statusi = new List<Status>();
+            Statusi.Add(Status.B); // Dodaje vrednost 'B' u listu
+            Statusi.Add(Status.S); // Dodaje vrednost 'S' u listu
+
+            //statusStudenta = this.Student.Status;
+            //StatusComboBox.DataContext = Enum.GetValues(typeof(Status));
+            // StatusComboBox.SelectedItem = this.Student.Status;
+            // Enum.GetValues(typeof(Status)).Cast<Status>();
+   
+
+        statusStudenta = this.Student.Status;
+
+
+
+        indeksId = this.Student.IndeksId;
             oznakaSmjera = this.Student.OznakaSmjera;
             brojUpisa = this.Student.BrojUpisa;
             godinaUpisa = this.Student.GodinaUpisa;

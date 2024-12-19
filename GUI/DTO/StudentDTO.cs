@@ -465,6 +465,7 @@ namespace GUI.DTO
         private Regex _BrojRegex = new Regex("[1-9][0-9]*[A-Za-z]*");
         private Regex _oznakaSmjeraRegex = new Regex("[A-Z]{2}");
         //private Regex _intRegex = new Regex("[1-9][0-9]+");
+        private Regex _godStudijaRegex=new Regex("^[1-4]$");
 
         public string Error => null;
         
@@ -708,11 +709,11 @@ namespace GUI.DTO
                     }
 
 
-                    Match match = _idRegex.Match(TrenutnaGodinaStudija.ToString());
+                    Match match = _godStudijaRegex.Match(TrenutnaGodinaStudija.ToString());
                     if (!match.Success)
                     {
 
-                        return "Godina mora biti u formatu broja";
+                        return "Godina mora biti u formatu broja[1-4]";
 
                     }
                 }

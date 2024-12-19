@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-        Title="Dodaj studenta" Height="567" Width="811">
+        Title="Dodaj studenta" Height="567" Width="819">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
@@ -16,7 +16,7 @@
 
         </ControlTemplate>
     </Window.Resources>
-    <Grid Height="533" VerticalAlignment="Top">
+    <Grid Height="533" VerticalAlignment="Top" Margin="0,0,10,0">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"></ColumnDefinition>
             <ColumnDefinition Width="*"></ColumnDefinition>
@@ -54,11 +54,11 @@
         <Label Grid.Row="8" Grid.Column="0">Broj upisa</Label>
         <Label Grid.Row="9" Grid.Column="0">Godina Upisa</Label>
 
-        <Label Grid.Row="1" Grid.Column="2">Adresa:</Label>
-        <Label Grid.Row="2" Grid.Column="2">Ulica</Label>
-        <Label Grid.Row="3" Grid.Column="2">Broj</Label>
-        <Label Grid.Row="4" Grid.Column="2">Grad</Label>
-        <Label Grid.Row="5" Grid.Column="2">Drzava</Label>
+        <Label Grid.Row="1" Grid.Column="2" Content="&#x9;Adresa:"/>
+        <Label Grid.Row="2" Grid.Column="2" Content="&#x9;&#x9;Ulica"/>
+        <Label Grid.Row="3" Grid.Column="2" Content="&#x9;&#x9;Broj"/>
+        <Label Grid.Row="4" Grid.Column="2" Content="&#x9;&#x9;Grad"/>
+        <Label Grid.Row="5" Grid.Column="2" Content="&#x9;&#x9;Drzava"/>
 
 
 

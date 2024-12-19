@@ -1,1 +1,2 @@
-0|Nikolic|Milos|6/10/2003|2|Zeleznicka|12|Novi Sad|Drzava|+381645586928|nikolic.RA.122@gmail.com|2|RA|122|2022|3|0|B
+0|Nikolic|Milos|6.10.2003.|2|Zeleznicka|12|Novi Sad|Drzava|+381645586928|nikolic.RA.122@gmail.com|2|RA|122|2022|3|0|S
+1|halo|halo|1.1.0001.|3|fef|32|dsd|dsds|+56546456|ffr.re.120@ff.com|4|RA|123|33|1|0|B

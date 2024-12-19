@@ -28,9 +28,11 @@ namespace GUI.View
         private StudentController studentController;
         private IndeksController indeksController;
         private AdresaController adresaController;
-       
 
-        public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
+
+        //  public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
+
+        public static IEnumerable<Status> Statusi => Enum.GetValues(typeof(Status)).Cast<Status>();
 
         public AddStudent(StudentController studentController,IndeksController indeksController, AdresaController adresaController)
         {
