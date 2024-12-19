@@ -50,13 +50,7 @@ namespace GUI.View
         private void Add_Click(object sender, RoutedEventArgs e)
         {
 
-           // indeksController.Add(Student.ToIndeks());
-           // adresaController.Add(Student.ToAdresa());
-            //studentController.Add(Student.ToStudent());
-
-           
-          //  Close();
-             //ZA VALIDACIJU
+         
             if (Student.IsValid)
             {
 
