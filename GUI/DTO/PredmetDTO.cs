@@ -276,14 +276,7 @@ namespace GUI.DTO
             Profesor = predmet.Profesor;
             Espb = predmet.Espb;
         }
-        /*
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged?.Inv(this, new PropertyChangedEventArgs(propertyName));
-            }
-        }*/
+      
 
         protected virtual void OnPropertyChanged(string name)
         {

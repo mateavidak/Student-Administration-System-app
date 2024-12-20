@@ -28,7 +28,7 @@ namespace CLI.Model
 
         public int TrenutnaGodinaStudija { get; set; }
 
-        //enum dodati
+       
 
         public double ProsjecnaOcjena { get; set; }
 
@@ -40,7 +40,7 @@ namespace CLI.Model
         public List<Predmet> SpisakNepolozenihIspita { get; set; }
 
 
-        //implementirati konstrukture
+
 
 
 
@@ -103,7 +103,7 @@ namespace CLI.Model
             Indeks.BrojUpisa.ToString(),
             Indeks.GodinaUpisa.ToString(),
             TrenutnaGodinaStudija.ToString(),
-            (ProsjecnaOcjena = Math.Round(ProsjecnaOcjena, 2)).ToString(), //provera
+            (ProsjecnaOcjena = Math.Round(ProsjecnaOcjena, 2)).ToString(), 
             Status.ToString()
             };
             return csvValues;

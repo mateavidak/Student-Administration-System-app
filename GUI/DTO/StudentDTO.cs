@@ -16,44 +16,7 @@ namespace GUI.DTO
     public class StudentDTO:INotifyPropertyChanged,IDataErrorInfo
     {
 
-        //public string AdresaString
-        //{
-        //    get
-        //    {
-        //        return $"{Adresa.AdresaId}, {Adresa.Ulica}, {Adresa.Broj}, {Adresa.Grad}, {Adresa.Drzava}";
-        //    }
-        //    set
-        //    {
-        //        var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-        //        if (parts.Length >= 3)
-        //        {
-        //            Adresa.AdresaId = int.Parse(parts[0].Trim());
-        //            Adresa.Ulica = parts[1].Trim();
-        //            Adresa.Broj = parts[2].Trim();
-        //            Adresa.Grad = parts[3].Trim();
-        //            Adresa.Drzava = parts[4].Trim();
-        //        }
-        //    }
-        //}
-        /*
-        public string IndeksString
-        {
-            get 
-            {
-                return $"{Indeks.OznakaSmjera}, {Indeks.BrojUpisa}, {Indeks.GodinaUpisa}";
-            }
-            set 
-            {
-                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length >= 3)
-                {
-                    Indeks.OznakaSmjera = parts[0].Trim();  
-                    Indeks.BrojUpisa = int.Parse(parts[1].Trim());
-                    Indeks.GodinaUpisa = int.Parse(parts[2].Trim());
-                }
-            }
-
-        }*/
+       
 
         public string oznakaSmjera;
         public String OznakaSmjera
@@ -219,27 +182,7 @@ namespace GUI.DTO
                 }
             }
         }
-        /*
-
-        private DateOnly datumRodjenja;
-
-  
-        public DateOnly DatumRodjenja
-        {
-            get
-            {
-                return datumRodjenja;
-            }
-            set
-            {
-                if (value != datumRodjenja)
-                {
-                    datumRodjenja = value;
-                    OnPropertyChanged("DatumRodjenja");
-
-                }
-            }
-        }*/
+       
 
         private string kontaktTelefon;
         public string KontaktTelefon
@@ -338,22 +281,6 @@ namespace GUI.DTO
 
         }
 
-
-        //private Adresa adresa;
-        //public Adresa Adresa
-        //{
-        //    get { return adresa; }
-        //    set
-        //    {
-        //        if (value != adresa)
-        //        {
-        //            adresa = value;
-        //            OnPropertyChanged("Adresa");
-        //        }
-        //    }
-        //}
-        /// <summary>
-
         private int adresaId;
 
         public int AdresaId
@@ -433,7 +360,6 @@ namespace GUI.DTO
                 }
             }
         }
-        /// </summary>
 
         
 
@@ -464,7 +390,6 @@ namespace GUI.DTO
         private Regex _emailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
         private Regex _BrojRegex = new Regex("[1-9][0-9]*[A-Za-z]*");
         private Regex _oznakaSmjeraRegex = new Regex("[A-Z]{2}");
-        //private Regex _intRegex = new Regex("[1-9][0-9]+");
         private Regex _godStudijaRegex=new Regex("^[1-4]$");
 
         public string Error => null;
@@ -740,7 +665,6 @@ namespace GUI.DTO
         }
         public Student ToStudent()
         {
-           // Adresa adresa = new Adresa(ulica, broj, grad, drzava);
             Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
             Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
            
@@ -754,24 +678,7 @@ namespace GUI.DTO
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        /*
-        public StudentDTO(Student student)
-        {
-            Id = student.StudentId;
-            Ime = student.Ime;
-            Prezime = student.Prezime;
-            DatumRodjenja = student.DatumRodjenja.ToDateTime(TimeOnly.MinValue); 
-            KontaktTelefon = student.KontaktTelefon;
-            emailAdresa = student.EmailAdresa;
-            indeks = student.Indeks;
-            trenutnaGodinaStudija = student.TrenutnaGodinaStudija;
-            adresa = student.Adresa;
-
-            status = student.Status;
-            IndeksString = student.Indeks.OznakaSmjera + "-" + student.Indeks.BrojUpisa + "-" + student.Indeks.GodinaUpisa;
-            
-        }*/
-
+       
         public StudentDTO(Student student,Indeks indeks,Adresa adresa)
         {
             Id = student.StudentId;

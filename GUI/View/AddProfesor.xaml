@@ -9,7 +9,6 @@
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
-                <!-- Placeholder for the TextBox itself -->
                 <AdornedElementPlaceholder x:Name="textBox" />
                 <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" />
             </StackPanel>
@@ -59,12 +58,6 @@
                  Text="{Binding Profesor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0,8,0,8" Grid.Row="1"/>
-        <!--
-        <TextBox Grid.Row="2" Grid.Column="1"
-          Text="{Binding Profesor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-          Margin="0 0 0 20">
-        </TextBox>-->
         <DatePicker Focusable="False" x:Name="DatePicker" Grid.Column="1" HorizontalAlignment="Center" Grid.Row="2" VerticalAlignment="Center" Width="200" SelectedDate="{Binding Profesor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, ValidatesOnDataErrors=True}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"/>
 
         <TextBox Grid.Row="2" Grid.Column="1"
@@ -73,21 +66,21 @@
           Margin="0,33,0,17" Grid.RowSpan="2"/>
 
         <TextBox Grid.Row="3" Grid.Column="1"
-  Text="{Binding Profesor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-  Margin="0,33,0,17" Grid.RowSpan="2">
+        Text="{Binding Profesor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+        Margin="0,33,0,17" Grid.RowSpan="2">
         </TextBox>
 
         <TextBox Grid.Row="4" Grid.Column="1"
-  Text="{Binding Profesor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-  Margin="0,34,0,17" Grid.RowSpan="2">
+        Text="{Binding Profesor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+        Margin="0,34,0,17" Grid.RowSpan="2">
         </TextBox>
 
         <TextBox Grid.Row="5" Grid.Column="1"
-  Text="{Binding Profesor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-  Margin="0,33,0,17" Grid.RowSpan="2"/>
+        Text="{Binding Profesor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+        Margin="0,33,0,17" Grid.RowSpan="2"/>
 
 
         <TextBox Grid.Row="7" Grid.Column="1"

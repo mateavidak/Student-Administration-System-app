@@ -19,9 +19,6 @@ using System.Net;
 
 namespace GUI.View
 {
-    /// <summary>
-    /// Interaction logic for AddProfesor.xaml
-    /// </summary>
     public partial class AddProfesor : Window
     {
         public ProfesorDTO Profesor { get; set; }
@@ -47,31 +44,16 @@ namespace GUI.View
         {
 
             if (Profesor.IsValid)
-            { 
-            adresaController.Add(Profesor.ToAdresa());
-            profesorController.Add(Profesor.ToProfesor());
+            {
+                adresaController.Add(Profesor.ToAdresa());
+                profesorController.Add(Profesor.ToProfesor());
                 Close();
             }
             else
-          {
-                  MessageBox.Show("Profesor can not be created. Not all fields are valid.");
-          }
-
-}
-
-    
-                
-               
-                //if (Profesor.IsValid)
-                //{
-                //    profesorController.Add(Profesor.ToProfesor());
-                //    Close();
-                ////}
-                //else 
-                //{
-                //  MessageBox.Show("Profesor can not be created. Not all fields are valid.");
-                //}
-
+            {
+                MessageBox.Show("Profesor can not be created. Not all fields are valid.");
+            }
+        }
       
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {

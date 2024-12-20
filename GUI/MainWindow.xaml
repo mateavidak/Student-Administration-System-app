@@ -7,21 +7,20 @@
         mc:Ignorable="d"
         Title="Studentska služba" Height="556" Width="888"
         KeyDown = "Window_KeyDown" Focusable="True">
-    <!-- <DockPanel> -->
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Za Menu, visina se automatski prilagođava sadržaju -->
+     
             <RowDefinition Height="Auto"/>
-            <!-- Za ToolBar -->
+ 
             <RowDefinition Height="*"/>
-            <!-- Za TabControl, zauzima sav preostali prostor -->
+ 
             <RowDefinition Height="Auto"/>
-            <!-- Za StatusBar, visina se automatski prilagođava sadržaju -->
+
         </Grid.RowDefinitions>
 
         <Menu Grid.Row="0">
-            <!-- <Menu DockPanel.Dock="Top"> -->
             <MenuItem Header="File">
 
                 <MenuItem Header ="New" Click="Add_Click" InputGestureText="Ctrl + N">
@@ -103,13 +102,12 @@
                    VerticalAlignment="Top" />
 
 
-                    <!-- Dugme za pretragu-->
                     <Button Name="PretražiDugme" Click="PretraziDugme_Click">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="Images/search.png" Width="25" Height="25" />
                         </StackPanel>
                     </Button>
-                    <!--="SearchButton_Click" /> -->
+                
                 </StackPanel>
             </ToolBar>
         </ToolBarTray>
@@ -117,7 +115,7 @@
 
 
         <TabControl Grid.Row="2" x:Name="TabControl" Margin="0,5,0,0"  SelectionChanged="TabControl_SelectionChanged">
-            <!-- <TabControl DockPanel.Dock="Top" x:Name="TabControl"  Margin="0,40,0,0" > -->
+          
             <TabItem Header="Profesori">
                 <DataGrid Height="350"
                 AutoGenerateColumns ="False"
@@ -173,21 +171,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <!--
-            <TabItem Header="Katedre">
-                <DataGrid Height="350"
-             AutoGenerateColumns ="False"
-             x:Name="KatedreDataGrid"
-             ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
-             SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
-             SelectionMode="Single" IsReadOnly="True" Margin="150,0,189,0">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="ID_katedre" Width="*" Binding="{Binding KatedraId}"/>
-                        <DataGridTextColumn Header="Naziv katedre" Width="*" Binding="{Binding NazivKatedre}"/>
-                        <DataGridTextColumn Header="Sef katedre" Width="*" Binding="{Binding  SefKatedre}"/>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </TabItem>-->
+          
 
         </TabControl>
 
@@ -195,7 +179,7 @@
       
 
         <StatusBar Grid.Row="3" Height="25">
-            <!--<StatusBar DockPanel.Dock="Bottom" Margin="0" Height="25" VerticalAlignment="Bottom"> -->
+          
             <StatusBarItem HorizontalAlignment="Left" Margin="0">
                 <TextBlock Text="Studentska služba" HorizontalAlignment="Left" Padding="7,0,0,0" />
             </StatusBarItem>
@@ -207,5 +191,5 @@
             </StatusBarItem>
         </StatusBar>
     </Grid>
-    <!-- </DockPanel> -->
+
 </Window>

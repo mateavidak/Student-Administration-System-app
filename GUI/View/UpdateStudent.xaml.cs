@@ -19,14 +19,9 @@ using System.ComponentModel;
 
 namespace GUI.View
 {
-    /// <summary>
-    /// Interaction logic for UpdateStudent.xaml
-    /// </summary>
+  
     public partial class UpdateStudent : Window
     {
-
-
-
          public MainWindow SelectedStudent { get; set; }
          public string prezime;
          public string ime;
@@ -54,7 +49,7 @@ namespace GUI.View
         private Student studentObjekat = new Student();
 
         public event PropertyChangedEventHandler? PropertyChanged;
-        //****
+  
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
@@ -64,7 +59,7 @@ namespace GUI.View
         private IndeksController indeksController;
         public List<Status> Statusi { get; set; } = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
 
-       // public static IEnumerable<Status> Statusi => Enum.GetValues(typeof(Status)).Cast<Status>();
+       
 
 
        

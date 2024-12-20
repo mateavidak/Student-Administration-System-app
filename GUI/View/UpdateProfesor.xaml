@@ -121,13 +121,6 @@
                          Margin="6,28,268,10" Grid.ColumnSpan="2" Grid.RowSpan="2">
                     </TextBox>
 
-                    <!--
-                <TextBox Grid.Row="7" Grid.Column="2"
-                     Text="{Binding Path=Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                       Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                        Margin="6,10,10,10">
-                    </TextBox> -->
-
                     <ComboBox Grid.Row="10" Grid.Column="1" ItemsSource="{Binding Zvanje}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}"  Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="6,0,270,2" Grid.ColumnSpan="2">
                     </ComboBox>
 

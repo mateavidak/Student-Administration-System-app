@@ -17,9 +17,7 @@ using System.Windows.Shapes;
 
 namespace GUI.View
 {
-    /// <summary>
-    /// Interaction logic for AddPredmet.xaml
-    /// </summary>
+   
     public partial class AddPredmet : Window
     {
         public PredmetDTO Predmet { get; set; }

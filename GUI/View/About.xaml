@@ -14,16 +14,12 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Glavni StackPanel za vertikalni raspored -->
+        
         <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20">
-            <!-- Slika iznad teksta -->
             <Image Source="Images/person.png" Width="100" Height="100" Margin="0,0,0,20"/>
-            <!-- Tekst "Autori" -->
             <TextBlock FontSize="35" FontWeight="Bold" Text="Autori" Margin="0,0,0,30"/>
-            <!-- Prvi autor -->
             <TextBlock HorizontalAlignment="Left" FontSize="20" Text="Katarina Zgonjanin" Margin="0,0,0,5"/>
             <TextBlock HorizontalAlignment="Left" FontSize="16" Text="RA 104/2022" Margin="0,0,0,20"/>
-            <!-- Drugi autor -->
             <TextBlock HorizontalAlignment="Left" FontSize="20" Text="Matea Vidak" Margin="0,0,0,5"/>
             <TextBlock HorizontalAlignment="Left" FontSize="16" Text="RA 119/2022"/>
         </StackPanel>

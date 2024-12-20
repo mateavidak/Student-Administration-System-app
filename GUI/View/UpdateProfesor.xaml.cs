@@ -23,7 +23,7 @@ using System.Net;
 
 namespace GUI.View
 {
-    public partial class UpdateProfesor : Window//, INotifyPropertyChanged
+    public partial class UpdateProfesor : Window
     {
 
         public string Prezime;
@@ -38,7 +38,7 @@ namespace GUI.View
         public string Drzava;
         public Adresa Adresa;
         public string Telefon;
-       // public DateTime dateTime { get; set; }
+       
 
         public string Email;
 
@@ -47,8 +47,7 @@ namespace GUI.View
 
         public string ZvanjeProf;
         public int GodineStazaProf;
-       // public ProfesorDTO Professor { get; set; }
-       // public SubjectDTO subject { get; set; }
+       
 
         private ProfesorController ProfesorController;
         private AdresaController AdresaController;
@@ -59,7 +58,7 @@ namespace GUI.View
         public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan", "Docent", "Asistent" };
 
 
-        // public ObservableCollection<SubjectDTO> Subjects { get; set; }
+       
         public UpdateProfesor(ProfesorController profesorcontroller, ProfesorDTO selectedProfesor, AdresaController adresaController)
         {
             InitializeComponent();
@@ -96,7 +95,7 @@ namespace GUI.View
         {
             if (Profesor.IsValid)
             {
-                // Profesor.DatumRodjenja = new DateOnly(DatumRodjenja.Year, DatumRodjenja.Month, DatumRodjenja.Day);
+                
                 AdresaController.Update(Profesor.ToAdresa());
                 ProfesorController.Update(Profesor.ToProfesor());
                 Close();
@@ -108,23 +107,7 @@ namespace GUI.View
             }
         }
 
-       
-
-        
-  
-       // public event PropertyChangedEventHandler? PropertyChanged;
-        //public ObservableCollection<PredmetDTO> Predmeti { get; set; }
-        /*
-        public UpdateProfesor(ProfesorDTO selectedProfesor, ProfesorController profesorController, AdresaController adresaController)
-        {
-            InitializeComponent();
-            DataContext = this;
-            Profesor = selectedProfesor; //selektovani profesor
-            profesorController = new ProfesorController();
-            this.profesorController = profesorController;
-            this.adresaController = adresaController;
-        }
-        */
+      
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -138,15 +121,7 @@ namespace GUI.View
                 MessageBox.Show("Došlo je do greške: " + ex.Message);
             }
         }
-
-        //  private void Delete_Click(object sender, RoutedEventArgs e)
-        // {
-        //   profesorController.Delete(Profesor.ProfId);
-        //  Close();
-        //}
-
-      
-
+  
             private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();

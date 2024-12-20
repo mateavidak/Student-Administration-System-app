@@ -19,9 +19,7 @@ using CLI.Model;
 
 namespace GUI.View
 {
-    /// <summary>
-    /// Interaction logic for KatedraProzor.xaml
-    /// </summary>
+    
     public partial class KatedraProzor : Window
     {
 

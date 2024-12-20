@@ -30,10 +30,7 @@ using System.DirectoryServices;
 
 namespace GUI
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    
+  
     public class MainViewModel : INotifyPropertyChanged
     {
         private string _currentTime;
@@ -181,23 +178,7 @@ namespace GUI
                 Adresa adresa = AdresaController.getAddressById(profesor.Adresa.AdresaId);
                 Profesori.Add(new ProfesorDTO(profesor, adresa));
             }
-            //var adrese = AdresaController.GetAllAdrese();
-            //var profesori = ProfesorController.GetAllProfesori();
-
-
-            //foreach (Adresa adresa in adrese)
-            //{
-
-            //    Profesor profesor = profesori.FirstOrDefault(p => p.Adresa.AdresaId == adresa.AdresaId);
-
-            //    if (profesor != null)
-            //    {
-            //        Profesori.Add(new ProfesorDTO(profesor, adresa));
-            //    }
-
-            //}
-
-
+            
             Predmeti.Clear();
             foreach (Predmet predmet in PredmetController.DobaviSvePredmete()) Predmeti.Add(new PredmetDTO(predmet));
 
@@ -210,16 +191,7 @@ namespace GUI
                 Studenti.Add(new StudentDTO(student, indeks,adresa));
             }
 
-            //Studenti.Clear();
-            //foreach (Student student in StudentController.GetAllStudent())
-            //{
-            //    //Address studentAddress = addressController.getAddressById(student.Address.id);
-            //    Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
-            //    Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
-            //    Studenti.Add(new StudentDTO(student, indeks,adresa));
-            //}
-            // Katedre.Clear();
-            // foreach (Katedra katedra in katedraController.GetAllKatedra()) Katedre.Add(new KatedraDTO(katedra));
+            
         }
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -229,11 +201,11 @@ namespace GUI
             }
         }
        
-        private void Add_Click(object sender, RoutedEventArgs e) //add, dodavanje za NEWW
+        private void Add_Click(object sender, RoutedEventArgs e) 
         {
             if (TabControl.SelectedItem is TabItem selectedTab)
             {
-                // U zavisnosti od selektovanog taba, otvori odgovarajući prozor
+               
                 if (selectedTab.Header.ToString() == "Studenti")
                 {
                     AddStudent addStudentWindow = new AddStudent(StudentController,IndeksController,AdresaController);
@@ -263,10 +235,6 @@ namespace GUI
             PredmetController.Save();
 
         }
-
-
-
-        //open
 
         private void Katedre_Open(object sender, RoutedEventArgs e)
         {
@@ -300,9 +268,6 @@ namespace GUI
         {
             Close();
         }
-
-
-        //update
 
         private void Update_Click(object sender, RoutedEventArgs e) 
         {
@@ -476,7 +441,6 @@ namespace GUI
 
             TabItem selectedTab = TabControl.SelectedItem as TabItem;
 
-            // Pokreće se pretraga kada se pritisne dugme za pretragu
             if (selectedTab != null)
             {
                 if (selectedTab.Header.ToString() == "Studenti" || selectedTab.Header.ToString() == "Students")
@@ -500,7 +464,6 @@ namespace GUI
         {
             TabItem selectedTab = TabControl.SelectedItem as TabItem;
 
-            // Prikazuje se automatska pretraga kada se tekst polja promeni
             if (selectedTab != null)
             {
                 if (selectedTab.Header.ToString() == "Studenti" || selectedTab.Header.ToString() == "Students")
@@ -523,25 +486,20 @@ namespace GUI
         {           
             string searchText = Pretraži.Text.Trim();
 
-            // Podela unosa na reči
+       
             string[] searchWords = searchText.Split(',');
 
-            // Implementirajte logiku pretrage na osnovu broja unetih reči
+ 
             if (searchWords.Length == 1)
             {
-                // Pretraga po prezimenu
-                // Prikazivanje samo studenata čija prezimena sadrže unetu reč
+            
                 try
                 {
-                    // Primer: Pretpostavka da imate listu objekata Student sa odgovarajućim svojstvima
                     var result = Studenti.Where(student => student.Prezime.Contains(searchWords[0])).ToList();
-
-                    // Ažurirajte DataGrid sa rezultatima pretrage
                     StudentiDataGrid.ItemsSource = result;
                 }
                 catch (Exception ex)
                 {
-                    // Tretirajte greške pretrage, možete prikazati poruku korisniku ili logovati grešku
                     MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
@@ -583,25 +541,22 @@ namespace GUI
         {
             string searchText = Pretraži.Text.Trim();
 
-            // Podela unosa na reči
+     
             string[] searchWords = searchText.Split(',');
 
-            // Implementirajte logiku pretrage na osnovu broja unetih reči
+         
             if (searchWords.Length == 1)
-            {
-                // Pretraga po prezimenu
-                // Prikazivanje samo studenata čija prezimena sadrže unetu reč
+            { 
                 try
                 {
-                    // Primer: Pretpostavka da imate listu objekata Student sa odgovarajućim svojstvima
                     var result = Profesori.Where(profesor => profesor.Prezime.Contains(searchWords[0])).ToList();
 
-                    // Ažurirajte DataGrid sa rezultatima pretrage
+                 
                     ProfesoriDataGrid.ItemsSource = result;
                 }
                 catch (Exception ex)
                 {
-                    // Tretirajte greške pretrage, možete prikazati poruku korisniku ili logovati grešku
+             
                     MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
@@ -632,25 +587,21 @@ namespace GUI
         {
             string searchText = Pretraži.Text.Trim();
 
-            // Podela unosa na reči
             string[] searchWords = searchText.Split(',');
 
-            // Implementirajte logiku pretrage na osnovu broja unetih reči
+       
             if (searchWords.Length == 1)
             {
-                // Pretraga po prezimenu
-                // Prikazivanje samo studenata čija prezimena sadrže unetu reč
+               
                 try
                 {
-                    // Primer: Pretpostavka da imate listu objekata Student sa odgovarajućim svojstvima
+                    
                     var result = Predmeti.Where(predmet => predmet.Naziv.Contains(searchWords[0])).ToList();
 
-                    // Ažurirajte DataGrid sa rezultatima pretrage
                     PredmetiDataGrid.ItemsSource = result;
                 }
                 catch (Exception ex)
                 {
-                    // Tretirajte greške pretrage, možete prikazati poruku korisniku ili logovati grešku
                     MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
@@ -675,46 +626,5 @@ namespace GUI
 
             }
         }
-
-        //private void UpdateProfesori()
-        //{
-        //    Profesori.Clear();
-        //    List<Profesor>? profesori = ProfesorController.GetAllProfesori(); // Metoda koja vraća sve profesore
-        //    if (profesori != null)
-        //    {
-        //        foreach (Profesor profesor in profesori)
-        //            Profesori.Add(new ProfesorDTO(profesor, adresa));  // Dodajemo profesore u DTO listu
-        //    }
-        //}
-        /*
-        private void UpdateStudenti()
-        {
-            Studenti.Clear();
-            List<Student>? studenti = StudentController.GetAllStudent(); // Metoda koja vraća sve studente
-            List<Indeks>? indeksi = IndeksController.GetAllIndexes();
-            if (studenti != null)
-            {
-                foreach (Student student in studenti)
-                    foreach(Indeks indeks in indeksi)
-                        foreach(Adresa adresa in adre)
-                    Studenti.Add(new StudentDTO(student,indeks));  // Dodajemo studente u DTO listu
-            }
-        }*/
-
-        //private void UpdatePredmeti()
-        //{
-        //    Predmeti.Clear();
-        //    List<Predmet>? predmeti = PredmetController.DobaviSvePredmete(); // Metoda koja vraća sve predmete
-        //    if (predmeti != null)
-        //    {
-        //        foreach (Predmet predmet in predmeti)
-        //            Predmeti.Add(new PredmetDTO(predmet));  // Dodajemo predmete u DTO listu
-        //    }
-        //}
-
-
-
-
-
     }
 }

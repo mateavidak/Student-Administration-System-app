@@ -18,9 +18,6 @@ using CLI.Model;
 
 namespace GUI.View
 {
-    /// <summary>
-    /// Interaction logic for AddStudent.xaml
-    /// </summary>
     public partial class AddStudent : Window
     {
         public StudentDTO Student { get; set; }
@@ -30,7 +27,7 @@ namespace GUI.View
         private AdresaController adresaController;
 
 
-        //  public List<string> Statusi { get; set; } = new List<string> { "B", "S" };
+      
 
         public static IEnumerable<Status> Statusi => Enum.GetValues(typeof(Status)).Cast<Status>();
 

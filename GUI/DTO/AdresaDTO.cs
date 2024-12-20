@@ -154,7 +154,7 @@ namespace GUI.DTO
 
         public Adresa ToAdresa()
         {
-            return new Adresa(Ulica, Broj, Grad, Drzava); //adresaId
+            return new Adresa(Ulica, Broj, Grad, Drzava); 
         }
 
         public AdresaDTO() { }
