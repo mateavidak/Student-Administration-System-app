@@ -122,7 +122,7 @@ namespace GUI.DTO
                 if (godIzvodjenja != value)
                 {
                     godIzvodjenja = value;
-                    OnPropertyChanged("Godina Izvodjenja Predmeta");
+                    OnPropertyChanged("GodIzvodjenja");
                 }
             }
         }
@@ -161,8 +161,8 @@ namespace GUI.DTO
         }
         public string Error => null;
 
-        private Regex _NameRegex = new Regex("[A - Za - z0-9]+");
-        private Regex _NameRegex2 = new Regex("[A - Za - z]+");
+        private Regex _NameRegex = new Regex("[A-Za-z0-9]+");
+        private Regex _NameRegex2 = new Regex("[A-Za-z]+");
 
        
         public string this[string columnName]
@@ -256,8 +256,10 @@ namespace GUI.DTO
 
         public Predmet ToPredmet()
         {
+            
             return new Predmet(PredmetId, Sifra, Naziv, Semestar, GodIzvodjenja, Profesor, Espb);
         }
+
 
         public PredmetDTO() {
            Profesor = new Profesor();
@@ -276,7 +278,14 @@ namespace GUI.DTO
             Profesor = predmet.Profesor;
             Espb = predmet.Espb;
         }
-      
+        /*
+        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged?.Inv(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }*/
 
         protected virtual void OnPropertyChanged(string name)
         {

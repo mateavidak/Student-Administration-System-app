@@ -32,7 +32,29 @@ namespace GUI.View
     public partial class UpdatePredmet : Window, INotifyPropertyChanged
     {
 
-        public List<string> Semestri { get; set; } = new List<string> { "Letnji", "Zimski" };
+        public int Sifra;
+
+        public string Naziv;
+
+        public Semestar SemestarPredmeta;
+        public int GodIzvodjenja;
+        public Profesor profesorPredmeta;
+        public int EspbPredmeta;
+     
+
+
+        public int PredmetId;
+
+
+ 
+
+
+     
+
+        //public List<string> Semestri { get; set; } = new List<string> { "Letnji", "Zimski" };
+
+        public List<Semestar> Semestri { get; set; } = Enum.GetValues(typeof(Semestar)).Cast<Semestar>().ToList();
+
 
         public PredmetDTO Predmet { get; set; }
         private PredmetController predmetController;
@@ -52,6 +74,12 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+
+            this.Predmet = selectedPredmet;
+            Sifra = this.Predmet.Sifra;
+            Naziv = this.Predmet.Naziv;
+            GodIzvodjenja = this.Predmet.GodIzvodjenja;
+            EspbPredmeta = this.Predmet.Espb;
             this.predmetController = predmetController;
             this.profesorController = profesorController;
             Predmet = selectedPredmet;
@@ -101,29 +129,30 @@ namespace GUI.View
 
             predmetController.Add(Predmet.ToPredmet());
             Close();
-            /* ZA VALIDACIJU
-            if (Student.IsValid)
+            // ZA VALIDACIJU
+            if (Predmet.IsValid)
             {
-                vehiclesController.Add(Vehicle.ToVehicle());
+                predmetController.Add(Predmet.ToPredmet());
                 Close();
             }
             else
             {
-                MessageBox.Show("Vehicle can not be created. Not all fields are valid.");
-            }*/
+                MessageBox.Show("Došlo je do greške");
+            }
         }
 
         
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
-            try
+            if(Predmet.IsValid) 
             {
+                profesorController.Save();
                 predmetController.Update(Predmet.ToPredmet());
                 Close();
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show("Došlo je do greške: " + ex.Message);
+                MessageBox.Show("Došlo je do greške");
             }
         }
 
