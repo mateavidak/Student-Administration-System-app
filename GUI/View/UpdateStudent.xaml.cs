@@ -59,10 +59,11 @@ namespace GUI.View
         private IndeksController indeksController;
         public List<Status> Statusi { get; set; } = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
 
-       
+      
+        public ObservableCollection<OceneNaIspituDTO> Polozeno { get; set; }
 
 
-       
+
 
 
         public UpdateStudent(StudentController studentController,StudentDTO selectedStudent,AdresaController adresaController,IndeksController indeksController)
@@ -96,6 +97,7 @@ namespace GUI.View
             grad = this.Student.Grad;
             drzava = this.Student.Drzava;
             Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
+
 
             this.studentController = studentController;
             this.adresaController = adresaController;
