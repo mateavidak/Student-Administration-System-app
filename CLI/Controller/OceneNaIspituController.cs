@@ -36,5 +36,27 @@ namespace CLI.Controller
         {
             _ocjene.UpdateOcjena(ocjena);
         }
+
+        public void PonistiOcjenu(OcenaNaIspitu ocena)
+        {
+            _ocjene.RemoveOcjena(ocena.OcjenaId);
+
+            var studentController = new StudentController();
+            var sviStudenti = studentController.GetAllStudent(); 
+
+            var student = sviStudenti.FirstOrDefault(s => s.StudentId.ToString() == ocena.StudentKojiJePolozioIspit);
+            var predmetController = new PredmetController();
+            var sviPredmeti = predmetController.DobaviSvePredmete();
+            var predmet = sviPredmeti.FirstOrDefault(p => p.Naziv == ocena.Predmet);
+
+            if (student != null && predmet != null)
+            {
+                if (!student.SpisakNepolozenihIspita.Any(p => p.Sifra == predmet.Sifra))
+                {
+                    student.SpisakNepolozenihIspita.Add(predmet);
+                }
+            }
+
+        }
     }
 }

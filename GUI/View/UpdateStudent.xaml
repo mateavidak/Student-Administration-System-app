@@ -156,7 +156,29 @@
             </TabItem>
             <TabItem Header="Polozeni">
                 <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <Button x:Name="PonistiOcjenu" Content="Poništi ocjenu" Width="120" Height="25" HorizontalAlignment="Left" Margin="5,10,0,10" Click="PonistiOcjenu_Click"  Background="Blue" Foreground="White" />
 
+                        <DataGrid x:Name="PolozeniDataGrid" AutoGenerateColumns="False" Height="200" Margin="5" IsReadOnly="True" SelectionMode="Single" Grid.Row="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding Predmet.Sifra}" Width="*" />
+                                <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding Predmet.Naziv}" Width="2*" />
+                                <DataGridTextColumn Header="ESPB" Binding="{Binding Predmet.BrojEspb}" Width="*" />
+                                <DataGridTextColumn Header="Ocjena" Binding="{Binding Vrednost}" Width="*" />
+                                <DataGridTextColumn Header="Datum" Binding="{Binding DatumPolaganja}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <StackPanel Orientation="Horizontal" Margin="5" Grid.Row="2">
+                            <TextBlock Text="Prosječna ocena: "  />
+                            <TextBlock x:Name="ProsjekTextBlock" Margin="5,0" />
+                            <TextBlock Text="Ukupno ESPB: "  Margin="20,0,0,0"  />
+                            <TextBlock x:Name="EspbTextBlock" Margin="5,0" />
+                        </StackPanel>
                 </Grid>
             </TabItem>
 

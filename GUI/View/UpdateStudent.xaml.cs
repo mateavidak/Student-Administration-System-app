@@ -139,5 +139,62 @@ namespace GUI.View
             studentController.Update(Student.ToStudent());
             Close();
         }
+
+        private void UcitajPolozeneIspite()
+        {
+            var ocenaController = new OceneNaIspituController();
+            var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
+
+            var polozene = sveOcene
+            .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6).ToList();
+
+            PolozeniDataGrid.ItemsSource = polozene;
+
+            int ukupnoEspb = polozene.Sum(ocena =>
+            {
+                var predmetController = new PredmetController();
+                var sviPredmeti = predmetController.DobaviSvePredmete();
+                var predmet = sviPredmeti.FirstOrDefault(p => p.Naziv == ocena.Predmet);
+                return predmet != null ? predmet.Espb : 0;
+            });
+
+            if (polozene.Count > 0)
+            {
+                double prosek = polozene.Average(o => (int)o.Ocjene);
+
+                ProsjekTextBlock.Text = prosek.ToString("0.00");
+                EspbTextBlock.Text = ukupnoEspb.ToString();
+            }
+            else
+            {
+                ProsjekTextBlock.Text = "0";
+                EspbTextBlock.Text = "0";
+            }
+        }
+
+        // Pozovi ovu funkciju u konstruktoru klase UpdateStudent (nakon InitializeComponent)
+        // UcitajPolozeneIspite();
+
+        private void PonistiOcjenu_Click(object sender, RoutedEventArgs e)
+        {
+            var selektovanaOcena = PolozeniDataGrid.SelectedItem as OcenaNaIspitu;
+            if (selektovanaOcena == null)
+            {
+                MessageBox.Show("Izaberi ocjenu za poništavanje");
+                return;
+            }
+
+            var rezultat = MessageBox.Show("Da li ste sigurni da želite da poništite ovu ocjenu?", "Da", MessageBoxButton.YesNo);
+            if (rezultat == MessageBoxResult.Yes)
+            {
+                var ocenaController = new OceneNaIspituController();
+                ocenaController.PonistiOcjenu(selektovanaOcena);
+
+                MessageBox.Show("Ocena je uspešno poništena.");
+                UcitajPolozeneIspite();
+
+                // TODO: Osvžavanje nepoloženih ispita ako je potrebno
+            }
+        }
     }
 }
