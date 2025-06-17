@@ -146,7 +146,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="80"/>
                             <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="200"/>
-                            <DataGridTextColumn Header="Godina studija" Binding="{Binding GodinaStudija}" Width="100"/>
+                            <DataGridTextColumn Header="Godina studija" Binding="{Binding GodIzvodjenja}" Width="100"/>
                             <DataGridTextColumn Header="Semestar" Binding="{Binding Semestar}" Width="100"/>
                         </DataGrid.Columns>
                     </DataGrid>

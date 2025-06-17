@@ -254,6 +254,23 @@ namespace GUI.DTO
             }
         }
 
+        public String prikaz;
+
+        public String Prikaz
+        {
+            get
+            {
+                return sifra + " - " + naziv;
+            }
+            set
+            {
+                if (value != prikaz)
+                {
+                    prikaz = value;
+                    OnPropertyChanged("Prikaz");
+                }
+            }
+        }
         public Predmet ToPredmet()
         {
             
@@ -277,6 +294,7 @@ namespace GUI.DTO
             GodIzvodjenja = predmet.GodinaIzvodjenjaPredmeta;
             Profesor = predmet.Profesor;
             Espb = predmet.Espb;
+            Prikaz = sifra + " - " + naziv;
         }
         /*
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)

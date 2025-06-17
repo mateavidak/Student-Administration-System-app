@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,54 +23,46 @@ namespace GUI.View
     /// </summary>
     public partial class DodavanjePredmetaProfesoru : Window
     {
+        public ObservableCollection<PredmetDTO> DostupniPredmeti { get; set; }
+        public ObservableCollection<PredmetDTO> SelektovaniPredmeti { get; set; } = new();
         private readonly ProfesorDTO profesor;
-        private readonly List<PredmetDTO> dostupniPredmeti;
+        private readonly PredmetController predmetController;
 
-        public DodavanjePredmetaProfesoru(ProfesorDTO profesor)
+        public DodavanjePredmetaProfesoru(ProfesorDTO profesorDTO)
         {
             InitializeComponent();
-            this.profesor = profesor;
 
-            // Dohvatanje svih predmeta preko DTO
-            var sviPredmeti = new PredmetController()
-                .DobaviSvePredmete()
+
+            this.profesor = profesorDTO;
+            this.predmetController = new PredmetController();
+
+            // Učitaj sve predmete koje niko ne predaje
+            var sviPredmeti = predmetController.DobaviSvePredmete()
+                .Where(p => p.Profesor == null || p.Profesor.ProfId == 0)
                 .Select(p => new PredmetDTO(p))
                 .ToList();
 
-            // Filtriraj predmete koje niko ne predaje
-            dostupniPredmeti = sviPredmeti
-                .Where(p => p.Profesor == null || p.Profesor.ProfId == 0)
-                .ToList();
+            DostupniPredmeti = new ObservableCollection<PredmetDTO>(sviPredmeti);
+            PredmetiListBox.ItemsSource = DostupniPredmeti;
 
-            var prikazPredmeti = dostupniPredmeti
-                .Select(p => new
-                {
-                    Tekst = $"{p.Sifra} - {p.Naziv}",
-                    Original = p
-                })
-                .ToList();
+            DataContext = this;
 
-            PredmetiListBox.ItemsSource = prikazPredmeti;
-            PredmetiListBox.DisplayMemberPath = "Tekst";
+
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            var selektovani = PredmetiListBox.SelectedItems.Cast<dynamic>().ToList();
-
+            var selektovani = PredmetiListBox.SelectedItems.Cast<PredmetDTO>().ToList();
             if (selektovani.Count == 0)
             {
                 MessageBox.Show("Morate izabrati barem jedan predmet.");
                 return;
             }
 
-            foreach (var item in selektovani)
+            foreach (var predmet in selektovani)
             {
-                PredmetDTO predmet = item.Original;
-
-                predmet.Profesor = profesor.ToProfesor();
-
-                new PredmetController().Update(predmet.ToPredmet());
+                predmet.Profesor = profesor.ToProfesor(); // dodaje profesora
+                predmetController.Update(predmet.ToPredmet());
             }
 
             this.DialogResult = true;
@@ -81,6 +74,8 @@ namespace GUI.View
             this.DialogResult = false;
             Close();
         }
+
+
     }
 }
 

@@ -10,7 +10,7 @@
         <TextBlock Text="Predmeti:" FontWeight="Bold" Margin="0,0,0,5" />
 
         <ListBox x:Name="PredmetiListBox"
-                 SelectionMode="Extended"
+                 SelectionMode="Multiple"
                  DisplayMemberPath="Prikaz"
                  Height="180" />
 
