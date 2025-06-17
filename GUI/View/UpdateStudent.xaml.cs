@@ -103,6 +103,8 @@ namespace GUI.View
 
             Student = selectedStudent;
 
+            UcitajPolozeneIspite();
+
         }
 
 
@@ -171,9 +173,6 @@ namespace GUI.View
                 EspbTextBlock.Text = "0";
             }
         }
-
-        // Pozovi ovu funkciju u konstruktoru klase UpdateStudent (nakon InitializeComponent)
-        // UcitajPolozeneIspite();
 
         private void PonistiOcjenu_Click(object sender, RoutedEventArgs e)
         {
