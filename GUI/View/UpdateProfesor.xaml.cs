@@ -56,9 +56,11 @@ namespace GUI.View
         private AdresaController adresaController;
 
         public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan", "Docent", "Asistent" };
+        private List<PredmetDTO> predmetiProfesora;
 
 
-       
+
+
         public UpdateProfesor(ProfesorController profesorcontroller, ProfesorDTO selectedProfesor, AdresaController adresaController)
         {
             InitializeComponent();
@@ -87,6 +89,7 @@ namespace GUI.View
             DataContext = this;
             this.ProfesorController = profesorcontroller;
             this.AdresaController = adresaController;
+            UcitajPredmete();
     
 
         }
@@ -126,6 +129,65 @@ namespace GUI.View
         {
             Close();
         }
+
+        private void UcitajPredmete()
+        {
+            var sviPredmeti = new PredmetController()
+                .DobaviSvePredmete()
+                .Select(p => new PredmetDTO(p)) // DTO konverzija
+                .ToList();
+
+            predmetiProfesora = sviPredmeti
+                .Where(p => p.Profesor != null && p.Profesor.ProfId == Profesor.ProfId)
+                .ToList();
+
+            PredmetiProfesoraDataGrid.ItemsSource = null;
+            PredmetiProfesoraDataGrid.ItemsSource = predmetiProfesora;
+        }
+
+        private void DodajPredmet_Click(object sender, RoutedEventArgs e)
+        {
+            var dijalog = new DodavanjePredmetaProfesoru(Profesor) 
+            {
+                Owner = this
+            };
+
+            if (dijalog.ShowDialog() == true)
+            {
+                UcitajPredmete();
+            }
+        }
+
+        private void UkloniPredmet_Click(object sender, RoutedEventArgs e)
+        {
+            var selektovani = PredmetiProfesoraDataGrid.SelectedItems
+                .Cast<PredmetDTO>()
+                .ToList();
+
+            if (selektovani.Count == 0)
+            {
+                MessageBox.Show("Izaberite barem jedan predmet koji želite ukloniti.");
+                return;
+            }
+
+            var rezultat = MessageBox.Show(
+                "Da li ste sigurni da želite da uklonite profesora sa selektovanih predmeta?",
+                "Potvrda",
+                MessageBoxButton.YesNo);
+
+            if (rezultat == MessageBoxResult.Yes)
+            {
+                foreach (var predmet in selektovani)
+                {
+                    predmet.Profesor = new Profesor();
+                    new PredmetController().Update(predmet.ToPredmet());
+                }
+                UcitajPredmete();
+            }
+        }
+
+
+
 
     }
 }

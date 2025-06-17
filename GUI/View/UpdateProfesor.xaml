@@ -135,6 +135,23 @@
 
                 </Grid>
             </TabItem>
+            <TabItem Header="Predmeti">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
+                        <Button Content="Dodaj predmet" Width="120" Margin="0,0,10,0" Click="DodajPredmet_Click"/>
+                        <Button Content="Ukloni predmet" Width="120" Click="UkloniPredmet_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="PredmetiProfesoraDataGrid"  AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="80"/>
+                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="200"/>
+                            <DataGridTextColumn Header="Godina studija" Binding="{Binding GodinaStudija}" Width="100"/>
+                            <DataGridTextColumn Header="Semestar" Binding="{Binding Semestar}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>
