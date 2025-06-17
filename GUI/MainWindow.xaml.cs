@@ -483,58 +483,40 @@ namespace GUI
             }
         }
         private void PretraziDugmeStudent()
-        {           
-            string searchText = Pretraži.Text.Trim();
-
-       
-            string[] searchWords = searchText.Split(',');
-
- 
-            if (searchWords.Length == 1)
+        {
+            string tekst = Pretraži.Text.Trim(); // TextBox za pretragu
+            if (string.IsNullOrWhiteSpace(tekst))
             {
-            
-                try
-                {
-                    var result = Studenti.Where(student => student.Prezime.Contains(searchWords[0])).ToList();
-                    StudentiDataGrid.ItemsSource = result;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-
+                StudentiDataGrid.ItemsSource = Studenti;
+                return;
             }
-            else if (searchWords.Length == 2)
+
+            string[] delovi = tekst.Split(',')
+                .Select(s => s.Trim().ToLower())
+                .Where(s => !string.IsNullOrWhiteSpace(s))
+                .ToArray();
+
+            IEnumerable<StudentDTO> rezultat = Studenti;
+
+            if (delovi.Length == 1)
             {
-                try
-                {
-                    var result = Studenti.Where(student => student.Prezime.Contains(searchWords[0]) && student.Ime.Contains(searchWords[1])).ToList();
-
-                    StudentiDataGrid.ItemsSource = result;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                rezultat = Studenti.Where(s => s.Prezime.ToLower().Contains(delovi[0]));
             }
-            else if (searchWords.Length == 3)
-            {/*
-                try
-                {
-                    var result = Studenti.Where(student => student.IndeksString.Contains(searchWords[0]) && student.Prezime.Contains(searchWords[1]) && student.Ime.Contains(searchWords[2])).ToList();
-
-                    StudentiDataGrid.ItemsSource = result;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                }*/
-            }
-            else
+            else if (delovi.Length == 2)
             {
-                MessageBox.Show($"Greška prilikom pretrage: ", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-
+                rezultat = Studenti.Where(s =>
+                    s.Prezime.ToLower().Contains(delovi[0]) &&
+                    s.Ime.ToLower().Contains(delovi[1]));
             }
+            else if (delovi.Length == 3)
+            {
+                rezultat = Studenti.Where(s =>
+                    s.printIndex.ToLower().Contains(delovi[0]) &&
+                    s.Ime.ToLower().Contains(delovi[1]) &&
+                    s.Prezime.ToLower().Contains(delovi[2]));
+            }
+
+            StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
         }
 
         public void PretraziDugmeProfesor()
