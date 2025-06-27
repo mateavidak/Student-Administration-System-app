@@ -61,7 +61,7 @@ namespace GUI.View
 
       
         public ObservableCollection<OceneNaIspituDTO> Polozeno { get; set; }
-
+        public ObservableCollection<PredmetDTO> NepolozeniPredmeti { get; set; }
 
 
 
@@ -106,6 +106,7 @@ namespace GUI.View
             Student = selectedStudent;
 
             UcitajPolozeneIspite();
+            UcitajNepolozenePredmete();
 
         }
 
@@ -197,5 +198,55 @@ namespace GUI.View
                 // TODO: Osvžavanje nepoloženih ispita ako je potrebno
             }
         }
+
+        private void UcitajNepolozenePredmete()
+        {
+            var predmetController = new PredmetController();
+            var sviPredmeti = predmetController.DobaviSvePredmete();
+
+            var ocenaController = new OceneNaIspituController();
+            var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
+            var polozeniId = sveOcene
+                .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6)
+                .Select(o => o.Predmet)
+                .ToHashSet();
+
+            var nepolozeni = sviPredmeti
+                .Where(p => !polozeniId.Contains(p.Naziv))
+                .Select(p => new PredmetDTO
+                {
+                    Naziv = p.Naziv,
+                    Sifra = p.Sifra,
+                    Espb = p.Espb,
+                    GodIzvodjenja = p.GodinaIzvodjenjaPredmeta,
+                    Semestar = p.Semestar
+                });
+
+            NepolozeniPredmeti = new ObservableCollection<PredmetDTO>(nepolozeni);
+            DataGridNepolozeni.ItemsSource = NepolozeniPredmeti;
+        }
+
+        private void DodajNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
+        {
+            NepolozeniPredmeti.Add(new PredmetDTO { Sifra = 0, Naziv = "", Espb = 0, GodIzvodjenja = 1, Semestar = Semestar.Zimski});
+        }
+
+        private void ObrisiNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataGridNepolozeni.SelectedItem is PredmetDTO selected)
+            {
+                NepolozeniPredmeti.Remove(selected);
+            }
+        }
+
+        private void PolaganjeNepolozenogPredmeta_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataGridNepolozeni.SelectedItem is PredmetDTO selected)
+            {
+                MessageBox.Show($"Student je položio predmet: {selected.Naziv}", "Polaganje", MessageBoxButton.OK, MessageBoxImage.Information);
+                NepolozeniPredmeti.Remove(selected);
+            }
+        }
+
     }
 }
