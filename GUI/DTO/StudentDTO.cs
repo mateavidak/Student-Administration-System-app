@@ -17,7 +17,7 @@ namespace GUI.DTO
     {
 
 
-        public List<PredmetDTO> SpisakPolozenihIspita { get; set; } = new();
+        public List<OceneNaIspituDTO> SpisakPolozenihIspita { get; set; } = new();
         public List<PredmetDTO> SpisakNepolozenihIspita { get; set; } = new();
 
 
@@ -673,7 +673,7 @@ namespace GUI.DTO
            
             
            Student student= new Student(id,prezime,ime,datumRodjenja,adresa,kontaktTelefon,emailAdresa,indeks,trenutnaGodinaStudija,prosjecnaOcjena,status);
-            student.SpisakPolozenihIspita = SpisakPolozenihIspita?.Select(dto => dto.ToPredmet()).ToList() ?? new();
+            student.SpisakPolozenihIspita = SpisakPolozenihIspita?.Select(dto => dto.ToOcenaNaIspitu()).ToList() ?? new();
             student.SpisakNepolozenihIspita = SpisakNepolozenihIspita?.Select(dto => dto.ToPredmet()).ToList() ?? new();
             return student;
         }
@@ -711,7 +711,7 @@ namespace GUI.DTO
             godinaUpisa = indeks.GodinaUpisa;
             printIndex = indeks.OznakaSmjera + indeks.BrojUpisa + "/" + indeks.GodinaUpisa;
             SpisakPolozenihIspita = student.SpisakPolozenihIspita?
-                 .Select(p => new PredmetDTO(p)).ToList() ?? new List<PredmetDTO>();
+                 .Select(p => new OceneNaIspituDTO(p)).ToList() ?? new List<OceneNaIspituDTO>();
 
             SpisakNepolozenihIspita = student.SpisakNepolozenihIspita?
                 .Select(p => new PredmetDTO(p)).ToList() ?? new List<PredmetDTO>();

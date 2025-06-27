@@ -36,7 +36,7 @@ namespace CLI.Model
         public Status Status { get; set; }
 
 
-        public List<Predmet> SpisakPolozenihIspita { get; set; }
+        public List<OcenaNaIspitu> SpisakPolozenihIspita { get; set; }
         public List<Predmet> SpisakNepolozenihIspita { get; set; }
 
 
@@ -46,7 +46,7 @@ namespace CLI.Model
 
         public Student()
         {
-            SpisakPolozenihIspita = new List<Predmet>();
+            SpisakPolozenihIspita = new List<OcenaNaIspitu>();
             SpisakNepolozenihIspita = new List<Predmet>();
         }
         public Student(int studentId, string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, Indeks indeks, int trenutnaGodinaStudija, double prosjecnaOcjena, Status status)
@@ -62,7 +62,7 @@ namespace CLI.Model
             this.TrenutnaGodinaStudija = trenutnaGodinaStudija;
             this.ProsjecnaOcjena = prosjecnaOcjena;
             this.Status = status;
-            SpisakPolozenihIspita = new List<Predmet>();
+            SpisakPolozenihIspita = new List<OcenaNaIspitu>();
             SpisakNepolozenihIspita = new List<Predmet>();
         }
 
@@ -78,7 +78,7 @@ namespace CLI.Model
             this.TrenutnaGodinaStudija = trenutnaGodinaStudija;
             this.ProsjecnaOcjena = prosjecnaOcjena;
             this.Status = status;
-            SpisakPolozenihIspita = new List<Predmet>();
+            SpisakPolozenihIspita = new List<OcenaNaIspitu>();
             SpisakNepolozenihIspita = new List<Predmet>();
         }
 

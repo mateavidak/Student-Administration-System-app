@@ -42,7 +42,7 @@ namespace CLI.DAO
 
             oldOcjena.OcjenaId = ocjena.OcjenaId;
             oldOcjena.StudentKojiJePolozioIspit = ocjena.StudentKojiJePolozioIspit;
-            oldOcjena.Predmet = ocjena.Predmet;
+            oldOcjena.PredmetId = ocjena.PredmetId;
             oldOcjena.Ocjene = ocjena.Ocjene;
             _storage.Save(_ocjene);
             return oldOcjena;

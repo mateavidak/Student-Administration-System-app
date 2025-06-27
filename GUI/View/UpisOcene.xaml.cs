@@ -55,7 +55,7 @@ namespace GUI.View
 
             NovaOcena = new OceneNaIspituDTO
             {
-                Predmet = predmet.Naziv,
+                PredmetId = predmet.PredmetId,
                 StudentKojiJePolozioIspit = studentId,
                 Ocjene = (Ocjene)ocena,
                 DatumPolaganjaIspita = datumPolaganja

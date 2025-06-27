@@ -14,7 +14,7 @@ namespace CLI.Model
 
         
         public string StudentKojiJePolozioIspit { get; set; } 
-        public string Predmet { get; set; }
+        public int PredmetId { get; set; }
 
        
         public Ocjene Ocjene { get; set; } //od 6 do 10
@@ -24,10 +24,10 @@ namespace CLI.Model
 
         public OcenaNaIspitu() { }
 
-        public OcenaNaIspitu(string studentKojiJePolozioIspit, string predmet,Ocjene ocjene,  DateOnly datumPolaganjaIspita)
+        public OcenaNaIspitu(string studentKojiJePolozioIspit, int predmetId,Ocjene ocjene,  DateOnly datumPolaganjaIspita)
         {
             this.StudentKojiJePolozioIspit = studentKojiJePolozioIspit;
-            this.Predmet = predmet;
+            this.PredmetId = predmetId;
             this.Ocjene = ocjene;
             this.DatumPolaganjaIspita = datumPolaganjaIspita;
            
@@ -39,8 +39,8 @@ namespace CLI.Model
             {
                 OcjenaId.ToString(),
                 StudentKojiJePolozioIspit,
-                Predmet,
-                Ocjene.ToString(),
+                PredmetId.ToString(),
+                ((int)Ocjene).ToString(),
                 DatumPolaganjaIspita.ToString()
             };
             return csvValues;
@@ -49,24 +49,25 @@ namespace CLI.Model
         public void FromCSV(string[] values){
             OcjenaId = int.Parse(values[0]);
             StudentKojiJePolozioIspit=values[1];
-            Predmet=values[2];
-            if (values[3].Equals(6))
+            PredmetId=int.Parse(values[2]);
+            int ocjenaInt = int.Parse(values[3]);
+            if (ocjenaInt.Equals(6))
             {
                 Ocjene = Ocjene.sest;
             }
-            else if (values[3].Equals(7))
+            else if (ocjenaInt.Equals(7))
             {
                 Ocjene = Ocjene.sedam;
             }
-            else if (values[3].Equals(8))
+            else if (ocjenaInt.Equals(8))
             {
                 Ocjene = Ocjene.osam;
             }
-            else if (values[3].Equals(9))
+            else if (ocjenaInt.Equals(9))
             {
                 Ocjene = Ocjene.devet;
             }
-            else if (values[3].Equals(10))
+            else if (ocjenaInt.Equals(10))
             {
                 Ocjene = Ocjene.deset;
             }
@@ -75,7 +76,7 @@ namespace CLI.Model
 
         public override string ToString()
         {
-            return $"\nId: {OcjenaId} | Student koji je polozio ispit: {StudentKojiJePolozioIspit} | Predmet: {Predmet} | Ocjena: {Ocjene} | Datum polaganja ispita: {DatumPolaganjaIspita} |";
+            return $"\nId: {OcjenaId} | Student koji je polozio ispit: {StudentKojiJePolozioIspit} | Predmet: {PredmetId} | Ocjena: {Ocjene} | Datum polaganja ispita: {DatumPolaganjaIspita} |";
         }
     }
 }

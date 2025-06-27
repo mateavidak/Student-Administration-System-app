@@ -62,6 +62,11 @@ namespace GUI.View
 
         public ObservableCollection<OceneNaIspituDTO> Polozeno { get; set; }
         public ObservableCollection<PredmetDTO> NepolozeniPredmeti { get; set; }
+        private OceneNaIspituController ocenaController;
+
+        private PredmetDTO predmetDetalji { get; set; }
+        public PredmetDTO PredmetDetalji { get; set; }
+
 
 
 
@@ -102,6 +107,7 @@ namespace GUI.View
             this.studentController = studentController;
             this.adresaController = adresaController;
             this.indeksController = indeksController;
+            this.ocenaController = new OceneNaIspituController();
 
             Student = selectedStudent;
 
@@ -147,27 +153,60 @@ namespace GUI.View
 
         private void UcitajPolozeneIspite()
         {
+
             var ocenaController = new OceneNaIspituController();
+            var predmetController = new PredmetController();
+
             var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
+            var sviPredmeti = predmetController.DobaviSvePredmete();
 
-            var polozene = sveOcene
-            .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6).ToList();
+            var polozeneDTO = sveOcene
+                .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6)
+                .Select(o => new OceneNaIspituDTO(o))
+                .ToList();
 
-            PolozeniDataGrid.ItemsSource = polozene;
+            var polozeneZaPrikaz = polozeneDTO
+                .Select(ocena =>
+                {
+                    var predmet = sviPredmeti.FirstOrDefault(p => p.PredmetId == ocena.PredmetId);
+                    if (predmet == null) return null;
 
-            int ukupnoEspb = polozene.Sum(ocena =>
+                    return new
+                    {
+                        Sifra = predmet.Sifra,
+                        Naziv = predmet.Naziv,
+                        BrojEspb = predmet.Espb,
+                        PredmetId = ocena.PredmetId,
+                        Ocjene = (int)ocena.Ocjene,
+                        DatumPolaganja = ocena.DatumPolaganjaIspita
+                    };
+                })
+                .Where(x => x != null)
+                .ToList();
+
+            PolozeniDataGrid.ItemsSource = polozeneZaPrikaz;
+
+            int ukupnoEspb = polozeneZaPrikaz.Sum(ocena =>
             {
                 var predmetController = new PredmetController();
                 var sviPredmeti = predmetController.DobaviSvePredmete();
-                var predmet = sviPredmeti.FirstOrDefault(p => p.Naziv == ocena.Predmet);
+                var predmet = sviPredmeti.FirstOrDefault(p => p.PredmetId == ocena.PredmetId);
                 return predmet != null ? predmet.Espb : 0;
             });
 
-            if (polozene.Count > 0)
+            if (polozeneZaPrikaz.Count > 0)
             {
-                double prosek = polozene.Average(o => (int)o.Ocjene);
+                if (Student.SpisakPolozenihIspita != null && Student.SpisakPolozenihIspita.Count > 0)
+                {
+                    double prosek = Student.SpisakPolozenihIspita
+                        .Average(o => (int)o.Ocjene); // pretpostavljam da je Ocjene enum, pa ga kastuj u int
 
-                ProsjekTextBlock.Text = prosek.ToString("0.00");
+                    ProsjekTextBlock.Text = prosek.ToString("0.00");
+                }
+                else
+                {
+                    ProsjekTextBlock.Text = "0";
+                }
                 EspbTextBlock.Text = ukupnoEspb.ToString();
             }
             else
@@ -208,13 +247,14 @@ namespace GUI.View
             var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
             var polozeniId = sveOcene
                 .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6)
-                .Select(o => o.Predmet)
+                .Select(o => o.PredmetId)
                 .ToHashSet();
 
             var nepolozeni = sviPredmeti
-                .Where(p => !polozeniId.Contains(p.Naziv))
+                .Where(p => !polozeniId.Contains(p.PredmetId))
                 .Select(p => new PredmetDTO
                 {
+                    PredmetId=p.PredmetId,
                     Naziv = p.Naziv,
                     Sifra = p.Sifra,
                     Espb = p.Espb,
@@ -267,7 +307,9 @@ namespace GUI.View
                 {
                     ocenaController.Add(upisOcene.NovaOcena.ToOcenaNaIspitu());
                 }
-               
+                Student.SpisakPolozenihIspita.Add(novaOcena);
+                Console.WriteLine($"Broj položenih ispita: {Student.SpisakPolozenihIspita.Count}");
+
 
                 NepolozeniPredmeti.Remove(selektovaniPredmet);
 

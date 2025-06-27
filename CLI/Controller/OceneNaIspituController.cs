@@ -47,7 +47,7 @@ namespace CLI.Controller
             var student = sviStudenti.FirstOrDefault(s => s.StudentId.ToString() == ocena.StudentKojiJePolozioIspit);
             var predmetController = new PredmetController();
             var sviPredmeti = predmetController.DobaviSvePredmete();
-            var predmet = sviPredmeti.FirstOrDefault(p => p.Naziv == ocena.Predmet);
+            var predmet = sviPredmeti.FirstOrDefault(p => p.PredmetId == ocena.PredmetId);
 
             if (student != null && predmet != null)
             {

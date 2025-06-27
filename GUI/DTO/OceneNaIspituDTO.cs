@@ -28,18 +28,18 @@ namespace GUI.DTO
             }
         }
 
-        private string predmet;
-        public string Predmet
+        private int predmetId;
+        public int PredmetId
         {
             get
             {
-                return predmet;
+                return predmetId;
             }
             set
             {
-                if (predmet != value)
+                if (predmetId != value)
                 {
-                    predmet = value;
+                    predmetId = value;
                     OnPropertyChanged("Predmet");
                 }
             }
@@ -92,7 +92,7 @@ namespace GUI.DTO
         public OceneNaIspituDTO(OcenaNaIspitu ocena)
         {
             studentKojiJePolozioIspit = ocena.StudentKojiJePolozioIspit;
-            predmet = ocena.Predmet;
+            predmetId = ocena.PredmetId;
             ocjene = ocena.Ocjene;
             datumPolaganjaIspita = ocena.DatumPolaganjaIspita;
 
@@ -102,7 +102,7 @@ namespace GUI.DTO
 
         public OcenaNaIspitu ToOcenaNaIspitu()
         {
-            return new OcenaNaIspitu(studentKojiJePolozioIspit,predmet,ocjene,datumPolaganjaIspita);
+            return new OcenaNaIspitu(studentKojiJePolozioIspit,predmetId,ocjene,datumPolaganjaIspita);
 
         }
         public event PropertyChangedEventHandler? PropertyChanged;
