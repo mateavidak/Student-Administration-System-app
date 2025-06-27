@@ -1,0 +1,75 @@
+﻿using CLI.Model;
+using GUI.DTO;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace GUI.View
+{
+    /// <summary>
+    /// Interaction logic for UpisOcene.xaml
+    /// </summary>
+    public partial class UpisOcene : Window
+    {
+
+        public OceneNaIspituDTO NovaOcena { get; private set; }
+
+        private readonly PredmetDTO predmet;
+        private readonly string studentId;
+        public UpisOcene(PredmetDTO predmet, string studentId)
+        {
+            InitializeComponent();
+            this.predmet = predmet;
+            this.studentId = studentId;
+
+            SifraTextBox.Text = predmet.Sifra.ToString();
+            NazivTextBox.Text = predmet.Naziv;
+
+        }
+
+        private void Potvrdi_Click(object sender, RoutedEventArgs e)
+        {
+            if (!int.TryParse(OcenaTextBox.Text, out int ocena) || ocena < 6 || ocena > 10)
+            {
+                MessageBox.Show("Ocena mora biti broj između 6 i 10.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (DatumDatePicker.SelectedDate == null)
+            {
+                MessageBox.Show("Morate izabrati datum.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            DateOnly datumPolaganja = DateOnly.FromDateTime(DatumDatePicker.SelectedDate.Value);
+
+            NovaOcena = new OceneNaIspituDTO
+            {
+                Predmet = predmet.Naziv,
+                StudentKojiJePolozioIspit = studentId,
+                Ocjene = (Ocjene)ocena,
+                DatumPolaganjaIspita = datumPolaganja
+            };
+
+            DialogResult = true;
+            Close();
+
+        }
+
+        private void Otkazi_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
+            Close();
+        }
+    }
+}

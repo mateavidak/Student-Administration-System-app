@@ -1,0 +1,41 @@
+﻿<Window x:Class="GUI.View.UpisOcene"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        mc:Ignorable="d"
+        Title="UpisOcene" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Šifra predmeta: " Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,10" />
+        <TextBlock x:Name="SifraTextBox" Grid.Row="0" Grid.Column="1"  Margin="0,0,0,10"/>
+
+        <TextBlock Text="Naziv predmeta:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,10" />
+        <TextBox x:Name="NazivTextBox" Grid.Row="1" Grid.Column="1"  IsReadOnly="True" Margin="0,0,0,10" />
+        
+        <TextBlock Text="Ocena (6–10):" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,10" />
+        <TextBox x:Name="OcenaTextBox" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10" />
+        
+        <TextBlock Text="Datum polaganja:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,10" />
+        <DatePicker x:Name="DatumDatePicker" Grid.Row="3" Grid.Column="1" Margin="0,0,0,10" />
+
+
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Potvrdi" Width="80" Margin="0,0,10,0" Click="Potvrdi_Click" />
+            <Button Content="Otkaži" Width="80" Click="Otkazi_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

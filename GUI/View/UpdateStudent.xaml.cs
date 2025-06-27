@@ -19,37 +19,37 @@ using System.ComponentModel;
 
 namespace GUI.View
 {
-  
+
     public partial class UpdateStudent : Window
     {
-         public MainWindow SelectedStudent { get; set; }
-         public string prezime;
-         public string ime;
-         public DateOnly datumRodjenja;
-         public string kontaktTelefon;
-         public int adresaId;
-         public string ulica;
-         public string broj;
-         public string grad;
-         public string drzava;
-         public Adresa adresa;
-         public int indeksId;
-         public string oznakaSmjera;
-         public int brojUpisa;
-         public int godinaUpisa;
-         public int Espb;
-         public DateTime dateTime { get; set; }
-         public string Email;
-         public Indeks indeks;
+        public MainWindow SelectedStudent { get; set; }
+        public string prezime;
+        public string ime;
+        public DateOnly datumRodjenja;
+        public string kontaktTelefon;
+        public int adresaId;
+        public string ulica;
+        public string broj;
+        public string grad;
+        public string drzava;
+        public Adresa adresa;
+        public int indeksId;
+        public string oznakaSmjera;
+        public int brojUpisa;
+        public int godinaUpisa;
+        public int Espb;
+        public DateTime dateTime { get; set; }
+        public string Email;
+        public Indeks indeks;
 
         public int Id;
-        public Status statusStudenta{ get; set; }    
-       
+        public Status statusStudenta { get; set; }
+
 
         private Student studentObjekat = new Student();
 
         public event PropertyChangedEventHandler? PropertyChanged;
-  
+
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
@@ -59,14 +59,14 @@ namespace GUI.View
         private IndeksController indeksController;
         public List<Status> Statusi { get; set; } = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
 
-      
+
         public ObservableCollection<OceneNaIspituDTO> Polozeno { get; set; }
         public ObservableCollection<PredmetDTO> NepolozeniPredmeti { get; set; }
 
 
 
 
-        public UpdateStudent(StudentController studentController,StudentDTO selectedStudent,AdresaController adresaController,IndeksController indeksController)
+        public UpdateStudent(StudentController studentController, StudentDTO selectedStudent, AdresaController adresaController, IndeksController indeksController)
         {
             InitializeComponent();
             DataContext = this;
@@ -80,8 +80,8 @@ namespace GUI.View
             kontaktTelefon = this.Student.KontaktTelefon;
 
             Statusi = new List<Status>();
-            Statusi.Add(Status.B); 
-            Statusi.Add(Status.S); 
+            Statusi.Add(Status.B);
+            Statusi.Add(Status.S);
 
             statusStudenta = this.Student.Status;
 
@@ -228,7 +228,7 @@ namespace GUI.View
 
         private void DodajNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
         {
-            NepolozeniPredmeti.Add(new PredmetDTO { Sifra = 0, Naziv = "", Espb = 0, GodIzvodjenja = 1, Semestar = Semestar.Zimski});
+            NepolozeniPredmeti.Add(new PredmetDTO { Sifra = 0, Naziv = "", Espb = 0, GodIzvodjenja = 1, Semestar = Semestar.Zimski });
         }
 
         private void ObrisiNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
@@ -241,12 +241,41 @@ namespace GUI.View
 
         private void PolaganjeNepolozenogPredmeta_Click(object sender, RoutedEventArgs e)
         {
-            if (DataGridNepolozeni.SelectedItem is PredmetDTO selected)
-            {
-                MessageBox.Show($"Student je položio predmet: {selected.Naziv}", "Polaganje", MessageBoxButton.OK, MessageBoxImage.Information);
-                NepolozeniPredmeti.Remove(selected);
-            }
-        }
+            //if (DataGridNepolozeni.SelectedItem is PredmetDTO selected)
+            //{
+            //    MessageBox.Show($"Student je položio predmet: {selected.Naziv}", "Polaganje", MessageBoxButton.OK, MessageBoxImage.Information);
+            //     NepolozeniPredmeti.Remove(selected);
+            // }
 
+            var selektovaniPredmet = DataGridNepolozeni.SelectedItem as PredmetDTO;
+            if (selektovaniPredmet == null)
+            {
+                MessageBox.Show("Izaberite predmet iz tabele nepoloženih.");
+                return;
+            }
+
+            var upisOcene = new UpisOcene(selektovaniPredmet, Student.Id.ToString());
+            upisOcene.Owner = this;
+
+            if (upisOcene.ShowDialog() == true)
+            {
+                var novaOcena = upisOcene.NovaOcena;
+
+                // Dodaj ocenu u bazu (ako koristiš kontroler)
+                var ocenaController = new OceneNaIspituController();
+                if (upisOcene.NovaOcena != null)
+                {
+                    ocenaController.Add(upisOcene.NovaOcena.ToOcenaNaIspitu());
+                }
+               
+
+                NepolozeniPredmeti.Remove(selektovaniPredmet);
+
+                UcitajPolozeneIspite(); //ne ucita ga, tj. ne doda predmet u polozene kad se odradi polaganje
+
+
+            }
+
+        }
     }
 }
