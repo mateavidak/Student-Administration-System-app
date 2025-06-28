@@ -57,6 +57,9 @@ namespace GUI.View
         private AdresaController adresaController;
 
         private IndeksController indeksController;
+        private PredmetController predmetController;
+        private StudentPredmetController studentpredmetController;
+
         public List<Status> Statusi { get; set; } = Enum.GetValues(typeof(Status)).Cast<Status>().ToList();
 
 
@@ -64,8 +67,7 @@ namespace GUI.View
         public ObservableCollection<PredmetDTO> NepolozeniPredmeti { get; set; }
         private OceneNaIspituController ocenaController;
 
-        private PredmetDTO predmetDetalji { get; set; }
-        public PredmetDTO PredmetDetalji { get; set; }
+        private StudentDTO student;
 
 
 
@@ -108,6 +110,9 @@ namespace GUI.View
             this.adresaController = adresaController;
             this.indeksController = indeksController;
             this.ocenaController = new OceneNaIspituController();
+            this.predmetController = new PredmetController();
+            this.studentpredmetController = new StudentPredmetController();
+
 
             Student = selectedStudent;
 
@@ -218,49 +223,100 @@ namespace GUI.View
 
         private void PonistiOcjenu_Click(object sender, RoutedEventArgs e)
         {
-            var selektovanaOcena = PolozeniDataGrid.SelectedItem as OcenaNaIspitu;
+            var selektovanaOcena = PolozeniDataGrid.SelectedItem;
             if (selektovanaOcena == null)
             {
-                MessageBox.Show("Izaberi ocjenu za poništavanje");
+                MessageBox.Show("Izaberi ocenu za poništavanje");
                 return;
             }
 
-            var rezultat = MessageBox.Show("Da li ste sigurni da želite da poništite ovu ocjenu?", "Da", MessageBoxButton.YesNo);
-            if (rezultat == MessageBoxResult.Yes)
+            // Dohvati PredmetId i Naziv preko refleksije (jer je anonimni tip)
+            int predmetId = (int)selektovanaOcena.GetType().GetProperty("PredmetId").GetValue(selektovanaOcena);
+            string nazivPredmeta = (string)selektovanaOcena.GetType().GetProperty("Naziv").GetValue(selektovanaOcena);
+
+            var rezultat = MessageBox.Show($"Da li ste sigurni da želite da poništite ocenu iz predmeta '{nazivPredmeta}'?",
+                                          "Potvrda", MessageBoxButton.YesNo);
+            if (rezultat != MessageBoxResult.Yes)
+                return;
+
+            var ocenaController = new OceneNaIspituController();
+            var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
+
+            // Pronađi ocenu za brisanje (preko StudentId i PredmetId)
+            var ocenaZaBrisanje = sveOcene.FirstOrDefault(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && o.PredmetId == predmetId);
+            if (ocenaZaBrisanje != null)
             {
-                var ocenaController = new OceneNaIspituController();
-                ocenaController.PonistiOcjenu(selektovanaOcena);
-
-                MessageBox.Show("Ocena je uspešno poništena.");
-                UcitajPolozeneIspite();
-
-                // TODO: Osvžavanje nepoloženih ispita ako je potrebno
+                ocenaController.PonistiOcjenu(ocenaZaBrisanje);
             }
+
+            // Dodaj predmet u nepoložene ako već nije tamo
+            var sviPredmeti = predmetController.DobaviSvePredmete();
+            var predmet = sviPredmeti.FirstOrDefault(p => p.PredmetId == predmetId);
+            if (predmet != null)
+            {
+                var predmetDTO = new PredmetDTO(predmet);
+
+                if (!Student.SpisakNepolozenihIspita.Any(p => p.PredmetId == predmetId))
+                {
+                    Student.SpisakNepolozenihIspita.Add(predmetDTO);
+
+                    // Dodaj u StudentPredmetController
+                    studentpredmetController.Add(new StudentPredmet
+                    {
+                        IdStudenta = Student.Id,
+                        IdPredmeta = predmetId
+                    });
+                }
+            }
+
+            MessageBox.Show("Ocena je uspešno poništena.");
+
+            // Osveži prikaz
+            UcitajPolozeneIspite();
+            UcitajNepolozenePredmete();
         }
 
         private void UcitajNepolozenePredmete()
         {
-            var predmetController = new PredmetController();
-            var sviPredmeti = predmetController.DobaviSvePredmete();
+            /* var predmetController = new PredmetController();
+             var sviPredmeti = predmetController.DobaviSvePredmete();
 
-            var ocenaController = new OceneNaIspituController();
-            var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
-            var polozeniId = sveOcene
-                .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6)
-                .Select(o => o.PredmetId)
-                .ToHashSet();
+             var ocenaController = new OceneNaIspituController();
+             var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
+             var polozeniId = sveOcene
+                 .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6)
+                 .Select(o => o.PredmetId)
+                 .ToHashSet();
+
+             var nepolozeni = sviPredmeti
+                 .Where(p => !polozeniId.Contains(p.PredmetId))
+                 .Select(p => new PredmetDTO
+                 {
+                     PredmetId=p.PredmetId,
+                     Naziv = p.Naziv,
+                     Sifra = p.Sifra,
+                     Espb = p.Espb,
+                     GodIzvodjenja = p.GodinaIzvodjenjaPredmeta,
+                     Semestar = p.Semestar
+                 });
+
+             NepolozeniPredmeti = new ObservableCollection<PredmetDTO>(nepolozeni);
+             DataGridNepolozeni.ItemsSource = NepolozeniPredmeti;*/
+            /* if (Student.SpisakNepolozenihIspita == null)
+                 Student.SpisakNepolozenihIspita = new List<PredmetDTO>();
+
+             NepolozeniPredmeti = new ObservableCollection<PredmetDTO>(Student.SpisakNepolozenihIspita);
+             DataGridNepolozeni.ItemsSource = NepolozeniPredmeti;*/
+            var sviPredmeti = predmetController.DobaviSvePredmete();
+            var sviStudentPredmeti = studentpredmetController.DobaviPredmetepoStudentu(Student.Id);
+
+            // Predmeti koje je student već položio ili ima u studentsubject-u (tj. nepoloženi)
+            var polozeniPredmetiIds = Student.SpisakPolozenihIspita.Select(p => p.PredmetId).ToHashSet();
+            var nepolozeniIds = sviStudentPredmeti.Select(sp => sp.IdPredmeta).ToHashSet();
 
             var nepolozeni = sviPredmeti
-                .Where(p => !polozeniId.Contains(p.PredmetId))
-                .Select(p => new PredmetDTO
-                {
-                    PredmetId=p.PredmetId,
-                    Naziv = p.Naziv,
-                    Sifra = p.Sifra,
-                    Espb = p.Espb,
-                    GodIzvodjenja = p.GodinaIzvodjenjaPredmeta,
-                    Semestar = p.Semestar
-                });
+                .Where(p => !polozeniPredmetiIds.Contains(p.PredmetId) && nepolozeniIds.Contains(p.PredmetId))
+                .Select(p => new PredmetDTO(p));
 
             NepolozeniPredmeti = new ObservableCollection<PredmetDTO>(nepolozeni);
             DataGridNepolozeni.ItemsSource = NepolozeniPredmeti;
@@ -268,14 +324,37 @@ namespace GUI.View
 
         private void DodajNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
         {
-            NepolozeniPredmeti.Add(new PredmetDTO { Sifra = 0, Naziv = "", Espb = 0, GodIzvodjenja = 1, Semestar = Semestar.Zimski });
+            // NepolozeniPredmeti.Add(new PredmetDTO { Sifra = 0, Naziv = "", Espb = 0, GodIzvodjenja = 1, Semestar = Semestar.Zimski });
+            // DodavanjePredmetaStudentu dodavanjePredmeta = new DodavanjePredmetaStudentu(Student,studentController,predmetController);
+            // dodavanjePredmeta.Show();
+
+            var dijalog = new DodavanjePredmetaStudentu(Student, studentController, predmetController,studentpredmetController);
+
+            dijalog.ShowDialog();
+
+            UcitajNepolozenePredmete();
         }
 
         private void ObrisiNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
         {
             if (DataGridNepolozeni.SelectedItem is PredmetDTO selected)
             {
+                // Pronađi zapis u StudentPredmetController za tog studenta i predmet
+                var zapis = studentpredmetController
+                    .DobaviPredmetepoStudentu(Student.Id)
+                    .FirstOrDefault(sp => sp.IdPredmeta == selected.PredmetId);
+
+                if (zapis != null)
+                {
+                    studentpredmetController.Delete(zapis.Id);
+                }
+
+                // Ukloni iz ObservableCollection da osveži prikaz
                 NepolozeniPredmeti.Remove(selected);
+            }
+            else
+            {
+                MessageBox.Show("Izaberite predmet za brisanje.");
             }
         }
 
@@ -310,7 +389,13 @@ namespace GUI.View
                 Student.SpisakPolozenihIspita.Add(novaOcena);
                 Console.WriteLine($"Broj položenih ispita: {Student.SpisakPolozenihIspita.Count}");
 
+                var studentPredmetController = new StudentPredmetController();
+                var sviZapisi = studentpredmetController.DobaviSveStudentPredmete(); // moraš imati ovu metodu u kontroleru
+                var zapis = sviZapisi.FirstOrDefault(sp => sp.IdStudenta == Student.Id && sp.IdPredmeta == selektovaniPredmet.PredmetId);
 
+                studentPredmetController.Delete(zapis.Id);
+
+                // 2. Ukloni iz prikaza (ObservableCollection)
                 NepolozeniPredmeti.Remove(selektovaniPredmet);
 
                 UcitajPolozeneIspite(); //ne ucita ga, tj. ne doda predmet u polozene kad se odradi polaganje
