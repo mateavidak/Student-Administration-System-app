@@ -25,13 +25,37 @@ namespace GUI.View
 
         private KatedraController KatedraController { get; set; }   
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
-        public KatedraDTO Katedra;
-        public KatedraProzor(KatedraController KatedraController)
+        public KatedraDTO? SelectedKatedra { get; set; }
+        private ProfesorController ProfesorController;
+
+        public KatedraProzor(KatedraController katedraController,ProfesorController profesorController)
         {
             InitializeComponent();
+            KatedraController = katedraController;
+            ProfesorController = profesorController;
+            Katedre = new ObservableCollection<KatedraDTO>();
             DataContext = this;
-            Katedra = new KatedraDTO();
-            this.KatedraController = KatedraController;
+
+            var sveKatedre = KatedraController.GetAllKatedra();
+
+            foreach (var k in sveKatedre)
+            {
+                string imePrezime = "Nepostavljen";
+                if (k.SefKatedre > 0)
+                {
+                    var profesor = ProfesorController.GetProfesorById(k.SefKatedre);
+                    if (profesor != null)
+                        imePrezime = profesor.Ime + " " + profesor.Prezime;
+                }
+
+                Katedre.Add(new KatedraDTO
+                {
+                    KatedraId = k.KatedraId,
+                    NazivKatedre = k.NazivKatedre,
+                    SefKatedre = k.SefKatedre,
+                    ImePrezimeSefa=imePrezime
+                });
+            }
         }
     }
 }

@@ -1,2 +1,2 @@
-1|Rapaic|Milan|7.12.1977.|0|fdsfsd|32s|gfdg|gddgf|+381692813455|rapaic.milan@uns.ac.rs|194678553|Vanredan|15
-2|dewd|de|1.1.0001.|4|ed|33|frrf|frr|+34323432|dde.dee@uns.ac.rs|43|Redovan|3
+1|Rapaic|Milan|7/12/77|0|fdsfsd|32s|gfdg|gddgf|+381692813455|rapaic.milan@uns.ac.rs|194678553|Vanredan|15
+2|dewd|de|1/01/01|4|ed|33|frrf|frr|+34323432|dde.dee@uns.ac.rs|43|Redovan|3

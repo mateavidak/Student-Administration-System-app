@@ -88,7 +88,7 @@ namespace CLI.Console
             string nazivKatedre = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite sefa katedre: ");
-            string sefKatedre = System.Console.ReadLine() ?? string.Empty;
+            int sefKatedre = int.Parse(System.Console.ReadLine() ?? "0");
 
             return new Katedra(sifraKatedre,nazivKatedre,sefKatedre);
         }

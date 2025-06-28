@@ -392,6 +392,8 @@ namespace GUI.DTO
             }
         }
 
+        public string imePrezime { get; set; }
+
 
         public Profesor ToProfesor()
         {

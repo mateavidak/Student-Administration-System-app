@@ -12,14 +12,14 @@ namespace CLI.Model
         public int KatedraId {  get; set; } 
         public int SifraKatedre {  get; set; }
         public string NazivKatedre {  get; set; }
-        public string SefKatedre { get; set; }
+        public int SefKatedre { get; set; } //to je profid
         public List<Profesor> SpisakProfesora { get; set; }
 
         public Katedra() {
             SpisakProfesora = new List<Profesor>();
         }
 
-        public Katedra(int katedraId,int sifraKatedra, string nazivKatedre, string sefKatedre)
+        public Katedra(int katedraId,int sifraKatedra, string nazivKatedre, int sefKatedre)
         {
             this.KatedraId = katedraId;
             this.SifraKatedre = sifraKatedra;
@@ -30,7 +30,7 @@ namespace CLI.Model
 
         
 
-        public Katedra(int sifraKatedra, string nazivKatedre, string sefKatedre)
+        public Katedra(int sifraKatedra, string nazivKatedre, int sefKatedre)
         {
             this.SifraKatedre = sifraKatedra;
             this.NazivKatedre = nazivKatedre;
@@ -46,7 +46,7 @@ namespace CLI.Model
                 KatedraId.ToString(),
                 SifraKatedre.ToString(),
                 NazivKatedre,
-                SefKatedre
+                SefKatedre.ToString()
             };
             return csvValues;
         }
@@ -56,7 +56,7 @@ namespace CLI.Model
             KatedraId = int.Parse(values[0]);
             SifraKatedre = int.Parse(values[1]);
             NazivKatedre = values[2];
-            SefKatedre = values[3];
+            SefKatedre = int.Parse(values[3]);
         }
 
         public override string ToString()

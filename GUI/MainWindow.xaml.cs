@@ -131,6 +131,7 @@ namespace GUI
             PredmetController = new PredmetController();
             IndeksController = new IndeksController();
             AdresaController = new AdresaController();
+            KatedraController = new KatedraController();
 
 
             ViewModel = new MainViewModel();
@@ -238,7 +239,7 @@ namespace GUI
 
         private void Katedre_Open(object sender, RoutedEventArgs e)
         {
-            KatedraProzor katedra = new KatedraProzor(KatedraController);
+            KatedraProzor katedra = new KatedraProzor(KatedraController,ProfesorController);
             katedra.ShowDialog();
             Update();
         }

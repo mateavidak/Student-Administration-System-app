@@ -46,8 +46,8 @@ namespace GUI.DTO
 
         }
 
-        private string sefKatedre;
-        public string SefKatedre
+        private int sefKatedre;
+        public int SefKatedre
         {
             get { return sefKatedre; }
             set
@@ -59,9 +59,10 @@ namespace GUI.DTO
         }
 
 
+        public string ImePrezimeSefa { get; set; }   
 
 
-      
+
 
 
         public Katedra ToKatedra()

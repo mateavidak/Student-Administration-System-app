@@ -84,13 +84,16 @@ namespace GUI.View
             this.profesorController = profesorController;
             Predmet = selectedPredmet;
             predmetController = new PredmetController();
-            ProfaString.Text = selectedPredmet.Profesor.Ime + " " + selectedPredmet.Profesor.Prezime; ;
-            if (!string.IsNullOrWhiteSpace(ProfaString.Text))
+            if (selectedPredmet.Profesor != null)
             {
+                ProfaString.Text = selectedPredmet.Profesor.Ime + " " + selectedPredmet.Profesor.Prezime;
                 DodajDugme.IsEnabled = false;
+                ObrisiDugme.IsEnabled = true;
             }
             else
             {
+                ProfaString.Text = "";
+                DodajDugme.IsEnabled = true;
                 ObrisiDugme.IsEnabled = false;
             }
 
@@ -116,7 +119,7 @@ namespace GUI.View
             MessageBoxResult result = MessageBox.Show("Da li ste sigurni da zelite da uklonite profesora sa predmeta", "Brisanje profesora sa predmeta", MessageBoxButton.YesNo);
             if (result == MessageBoxResult.Yes)
             {
-                Predmet.Profesor = new Profesor();
+                Predmet.Profesor = null;
                 predmetController.Update(Predmet.ToPredmet());
                 ProfaString.Text = "";
                 ObrisiDugme.IsEnabled = false;

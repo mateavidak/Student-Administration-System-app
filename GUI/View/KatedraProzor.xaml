@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="KatedraProzor" Height="450" Width="800">
     <Grid>
-            <Grid.RowDefinitions>
+        <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
@@ -20,7 +20,7 @@ SelectionMode="Single" IsReadOnly="True" Margin="150,0,189,0">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID_katedre" Width="*" Binding="{Binding KatedraId}"/>
                 <DataGridTextColumn Header="Naziv katedre" Width="*" Binding="{Binding NazivKatedre}"/>
-                <DataGridTextColumn Header="Sef katedre" Width="*" Binding="{Binding  SefKatedre}"/>
+                <DataGridTextColumn Header="Sef katedre" Width="*" Binding="{Binding  ImePrezimeSefa}"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>
