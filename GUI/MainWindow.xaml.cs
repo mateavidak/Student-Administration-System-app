@@ -114,6 +114,7 @@ namespace GUI
         private KatedraController KatedraController { get; set; }  
         
         private AdresaController AdresaController { get; set; }
+        private StudentPredmetController StudentPredmetController { get; set; }
 
         public MainViewModel ViewModel { get; }
         private StudentDAO studentDao { get; set; }
@@ -132,7 +133,7 @@ namespace GUI
             IndeksController = new IndeksController();
             AdresaController = new AdresaController();
             KatedraController = new KatedraController();
-
+            StudentPredmetController = new StudentPredmetController();
 
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
@@ -608,6 +609,24 @@ namespace GUI
                 MessageBox.Show($"Greška prilikom pretrage: ", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
 
             }
+        }
+
+        private void Datoteke_Click(object sender, RoutedEventArgs e)
+        {
+            if (TabControl.SelectedIndex == 0)
+            {
+                if (SelectedProfesor != null)
+                {
+                    ProfesorStudenti profStud = new ProfesorStudenti(SelectedProfesor,PredmetController,StudentPredmetController,StudentController);
+                    profStud.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("Izaberite profesora za kojeg zelite da prikazete podatke");
+                }
+            }
+
+
         }
     }
 }

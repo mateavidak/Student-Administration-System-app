@@ -97,6 +97,12 @@
                         <Image Source="Images/delete.png" Width="20" Height="20" />
                     </StackPanel>
                 </Button>
+
+                <Button Name="Datoteke" Click="Datoteke_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/search.png" Width="20" Height="20" />
+                    </StackPanel>
+                </Button>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="570,0,0,0" 
                    VerticalAlignment="Top" />
