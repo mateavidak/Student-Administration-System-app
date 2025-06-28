@@ -65,14 +65,18 @@ namespace CLI.Model
             this.NisuPolozili = NisuPolozili;
         }
 
-        public override string ToString() { 
-            return $"\nId: {PredmetId} | Sifra: {Sifra} |  Naziv: {Naziv} | Semestar: {Semestar} | Godina izvodjenja predmeta: {GodinaIzvodjenjaPredmeta,1} | Profesor: {Profesor.ProfId} | Espb: {Espb,2} |";
+        public override string ToString() {
+            string profIdString = (Profesor == null )? "" : Profesor.ProfId.ToString();
+
+            return $"\nId: {PredmetId} | Sifra: {Sifra} |  Naziv: {Naziv} | Semestar: {Semestar} | Godina izvodjenja predmeta: {GodinaIzvodjenjaPredmeta,1} | Profesor: {profIdString} | Espb: {Espb,2} |";
         
         
         }
 
         public string[] ToCSV()
         {
+            string profIdString = (Profesor == null) ? "" : Profesor.ProfId.ToString();
+
             string[] csvVrednosti =
             {
                 PredmetId.ToString(),
@@ -80,7 +84,8 @@ namespace CLI.Model
                 Naziv,
                 Semestar.ToString(),
                 GodinaIzvodjenjaPredmeta.ToString(),
-                Profesor.ProfId.ToString(),
+                //Profesor.ProfId.ToString(),
+                profIdString,
                 Espb.ToString(),
            
             };
@@ -98,12 +103,17 @@ namespace CLI.Model
                 Semestar = Semestar.Zimski;
             GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
 
-            if (Profesor == null)
+            if (string.IsNullOrEmpty(vrednosti[5]))
+                Profesor = null;
+            else
             {
-                Profesor = new Profesor(); // Inicijalizujte objekat Profesor
-            }
+                if (Profesor == null)
+                {
+                    Profesor = new Profesor(); // Inicijalizujte objekat Profesor
+                }
 
-            Profesor.ProfId = int.Parse(vrednosti[5]);
+                Profesor.ProfId = int.Parse(vrednosti[5]);
+            }
             Espb = int.Parse(vrednosti[6]);
 
         }

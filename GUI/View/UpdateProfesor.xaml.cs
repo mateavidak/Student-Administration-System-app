@@ -179,7 +179,7 @@ namespace GUI.View
             {
                 foreach (var predmet in selektovani)
                 {
-                    predmet.Profesor = new Profesor();
+                    predmet.Profesor = null;
                     new PredmetController().Update(predmet.ToPredmet());
                 }
                 UcitajPredmete();
