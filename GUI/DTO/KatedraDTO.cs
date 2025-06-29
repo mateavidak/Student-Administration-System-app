@@ -59,15 +59,26 @@ namespace GUI.DTO
         }
 
 
-        public string ImePrezimeSefa { get; set; }   
-
+        private string imePrezimeSefa;
+        public string ImePrezimeSefa
+        {
+            get { return imePrezimeSefa; }
+            set
+            {
+                if (imePrezimeSefa != value)
+                {
+                    imePrezimeSefa = value;
+                    OnPropertyChanged(nameof(ImePrezimeSefa));
+                }
+            }
+        }
 
 
 
 
         public Katedra ToKatedra()
         {
-            return new Katedra(sifraKatedre,nazivKatedre, sefKatedre);
+            return new Katedra(KatedraId,sifraKatedre,nazivKatedre, sefKatedre);
         }
 
         public KatedraDTO() { }

@@ -165,7 +165,10 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite godine staza profesora: ");
             int Staz = ConsoleViewUtils.SafeInputInt();
 
-            Profesor profesor = new Profesor(profId,Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz);
+            System.Console.WriteLine("Unesite katedru profesora: ");
+            int KatedraID = ConsoleViewUtils.SafeInputInt();
+
+            Profesor profesor = new Profesor(profId, Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz, KatedraID);
 
             System.Console.WriteLine("Unesite espb bodove za predmet: ");
             int espb = ConsoleViewUtils.SafeInputInt();

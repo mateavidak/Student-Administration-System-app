@@ -155,6 +155,24 @@ namespace GUI.DTO
                 }
             }
         }
+
+        private int katedraID;
+
+        public int KatedraID
+        {
+            get
+            {
+                return katedraID;
+            }
+            set
+            {
+                if (katedraID != value)
+                {
+                    katedraID = value;
+                    OnPropertyChanged("KatedraID");
+                }
+            }
+        }
         private int adresaId;
         public int AdresaId
         {
@@ -373,7 +391,7 @@ namespace GUI.DTO
         }
 
 
-        private readonly string[] _validatedProperties = { "Prezime", "Ime", "Ulica", "Broj", "Grad", "Drzava", "Telefon", "Email", "Broj licne karte", "Godine staza" };
+        private readonly string[] _validatedProperties = { "Prezime", "Ime", "Ulica", "Broj", "Grad", "Drzava", "Telefon", "Email", "Broj licne karte", "Godine staza", "KatedraID" };
 
         public bool IsValid
         {
@@ -398,7 +416,7 @@ namespace GUI.DTO
         public Profesor ToProfesor()
         {
             Adresa adresa = new Adresa( adresaId, ulica, broj, grad, drzava);
-            return new Profesor(ProfId, prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza); 
+            return new Profesor(ProfId, prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza, KatedraID); 
         }
 
         public Adresa ToAdresa()

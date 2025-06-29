@@ -11,12 +11,15 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
+        <Button Grid.Row="0" Content="Prikaži profesore" HorizontalAlignment="Center" Margin="0,0,0,0" Width="150" Click="PrikaziProfesore_Click"/>
+
         <DataGrid Height="350"
+                  Grid.Row="1"
 AutoGenerateColumns ="False"
 x:Name="KatedreDataGrid"
 ItemsSource="{Binding Katedre, UpdateSourceTrigger=PropertyChanged}"
 SelectedItem="{Binding SelectedKatedra, UpdateSourceTrigger=PropertyChanged}"
-SelectionMode="Single" IsReadOnly="True" Margin="150,0,189,0">
+SelectionMode="Single" IsReadOnly="True" Margin="159,21,180,-21">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID_katedre" Width="*" Binding="{Binding KatedraId}"/>
                 <DataGridTextColumn Header="Naziv katedre" Width="*" Binding="{Binding NazivKatedre}"/>

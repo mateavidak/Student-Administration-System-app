@@ -36,6 +36,7 @@ namespace GUI.View
             Katedre = new ObservableCollection<KatedraDTO>();
             DataContext = this;
 
+
             var sveKatedre = KatedraController.GetAllKatedra();
 
             foreach (var k in sveKatedre)
@@ -56,6 +57,25 @@ namespace GUI.View
                     ImePrezimeSefa=imePrezime
                 });
             }
+        }
+
+
+        private void PrikaziProfesore_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedKatedra == null)
+            {
+                MessageBox.Show("Molimo selektujte katedru.");
+                return;
+            }
+
+            var sviProfesori = ProfesorController.GetAllProfesori(); 
+            var profesoriDTO = sviProfesori
+                .Where(p => p.KatedraId == SelectedKatedra.KatedraId)
+                .Select(p => new ProfesorDTO(p,p.Adresa))
+                .ToList();
+
+            var prozor = new ProfesoriZaKatedre(profesoriDTO,SelectedKatedra);
+            prozor.ShowDialog();
         }
     }
 }

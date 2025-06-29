@@ -124,7 +124,7 @@ namespace GUI.DTO
                 if (value != id)
                 {
                     id = value;
-                    OnPropertyChanged("Ïd");
+                    OnPropertyChanged("Id");
                 }
             }
         }

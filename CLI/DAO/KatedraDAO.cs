@@ -70,5 +70,11 @@ namespace CLI.DAO
             return _katedre;
         }
 
+
+        public void Save()
+        {
+            _storage.Save(_katedre);
+        }
+
     }
 }

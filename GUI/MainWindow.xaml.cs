@@ -289,7 +289,21 @@ prosek = Math.Round(polozeniIspiti.Average(o => (double)o.Ocjene), 2);
         {
             Close();
         }
+        public void UpdateStudentInCollection(StudentDTO updatedStudent)
+        {
+            var student = Studenti.FirstOrDefault(s => s.Id == updatedStudent.Id);
+            if (student != null)
+            {
+                student.Ime = updatedStudent.Ime;
+                student.Prezime = updatedStudent.Prezime;
+                student.ProsjecnaOcjena = updatedStudent.ProsjecnaOcjena;
+                student.Status = updatedStudent.Status;
+                student.EmailAdresa = updatedStudent.EmailAdresa;
+                // i ostala polja koja želiš osvježiti...
 
+                // Ako DTO implementira INotifyPropertyChanged, UI će se osvježiti automatski.
+            }
+        }
         private void Update_Click(object sender, RoutedEventArgs e) 
         {
             if (TabControl.SelectedIndex == 0)

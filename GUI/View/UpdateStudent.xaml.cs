@@ -130,6 +130,7 @@ namespace GUI.View
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
             studentController.Delete(Student.Id);
+
             Close();
         }
 
@@ -214,14 +215,18 @@ namespace GUI.View
                 if (Student.SpisakPolozenihIspita != null && Student.SpisakPolozenihIspita.Count > 0)
                 {
                     double prosek = Student.SpisakPolozenihIspita
-                        .Average(o => (int)o.Ocjene); 
+                        .Average(o => (int)o.Ocjene);
+                    Student.ProsjecnaOcjena = prosek;
 
                     ProsjekTextBlock.Text = prosek.ToString("0.00");
                 }
                 else
                 {
                     ProsjekTextBlock.Text = "0";
+                    Student.ProsjecnaOcjena = 0;
+
                 }
+
                 EspbTextBlock.Text = ukupnoEspb.ToString();
             }
             else

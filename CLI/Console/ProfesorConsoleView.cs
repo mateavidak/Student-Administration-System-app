@@ -122,8 +122,10 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite godine staza profesora: ");
             int Staz = ConsoleViewUtils.SafeInputInt();
 
-          
-            return new Profesor(Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz);
+            System.Console.WriteLine("Unesite id katedre: ");
+            int KatedraID = ConsoleViewUtils.SafeInputInt();
+
+            return new Profesor(Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz,KatedraID);
 
         }
 

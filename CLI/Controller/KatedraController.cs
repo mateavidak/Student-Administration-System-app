@@ -39,6 +39,11 @@ namespace CLI.Controller
             _katedre.UpdateKatedra(katedra);
         }
 
-        
+        public void Save()
+        {
+            _katedre.Save();
+        }
+
+
     }
 }

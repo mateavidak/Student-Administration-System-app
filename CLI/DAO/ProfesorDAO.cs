@@ -65,6 +65,7 @@ namespace CLI.DAO
             stariProfesor.Zvanje = profesor.Zvanje;
             stariProfesor.GodineStaza = profesor.GodineStaza;
             stariProfesor.PredmetiPredaje = profesor.PredmetiPredaje;
+            stariProfesor.KatedraId = profesor.KatedraId;
 
             _storage.Save(_profesori);
             ProfesorSubject.NotifyObservers();
