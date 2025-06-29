@@ -13,7 +13,7 @@ namespace CLI.Model
         public int OcjenaId {  get; set; }
 
         
-        public string StudentKojiJePolozioIspit { get; set; } 
+        public int StudentKojiJePolozioIspit { get; set; } 
         public int PredmetId { get; set; }
 
        
@@ -24,7 +24,7 @@ namespace CLI.Model
 
         public OcenaNaIspitu() { }
 
-        public OcenaNaIspitu(string studentKojiJePolozioIspit, int predmetId,Ocjene ocjene,  DateOnly datumPolaganjaIspita)
+        public OcenaNaIspitu(int studentKojiJePolozioIspit, int predmetId,Ocjene ocjene,  DateOnly datumPolaganjaIspita)
         {
             this.StudentKojiJePolozioIspit = studentKojiJePolozioIspit;
             this.PredmetId = predmetId;
@@ -38,7 +38,7 @@ namespace CLI.Model
             string[] csvValues =
             {
                 OcjenaId.ToString(),
-                StudentKojiJePolozioIspit,
+                StudentKojiJePolozioIspit.ToString(),
                 PredmetId.ToString(),
                 ((int)Ocjene).ToString(),
                 DatumPolaganjaIspita.ToString()
@@ -48,8 +48,8 @@ namespace CLI.Model
 
         public void FromCSV(string[] values){
             OcjenaId = int.Parse(values[0]);
-            StudentKojiJePolozioIspit=values[1];
-            PredmetId=int.Parse(values[2]);
+            StudentKojiJePolozioIspit= int.Parse(values[1]);
+            PredmetId =int.Parse(values[2]);
             int ocjenaInt = int.Parse(values[3]);
             if (ocjenaInt.Equals(6))
             {

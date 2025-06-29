@@ -171,7 +171,7 @@
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
                         <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
                         <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
-                        <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                        <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena,StringFormat=N2}"  SortMemberPath="ProsjecnaOcjena"/>
                         
                         
 

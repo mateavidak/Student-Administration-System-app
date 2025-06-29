@@ -85,7 +85,7 @@ namespace CLI.Console
         private OcenaNaIspitu InputOcena()
         {
             System.Console.WriteLine("Unesite studenta koji je polozio ispit: ");
-            string student = System.Console.ReadLine() ?? string.Empty;
+            int student = ConsoleViewUtils.SafeInputInt();
 
             System.Console.WriteLine("Unesite predmet: ");
             int predmetId = ConsoleViewUtils.SafeInputInt();

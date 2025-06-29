@@ -124,6 +124,7 @@ namespace GUI.View
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
+
             Close();
         }
         private void Delete_Click(object sender, RoutedEventArgs e)
@@ -139,6 +140,7 @@ namespace GUI.View
                 adresaController.Update(Student.ToAdresa());
                 indeksController.Update(Student.ToIndeks());
                 studentController.Update(Student.ToStudent());
+
 
 
                 Close();
@@ -158,15 +160,23 @@ namespace GUI.View
 
         private void UcitajPolozeneIspite()
         {
-
             var ocenaController = new OceneNaIspituController();
+
+            Student.SpisakPolozenihIspita = ocenaController
+                .GetAllOcjenaNaIspitu()
+                .Where(o => o.StudentKojiJePolozioIspit == Student.Id && (int)o.Ocjene >= 6)
+                .Select(o => new OceneNaIspituDTO(o))
+                .ToList();
+
             var predmetController = new PredmetController();
 
             var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
             var sviPredmeti = predmetController.DobaviSvePredmete();
 
+
+
             var polozeneDTO = sveOcene
-                .Where(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && (int)o.Ocjene >= 6)
+                .Where(o => o.StudentKojiJePolozioIspit == Student.Id && (int)o.Ocjene >= 6)
                 .Select(o => new OceneNaIspituDTO(o))
                 .ToList();
 
@@ -204,7 +214,7 @@ namespace GUI.View
                 if (Student.SpisakPolozenihIspita != null && Student.SpisakPolozenihIspita.Count > 0)
                 {
                     double prosek = Student.SpisakPolozenihIspita
-                        .Average(o => (int)o.Ocjene); // pretpostavljam da je Ocjene enum, pa ga kastuj u int
+                        .Average(o => (int)o.Ocjene); 
 
                     ProsjekTextBlock.Text = prosek.ToString("0.00");
                 }
@@ -243,7 +253,7 @@ namespace GUI.View
             var sveOcene = ocenaController.GetAllOcjenaNaIspitu();
 
             // Pronađi ocenu za brisanje (preko StudentId i PredmetId)
-            var ocenaZaBrisanje = sveOcene.FirstOrDefault(o => o.StudentKojiJePolozioIspit == Student.Id.ToString() && o.PredmetId == predmetId);
+            var ocenaZaBrisanje = sveOcene.FirstOrDefault(o => o.StudentKojiJePolozioIspit == Student.Id && o.PredmetId == predmetId);
             if (ocenaZaBrisanje != null)
             {
                 ocenaController.PonistiOcjenu(ocenaZaBrisanje);
@@ -373,7 +383,7 @@ namespace GUI.View
                 return;
             }
 
-            var upisOcene = new UpisOcene(selektovaniPredmet, Student.Id.ToString());
+            var upisOcene = new UpisOcene(selektovaniPredmet, Student.Id);
             upisOcene.Owner = this;
 
             if (upisOcene.ShowDialog() == true)

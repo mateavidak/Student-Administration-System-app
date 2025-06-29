@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 using System.IO;
 using System.Xml.Linq;
 using GUI.DTO;
+using CLI.DAO;
 
 namespace GUI.DTO
 {
@@ -260,6 +261,8 @@ namespace GUI.DTO
         }
 
 
+        public OcenaNaIspituDAO ocenaNaIspituDAO;
+
         public double prosjecnaOcjena;
 
         public double ProsjecnaOcjena
@@ -268,6 +271,7 @@ namespace GUI.DTO
             get
             {
                 return prosjecnaOcjena;
+
 
             }
 
@@ -283,6 +287,8 @@ namespace GUI.DTO
 
 
         }
+
+
 
         private int adresaId;
 

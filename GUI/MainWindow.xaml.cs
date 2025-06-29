@@ -25,6 +25,7 @@ using System.Windows.Threading;
 using System.Net;
 using System.Diagnostics.Contracts;
 using System.DirectoryServices;
+using System.Diagnostics;
 
 
 
@@ -112,6 +113,7 @@ namespace GUI
         private IndeksController IndeksController { get; set; }
 
         private KatedraController KatedraController { get; set; }  
+        private OceneNaIspituController OceneNaIspituController { get; set; }
         
         private AdresaController AdresaController { get; set; }
         private StudentPredmetController StudentPredmetController { get; set; }
@@ -134,6 +136,7 @@ namespace GUI
             AdresaController = new AdresaController();
             KatedraController = new KatedraController();
             StudentPredmetController = new StudentPredmetController();
+            OceneNaIspituController = new OceneNaIspituController();
 
             ViewModel = new MainViewModel();
             DataContext = ViewModel;
@@ -152,12 +155,12 @@ namespace GUI
            this.Focus();
 
 
-           
             Update();
 
 
 
         }
+
 
         private void SetInitialWindowSize()
         {
@@ -183,6 +186,7 @@ namespace GUI
             
             Predmeti.Clear();
             foreach (Predmet predmet in PredmetController.DobaviSvePredmete()) Predmeti.Add(new PredmetDTO(predmet));
+            var sveOcene = OceneNaIspituController.GetAllOcjenaNaIspitu();
 
 
             Studenti.Clear();
@@ -190,10 +194,25 @@ namespace GUI
             {
                 Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
                 Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
-                Studenti.Add(new StudentDTO(student, indeks,adresa));
+                var polozeniIspiti = sveOcene
+                    .Where(o => o.StudentKojiJePolozioIspit == student.StudentId && (int)o.Ocjene >= 6)
+                    .ToList();
+
+                student.SpisakPolozenihIspita = polozeniIspiti; 
+
+                double prosek = 0;
+                if (polozeniIspiti.Count > 0)
+prosek = Math.Round(polozeniIspiti.Average(o => (double)o.Ocjene), 2);
+
+                var studentDto = new StudentDTO(student, indeks, adresa)
+                {
+                    ProsjecnaOcjena = prosek
+                };
+
+                Studenti.Add(studentDto);
             }
 
-            
+
         }
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -292,7 +311,7 @@ namespace GUI
                 {
 
                     UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet,PredmetController,ProfesorController);
-                    updatePredmet.Show();
+                    updatePredmet.ShowDialog();
                     Update();
                 }
                 else
@@ -304,8 +323,9 @@ namespace GUI
             {
                 if (SelectedStudent != null)
                 {
+
                     UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent, AdresaController, IndeksController);
-                    updateStudent.Show();
+                    updateStudent.ShowDialog();
                     Update();
                 }
                 else
@@ -623,6 +643,18 @@ namespace GUI
                 else
                 {
                     MessageBox.Show("Izaberite profesora za kojeg zelite da prikazete podatke");
+                }
+            } else
+                            if (TabControl.SelectedIndex == 1)
+            {
+                if (SelectedPredmet != null)
+                {
+                    StudentUslovPredmet studentpredmet = new StudentUslovPredmet(SelectedPredmet);
+                    studentpredmet.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("Izaberite predmet za kojeg zelite da prikazete podatke");
                 }
             }
 

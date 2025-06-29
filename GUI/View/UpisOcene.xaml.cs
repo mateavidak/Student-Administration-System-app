@@ -25,8 +25,8 @@ namespace GUI.View
         public OceneNaIspituDTO NovaOcena { get; private set; }
 
         private readonly PredmetDTO predmet;
-        private readonly string studentId;
-        public UpisOcene(PredmetDTO predmet, string studentId)
+        private readonly int studentId;
+        public UpisOcene(PredmetDTO predmet, int studentId)
         {
             InitializeComponent();
             this.predmet = predmet;

@@ -37,6 +37,7 @@ namespace CLI.Controller
             _ocjene.UpdateOcjena(ocjena);
         }
 
+
         public void PonistiOcjenu(OcenaNaIspitu ocena)
         {
             _ocjene.RemoveOcjena(ocena.OcjenaId);
@@ -44,7 +45,7 @@ namespace CLI.Controller
             var studentController = new StudentController();
             var sviStudenti = studentController.GetAllStudent(); 
 
-            var student = sviStudenti.FirstOrDefault(s => s.StudentId.ToString() == ocena.StudentKojiJePolozioIspit);
+            var student = sviStudenti.FirstOrDefault(s => s.StudentId== ocena.StudentKojiJePolozioIspit);
             var predmetController = new PredmetController();
             var sviPredmeti = predmetController.DobaviSvePredmete();
             var predmet = sviPredmeti.FirstOrDefault(p => p.PredmetId == ocena.PredmetId);

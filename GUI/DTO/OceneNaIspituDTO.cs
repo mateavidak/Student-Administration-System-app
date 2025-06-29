@@ -13,8 +13,8 @@ namespace GUI.DTO
     public class OceneNaIspituDTO:INotifyPropertyChanged
     {
         public int OcjenaId { get; set; }
-        private string studentKojiJePolozioIspit;
-        public string StudentKojiJePolozioIspit
+        private int studentKojiJePolozioIspit;
+        public int StudentKojiJePolozioIspit
         {
             get { return studentKojiJePolozioIspit; }
             set
