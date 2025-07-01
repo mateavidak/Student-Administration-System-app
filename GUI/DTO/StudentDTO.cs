@@ -100,7 +100,7 @@ namespace GUI.DTO
         {
             get
             {
-                return oznakaSmjera + brojUpisa + "/" + godinaUpisa;
+                return oznakaSmjera +"-"+ brojUpisa + "/" + godinaUpisa;
             }
             set
             {
@@ -396,7 +396,7 @@ namespace GUI.DTO
         private Regex _kontaktTelefonRegex = new Regex("[+][0-9]{7,15}");
         private Regex _StatusRegex = new Regex("[BS]");
         private Regex _datumRodjenjaRegex = new Regex("[0-9]{1,2}[/][0-9]{1,2}[/][0-9]{4}");
-        private Regex _emailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[@][a-zA-Z]+[.][a-zA-Z]+");
+        private Regex _emailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[.][0-9]+[.][0-9]+[@][uns.ac.rs]");
         private Regex _BrojRegex = new Regex("[1-9][0-9]*[A-Za-z]*");
         private Regex _oznakaSmjeraRegex = new Regex("[A-Z]{2}");
         private Regex _godStudijaRegex=new Regex("^[1-4]$");
@@ -548,7 +548,7 @@ namespace GUI.DTO
                     if (!match.Success)
                     {
 
-                        return "Email je napisan kao prezime.smjer.brojupisa@nesto.nesto";
+                        return "Email je napisan kao prezime.smjer.brojupisa.godinaupisa@uns.ac.rs";
 
                     }
 
@@ -618,12 +618,12 @@ namespace GUI.DTO
                     }
                 }
                 else if (columnName == "BrojUpisa")
-                {
+                {/*
                     if (BrojUpisa == 0)
                     {
 
                         return "BrojUpisa ne sme biti prazno";
-                    }
+                    }*/
 
 
                     Match match = _idRegex.Match(BrojUpisa.ToString());
@@ -672,6 +672,8 @@ namespace GUI.DTO
 
             }
         }
+        public string PredmetiKodProfesora { get; set; }
+
         public Student ToStudent()
         {
             Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
@@ -715,7 +717,7 @@ namespace GUI.DTO
             oznakaSmjera = indeks.OznakaSmjera;
             brojUpisa = indeks.BrojUpisa;
             godinaUpisa = indeks.GodinaUpisa;
-            printIndex = indeks.OznakaSmjera + indeks.BrojUpisa + "/" + indeks.GodinaUpisa;
+            printIndex = indeks.OznakaSmjera +"-"+ indeks.BrojUpisa + "/" + indeks.GodinaUpisa;
             SpisakPolozenihIspita = student.SpisakPolozenihIspita?
                  .Select(p => new OceneNaIspituDTO(p)).ToList() ?? new List<OceneNaIspituDTO>();
 

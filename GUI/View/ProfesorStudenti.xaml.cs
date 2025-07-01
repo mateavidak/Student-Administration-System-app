@@ -55,19 +55,27 @@ namespace GUI.View
             var predmetiProfesora = sviPredmeti.Where(p => p.Profesor.ProfId == selectedProfesor.ProfId).ToList();
 
             var sviStudentPredmeti = studentPredmetController.DobaviSveStudentPredmete();
-            var studentiIds = sviStudentPredmeti
-                                .Where(sp => predmetiProfesora.Any(p => p.PredmetId == sp.IdPredmeta))
-                                .Select(sp => sp.IdStudenta)
-                                .Distinct()
-                                .ToList();
-            foreach (var studentId in studentiIds)
+            var sviStudenti = studentController.GetAllStudent();
+            var paroviStudentPredmet = sviStudentPredmeti
+                .Where(sp => predmetiProfesora.Any(p => p.PredmetId == sp.IdPredmeta))
+                .ToList();
+
+            foreach (var sp in paroviStudentPredmet)
             {
-                var sviStudenti = studentController.GetAllStudent();
-                var student = sviStudenti.FirstOrDefault(s => s.StudentId == studentId);
+                var student = sviStudenti.FirstOrDefault(s => s.StudentId == sp.IdStudenta);
                 if (student != null)
                 {
-                    var dto = new StudentDTO(student, student.Indeks, student.Adresa);
-                    Studenti.Add(dto);
+                    var predmet = predmetiProfesora.FirstOrDefault(p => p.PredmetId == sp.IdPredmeta);
+
+                    if (predmet != null)
+                    {
+                        var dto = new StudentDTO(student, student.Indeks, student.Adresa);
+
+
+                        dto.PredmetiKodProfesora = predmet.Naziv;  
+
+                        Studenti.Add(dto);
+                    }
                 }
             }
         }

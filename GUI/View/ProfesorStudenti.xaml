@@ -39,6 +39,8 @@
                 <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
                 <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
                 <DataGridTextColumn Header="Prosek" Width="240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding PredmetiKodProfesora}" Width="*" />
+
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

@@ -1,4 +1,3 @@
-1|12345777|sss|Zimski|2|1|6
-2|5345|dwwww|Letnji|3|1|3
-3|434|dfddf|Zimski|4|3|3
-4|343|fdd|Letnji|3|0|6
+0|4343|dssds|Letnji|1|0|4
+1|343|sdsds|Zimski|3|0|4
+2|33|dsd|Zimski|3|0|2

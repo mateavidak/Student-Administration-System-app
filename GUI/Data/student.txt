@@ -1,2 +1,20 @@
-0|Nikolic|Milos|6/10/03|2|Zeleznicka|12|Novi Sad|Drzava|+381645586928|nikolic.RA.122@gmail.com|2|RA|122|2022|3|7|S
-1|halo|halo|1/01/01|3|fef|32|dsd|dsds|+56546456|ffr.re.120@ff.com|4|RA|123|33|4|0|B
+0|Škrobović|Pantelija|12/1/01|0|1. MAJ|22|BABUŠNICA|Crna Gora|+38161706971|skrobovic.ra.0.2021@uns.ac.rs|0|RA|0|2021|4|0|S
+1|Veselić|Caka|24/1/01|1|MIRE ALEČKOVIĆ|67|VELIKA REMETA|Srbija|+38165391091|veselic.ra.1.2021@uns.ac.rs|1|RA|1|2021|4|0|B
+2|Kovrlija|Katarina|1/5/98|2|DARINKE BOROVIĆ|40|LjUBINIĆ|Bosna i Hercegovina|+3816749564|kovrlija.ra.2.2021@uns.ac.rs|2|RA|2|2021|4|0|B
+3|Zarubica|Đura|21/7/94|3|MIJE ALEKSIĆA|30|DONjA VREŽINA|Srbija|+38169584327|zarubica.ra.3.2021@uns.ac.rs|3|RA|3|2021|4|0|S
+4|Vilenica|Elena|6/10/03|4|SVETOMIRA MARIĆA|59|DONjI LjUBEŠ|Srbija|+38165343994|vilenica.ra.4.2021@uns.ac.rs|4|RA|4|2021|4|0|S
+5|Jelesijević|Fotije|27/2/94|5|STAROVLAŠKA|88|ČAJETINA|Srbija|+38165121848|jelesijevic.ra.5.2021@uns.ac.rs|5|RA|5|2021|4|0|S
+6|Otržan|Strahinja|29/3/04|6|BOJANSKA|39|SKORICA|Bosna i Hercegovina|+38165826247|otrzan.ra.6.2021@uns.ac.rs|6|RA|6|2021|4|0|B
+7|Putica|Ekatarina|20/12/98|7|NjEGOŠEVA|20|LEBANE|Srbija|+38169233526|putica.ra.7.2021@uns.ac.rs|7|RA|7|2021|1|0|B
+8|Viduljević|Želimirka|19/7/01|8|JORDANA STOJANOVIĆA|5|ČAPLjINAC|Bosna i Hercegovina|+38162535541|viduljevic.ra.8.2021@uns.ac.rs|8|RA|8|2021|3|0|B
+9|Roljević|Violeta|24/6/04|9|KARAĐORĐEVA|1|RAKINAC|Srbija|+38161267718|roljevic.ra.9.2021@uns.ac.rs|9|RA|9|2021|2|0|S
+10|Jocin|Đura|9/3/94|10|ČUČUŠKA|2|KLOKA|Bosna i Hercegovina|+38161156705|jocin.ra.10.2021@uns.ac.rs|10|RA|10|2021|3|0|S
+11|Milenović|Srpko|24/9/00|11|IVE ANDRIĆA|25|BUNUŠKI ČIFLUK|Bosna i Hercegovina|+38161553412|milenovic.ra.11.2021@uns.ac.rs|11|RA|11|2021|4|0|S
+12|Grnčarski|Adam|25/7/00|12|GORANA RAIČEVIĆA|97|KOVIOCI|Crna Gora|+38168476604|grncarski.ra.12.2021@uns.ac.rs|12|RA|12|2021|1|0|B
+13|Dobraš|Tanasije|4/12/95|13|VASE STAJIĆA|8|ADA|Bosna i Hercegovina|+38169865396|dobras.ra.13.2021@uns.ac.rs|13|RA|13|2021|3|0|S
+14|Milišić|Kosara|5/12/04|14|PARTIZANSKA|40|PIROT|Bosna i Hercegovina|+38163078887|milisic.ra.14.2021@uns.ac.rs|14|RA|14|2021|4|0|B
+15|Zavišin|Mirko|23/7/99|15|FUTOŠKA|49|KOVAČEVAC|Crna Gora|+38164396128|zavisin.ra.15.2021@uns.ac.rs|15|RA|0|2021|4|0|S
+16|Popmihajlov|Glorija|17/2/96|16|BANjALUČKA|57|TEMERIN|Srbija|+38168674154|popmihajlov.ra.16.2021@uns.ac.rs|16|RA|1|2021|1|0|B
+17|Kekić|Cviko|23/5/04|17|ČESTELINSKA|87|VRANjE|Srbija|+38169653668|kekic.ra.17.2021@uns.ac.rs|17|RA|0|2021|2|0|S
+18|Sečanski|Dobrašin|8/9/98|18|MILENTIJA POPOVIĆA|98|VRBAS|Srbija|+38169698207|secanski.ra.18.2021@uns.ac.rs|18|RA|1|2021|2|0|B
+19|Čičovački|Pajka|13/3/04|19|VOJNIKA IVANA VASOJEVIĆA|57|HUM|Srbija|+38164159397|cicovacki.ra.19.2021@uns.ac.rs|19|RA|0|2021|1|0|S

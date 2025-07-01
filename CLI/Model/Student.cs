@@ -90,7 +90,7 @@ namespace CLI.Model
             StudentId.ToString(),
             Prezime,
             Ime,
-            DatumRodjenja.ToString(),
+            DatumRodjenja.ToString("d/M/yy", CultureInfo.InvariantCulture),
             Adresa.AdresaId.ToString(),
             Adresa.Ulica,
             Adresa.Broj,
@@ -114,7 +114,7 @@ namespace CLI.Model
             StudentId = int.Parse(values[0]);
             Prezime = values[1];
             Ime = values[2];
-            DatumRodjenja = DateOnly.Parse(values[3]);
+            DatumRodjenja = DateOnly.ParseExact(values[3], "d/M/yy", CultureInfo.InvariantCulture);
             int id = int.Parse(values[4]);
             string ulica = values[5];
             string broj = values[6];
