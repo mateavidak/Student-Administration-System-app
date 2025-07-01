@@ -53,24 +53,24 @@
 
 
                 <TextBox Grid.Row="0" Grid.Column="1"
-                Text="{Binding Path=Predmet.Sifra, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.Sifra}"
                                                              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
                 </TextBox>
 
                 <TextBox Grid.Row="1" Grid.Column="1"
-                Text="{Binding Path=Predmet.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.Naziv}"
                                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <ComboBox Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar, UpdateSourceTrigger=PropertyChanged}" Margin="6,5,10,20">
+                <ComboBox Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar}" Margin="6,5,10,20">
                 </ComboBox>
 
                 <TextBox Grid.Row="3" Grid.Column="1"
-                Text="{Binding Path=Predmet.GodIzvodjenja,  ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.GodIzvodjenja}"
                                                              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
@@ -83,7 +83,7 @@
 
 
                 <TextBox Grid.Row="4" Grid.Column="1"
-                Text="{Binding Path=Predmet.Espb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Text="{Binding Path=Predmet.Espb}"
                                                              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">

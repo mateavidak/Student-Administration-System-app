@@ -63,9 +63,9 @@ namespace GUI.DTO
         //}        
         public int PredmetId { get; set; }
 
-        private int sifra;
+        private string sifra;
 
-        public int Sifra
+        public string Sifra
         {
             get { return sifra; }
 
@@ -161,18 +161,26 @@ namespace GUI.DTO
         }
         public string Error => null;
 
-        private Regex _NameRegex = new Regex("[A-Za-z0-9]+");
-        private Regex _NameRegex2 = new Regex("[A-Za-z]+");
+        private Regex _NameRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž0-9]+");
+        private Regex _NameRegex2 = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
+        private Regex _Sifra = new Regex("[E][0-9]{1,2}");
+        
 
-       
+    
+
         public string this[string columnName]
         {
             get
             {
                 if (columnName == "Sifra")
                 {
-                    if (Sifra < 0)
-                        return "Sifra predmeta mora biti pozitivna vrednost!";
+                    if (string.IsNullOrEmpty(Sifra))
+                        return "Ime predmeta je obavezno!";
+
+                    Match match2 = _Sifra.Match(Sifra);
+                    if (!match2.Success)
+                        return "Sifra je formata npr E23 ili E2!";
+
 
                 }
                 else if (columnName == "Naziv")

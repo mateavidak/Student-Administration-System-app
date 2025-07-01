@@ -1,6 +1,7 @@
 ﻿using CLI.Serialization;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -41,7 +42,7 @@ namespace CLI.Model
                 StudentKojiJePolozioIspit.ToString(),
                 PredmetId.ToString(),
                 ((int)Ocjene).ToString(),
-                DatumPolaganjaIspita.ToString()
+                DatumPolaganjaIspita.ToString("d/M/yy", CultureInfo.InvariantCulture),
             };
             return csvValues;
         }
@@ -71,8 +72,8 @@ namespace CLI.Model
             {
                 Ocjene = Ocjene.deset;
             }
-            DatumPolaganjaIspita = DateOnly.Parse(values[4]);
-            }
+            DatumPolaganjaIspita= DateOnly.ParseExact(values[4], "d/M/yy", CultureInfo.InvariantCulture);
+        }
 
         public override string ToString()
         {

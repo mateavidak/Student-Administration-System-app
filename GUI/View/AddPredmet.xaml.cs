@@ -35,15 +35,17 @@ namespace GUI.View
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            try
+
+            if (Predmet.IsValid)
             {
+
+                Predmet.Profesor = null;
                 predmetController.Add(Predmet.ToPredmet());
                 Close();
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show($"Došlo je do greške: {ex.Message}\n{ex.StackTrace}");
-
+                MessageBox.Show("Subject can not be created. Not all fields are valid.");
             }
         }
 

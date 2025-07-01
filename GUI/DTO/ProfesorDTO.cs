@@ -258,7 +258,7 @@ namespace GUI.DTO
 
         public string Error => null;
 
-        private Regex _ImeRegex = new Regex("[A-Za-z]+");
+        private Regex _ImeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
 
         private Regex _AdresaRegex = new Regex("[A-Za-z]+");
 
@@ -437,12 +437,13 @@ namespace GUI.DTO
             Prezime = profesor.Prezime;
             Ime = profesor.Ime;
             DatumRodjenja = profesor.DatumRodjenja.ToDateTime(TimeOnly.MinValue);
+            adresa = profesor.Adresa;
+
             adresaId = adresa.AdresaId;
             ulica = adresa.Ulica;
             broj = adresa.Broj;
             grad = adresa.Grad;
             drzava = adresa.Drzava;
-            adresa = profesor.Adresa;
             telefon = profesor.Telefon;
             Email = profesor.Email;
             brojLicneKarte = profesor.BrojLicneKarte;

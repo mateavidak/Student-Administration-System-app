@@ -16,8 +16,8 @@ namespace GUI.DTO
 
         public int KatedraId { get; set; }
 
-        private int sifraKatedre;
-        public int SifraKatedre
+        private string sifraKatedre;
+        public string SifraKatedre
         {
             get { return sifraKatedre; }
             set

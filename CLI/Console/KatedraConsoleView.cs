@@ -82,7 +82,7 @@ namespace CLI.Console
         private Katedra InputKatedra()
         {
             System.Console.WriteLine("Unesite sifru katedre: ");
-            int sifraKatedre = int.Parse(System.Console.ReadLine() ?? "0");
+            string sifraKatedre= System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite naziv katedre: ");
             string nazivKatedre = System.Console.ReadLine() ?? string.Empty;

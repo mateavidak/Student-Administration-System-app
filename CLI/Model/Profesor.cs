@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Net;
 using System.Xml.Linq;
+using System.Globalization;
 
 namespace CLI.Model
 {
@@ -88,7 +89,7 @@ namespace CLI.Model
             ProfId = int.Parse(vrednost[0]);
             Prezime = vrednost[1];
             Ime = vrednost[2];
-            DatumRodjenja = DateOnly.Parse(vrednost[3]);
+            DatumRodjenja = DateOnly.ParseExact(vrednost[3], "d/M/yy", CultureInfo.InvariantCulture);
             int Id = int.Parse(vrednost[4]);
             string Ulica = vrednost[5];
             string Broj = vrednost[6];
@@ -110,7 +111,7 @@ namespace CLI.Model
                 ProfId.ToString(),
                 Prezime,
                 Ime,
-                DatumRodjenja.ToString(),
+                DatumRodjenja.ToString("d/M/yy", CultureInfo.InvariantCulture),
                 Adresa.AdresaId.ToString(),
                 Adresa.Ulica,
                 Adresa.Broj,

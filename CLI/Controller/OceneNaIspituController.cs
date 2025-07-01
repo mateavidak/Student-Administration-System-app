@@ -1,5 +1,6 @@
 ﻿using CLI.DAO;
 using CLI.Model;
+using CLI.Observer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,7 +38,12 @@ namespace CLI.Controller
             _ocjene.UpdateOcjena(ocjena);
         }
 
-
+        public void Subscribe(IObserver observer)
+        {
+            {
+                _ocjene.OceneSubject.Subscribe(observer);
+            }
+        }
         public void PonistiOcjenu(OcenaNaIspitu ocena)
         {
             _ocjene.RemoveOcjena(ocena.OcjenaId);

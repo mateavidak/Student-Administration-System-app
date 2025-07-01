@@ -18,7 +18,22 @@ namespace GUI.DTO
     {
 
 
-        public List<OceneNaIspituDTO> SpisakPolozenihIspita { get; set; } = new();
+        private List<OceneNaIspituDTO> spisakPolozenihIspita = new List<OceneNaIspituDTO>();
+        public List<OceneNaIspituDTO> SpisakPolozenihIspita
+        {
+            get => spisakPolozenihIspita;
+            set
+            {
+                if (spisakPolozenihIspita != value)
+                {
+                    spisakPolozenihIspita = value;
+                    OnPropertyChanged(nameof(SpisakPolozenihIspita));
+                    OnPropertyChanged(nameof(ProsjecnaOcjena));
+                    OnPropertyChanged("ProsjecnaOcjena");
+
+                }
+            }
+        }
         public List<PredmetDTO> SpisakNepolozenihIspita { get; set; } = new();
 
 
@@ -270,6 +285,23 @@ namespace GUI.DTO
 
             get
             {
+                if (SpisakPolozenihIspita == null)
+                    return 5;
+
+                var ocjeneZaStudenta = SpisakPolozenihIspita
+                    .Where(o => o.StudentKojiJePolozioIspit == id)
+                    .Select(o => (int)o.Ocjene)
+                    .ToList();
+
+                if (ocjeneZaStudenta.Count == 0)
+                    return 5;
+
+                double prosek = ocjeneZaStudenta.Average();
+
+                if (prosek == 0)
+                    return 5;
+
+                prosek = prosjecnaOcjena;
                 return prosjecnaOcjena;
 
 
@@ -560,12 +592,7 @@ namespace GUI.DTO
                     if (!match.Success)
                         return "Id must be in format of nine numbers ";
                 }
-                else if (columnName == "ProsjecnaOcjena")
-                {
-                    Match match = _idRegex.Match(ProsjecnaOcjena.ToString());
-                    if (!match.Success)
-                        return "Average must be in format of number";
-                }
+
                 else if (columnName == "GodinaUpisa")
                 {
                     if (GodinaUpisa == 0)

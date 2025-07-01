@@ -10,7 +10,7 @@ namespace CLI.Model
     public class Katedra:ISerializable
     {
         public int KatedraId {  get; set; } 
-        public int SifraKatedre {  get; set; }
+        public string SifraKatedre {  get; set; }
         public string NazivKatedre {  get; set; }
         public int SefKatedre { get; set; } //to je profid
         public List<Profesor> SpisakProfesora { get; set; }
@@ -19,7 +19,7 @@ namespace CLI.Model
             SpisakProfesora = new List<Profesor>();
         }
 
-        public Katedra(int katedraId,int sifraKatedra, string nazivKatedre, int sefKatedre)
+        public Katedra(int katedraId,string sifraKatedra, string nazivKatedre, int sefKatedre)
         {
             this.KatedraId = katedraId;
             this.SifraKatedre = sifraKatedra;
@@ -30,7 +30,7 @@ namespace CLI.Model
 
         
 
-        public Katedra(int sifraKatedra, string nazivKatedre, int sefKatedre)
+        public Katedra(string sifraKatedra, string nazivKatedre, int sefKatedre)
         {
             this.SifraKatedre = sifraKatedra;
             this.NazivKatedre = nazivKatedre;
@@ -44,7 +44,7 @@ namespace CLI.Model
             string[] csvValues =
             {
                 KatedraId.ToString(),
-                SifraKatedre.ToString(),
+                SifraKatedre,
                 NazivKatedre,
                 SefKatedre.ToString()
             };
@@ -54,7 +54,7 @@ namespace CLI.Model
         public void FromCSV(string[] values)
         {
             KatedraId = int.Parse(values[0]);
-            SifraKatedre = int.Parse(values[1]);
+            SifraKatedre = values[1];
             NazivKatedre = values[2];
             SefKatedre = int.Parse(values[3]);
         }

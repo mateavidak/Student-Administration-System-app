@@ -86,7 +86,7 @@ namespace CLI.Console
         private Predmet InputPredmet()
         {
             System.Console.WriteLine("Unesite sifru predmeta: ");
-            int sifra = ConsoleViewUtils.SafeInputInt();
+            string sifra = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite naziv predmeta: ");
             string naziv = System.Console.ReadLine() ?? string.Empty;

@@ -13,7 +13,7 @@ namespace CLI.Model
     public class Predmet : ISerializable
     {
         public int PredmetId {  get; set; }
-        public int Sifra {  get; set; }
+        public string Sifra {  get; set; }
 
         public string Naziv { get; set; }
 
@@ -40,7 +40,7 @@ namespace CLI.Model
         
         }
 
-        public Predmet(int predmetId, int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
+        public Predmet(int predmetId, string sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
         {
             this.PredmetId = predmetId;
             this.Sifra = sifra;
@@ -53,7 +53,7 @@ namespace CLI.Model
             this.NisuPolozili = NisuPolozili;
         }
 
-        public Predmet(int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
+        public Predmet(string sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
         {
             this.Sifra = sifra;
             this.Naziv = naziv;
@@ -95,7 +95,7 @@ namespace CLI.Model
         public void FromCSV(string[] vrednosti)
         {
             PredmetId = int.Parse(vrednosti[0]);
-            Sifra =int.Parse(vrednosti[1]);
+            Sifra =vrednosti[1];
             Naziv = vrednosti[2];
             if (vrednosti[3].Equals("Letnji"))
                 Semestar = Semestar.Letnji;

@@ -32,7 +32,7 @@ namespace GUI.View
     public partial class UpdatePredmet : Window, INotifyPropertyChanged
     {
 
-        public int Sifra;
+        public string Sifra;
 
         public string Naziv;
 

@@ -97,6 +97,9 @@ namespace GUI
 
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
 
+        public ObservableCollection<OceneNaIspituDTO> OceneNaIspitu{ get; set; }
+
+
 
         public ProfesorDTO? SelectedProfesor { get; set; }
         public StudentDTO?SelectedStudent { get; set; }
@@ -128,6 +131,7 @@ namespace GUI
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
+            OceneNaIspitu = new ObservableCollection<OceneNaIspituDTO>();
 
             ProfesorController = new ProfesorController();
             StudentController = new StudentController();
@@ -146,6 +150,7 @@ namespace GUI
             PredmetController.Subscribe(this);
             IndeksController.Subscribe(this);
             AdresaController.Subscribe(this);
+            OceneNaIspituController.Subscribe(this);
 
             SetInitialWindowSize();
 
@@ -186,34 +191,43 @@ namespace GUI
             
             Predmeti.Clear();
             foreach (Predmet predmet in PredmetController.DobaviSvePredmete()) Predmeti.Add(new PredmetDTO(predmet));
+            OceneNaIspitu.Clear(); 
             var sveOcene = OceneNaIspituController.GetAllOcjenaNaIspitu();
 
+            foreach (var ocena in sveOcene)
+            {
+                OceneNaIspitu.Add(new OceneNaIspituDTO(ocena));
+            }
 
             Studenti.Clear();
             foreach (Student student in StudentController.GetAllStudent())
             {
                 Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
                 Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
+
                 var polozeniIspiti = sveOcene
                     .Where(o => o.StudentKojiJePolozioIspit == student.StudentId && (int)o.Ocjene >= 6)
                     .ToList();
 
-                student.SpisakPolozenihIspita = polozeniIspiti; 
+                student.SpisakPolozenihIspita = polozeniIspiti;
 
-                double prosek = 0;
                 if (polozeniIspiti.Count > 0)
-prosek = Math.Round(polozeniIspiti.Average(o => (double)o.Ocjene), 2);
-
-                var studentDto = new StudentDTO(student, indeks, adresa)
                 {
-                    ProsjecnaOcjena = prosek
-                };
+                    student.ProsjecnaOcjena = polozeniIspiti.Average(o => (double)o.Ocjene);
+                }
+                else
+                {
+                    student.ProsjecnaOcjena = 0; 
+                }
 
+                var studentDto = new StudentDTO(student, indeks, adresa);
                 Studenti.Add(studentDto);
             }
-
-
         }
+
+
+
+        
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (TabControl.SelectedItem is TabItem selectedTab)
@@ -304,6 +318,8 @@ prosek = Math.Round(polozeniIspiti.Average(o => (double)o.Ocjene), 2);
                 // Ako DTO implementira INotifyPropertyChanged, UI će se osvježiti automatski.
             }
         }
+
+
         private void Update_Click(object sender, RoutedEventArgs e) 
         {
             if (TabControl.SelectedIndex == 0)

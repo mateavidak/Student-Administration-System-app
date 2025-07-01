@@ -9,18 +9,22 @@
         KeyDown = "Window_KeyDown" Focusable="True">
 
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="883*"/>
+            <ColumnDefinition Width="5*"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-     
+
             <RowDefinition Height="Auto"/>
- 
+
             <RowDefinition Height="*"/>
- 
+
             <RowDefinition Height="Auto"/>
 
         </Grid.RowDefinitions>
 
-        <Menu Grid.Row="0">
+        <Menu Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,36" Grid.RowSpan="2">
             <MenuItem Header="File">
 
                 <MenuItem Header ="New" Click="Add_Click" InputGestureText="Ctrl + N">
@@ -77,9 +81,9 @@
 
         </Menu>
 
-    
 
-        <ToolBarTray Grid.Row="1">
+
+        <ToolBarTray Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,461" Grid.RowSpan="2">
             <ToolBar Margin="0,0,0,0">
 
                 <Button Name="Dodaj" Click="Add_Click" >
@@ -113,15 +117,15 @@
                             <Image Source="Images/search.png" Width="25" Height="25" />
                         </StackPanel>
                     </Button>
-                
+
                 </StackPanel>
             </ToolBar>
         </ToolBarTray>
 
 
 
-        <TabControl Grid.Row="2" x:Name="TabControl" Margin="0,5,0,0"  SelectionChanged="TabControl_SelectionChanged">
-          
+        <TabControl Grid.Row="2" x:Name="TabControl" Margin="0,5,0,0"  SelectionChanged="TabControl_SelectionChanged" Grid.ColumnSpan="2">
+
             <TabItem Header="Profesori">
                 <DataGrid Height="350"
                 AutoGenerateColumns ="False"
@@ -172,21 +176,21 @@
                         <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
                         <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
                         <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena,StringFormat=N2}"  SortMemberPath="ProsjecnaOcjena"/>
-                        
-                        
+
+
 
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-          
+
 
         </TabControl>
 
 
-      
 
-        <StatusBar Grid.Row="3" Height="25">
-          
+
+        <StatusBar Grid.Row="2" Height="25" Grid.ColumnSpan="2" Margin="0,461,0,0" Grid.RowSpan="2">
+
             <StatusBarItem HorizontalAlignment="Left" Margin="0">
                 <TextBlock Text="Studentska služba" HorizontalAlignment="Left" Padding="7,0,0,0" />
             </StatusBarItem>
