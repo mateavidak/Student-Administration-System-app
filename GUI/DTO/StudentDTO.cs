@@ -11,6 +11,8 @@ using System.IO;
 using System.Xml.Linq;
 using GUI.DTO;
 using CLI.DAO;
+using System.Diagnostics.Contracts;
+using CLI.Controller;
 
 namespace GUI.DTO
 {
@@ -275,6 +277,7 @@ namespace GUI.DTO
 
         }
 
+        public OceneNaIspituController kontroler;
 
         public OcenaNaIspituDAO ocenaNaIspituDAO;
 
@@ -285,24 +288,19 @@ namespace GUI.DTO
 
             get
             {
-                if (SpisakPolozenihIspita == null)
-                    return 5;
-
-                var ocjeneZaStudenta = SpisakPolozenihIspita
-                    .Where(o => o.StudentKojiJePolozioIspit == id)
-                    .Select(o => (int)o.Ocjene)
-                    .ToList();
-
-                if (ocjeneZaStudenta.Count == 0)
-                    return 5;
-
-                double prosek = ocjeneZaStudenta.Average();
-
-                if (prosek == 0)
-                    return 5;
-
-                prosek = prosjecnaOcjena;
-                return prosjecnaOcjena;
+                kontroler = new OceneNaIspituController();
+                double zbir = 0;
+                int brojOcjena = 0;
+                foreach (OcenaNaIspitu g in kontroler.GetOcjeneByStudentId(id))
+                {
+                    zbir +=(int) g.Ocjene;
+                    brojOcjena++;
+                }
+                if (zbir == 0)
+                {
+                    return 5.0;
+                }
+                return zbir / brojOcjena;
 
 
             }

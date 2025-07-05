@@ -1,6 +1,6 @@
 0|Škrobović|Pantelija|12/1/01|0|1. MAJ|22|BABUŠNICA|Crna Gora|+38161706971|skrobovic.ra.0.2021@uns.ac.rs|0|RA|0|2021|4|0|S
-1|Veselić|Caka|24/1/01|1|MIRE ALEČKOVIĆ|67|VELIKA REMETA|Srbija|+38165391091|veselic.ra.1.2021@uns.ac.rs|1|RA|1|2021|4|10|B
-2|Kovrlija|Katarina|1/5/98|2|DARINKE BOROVIĆ|40|LjUBINIĆ|Bosna i Hercegovina|+3816749564|kovrlija.ra.2.2021@uns.ac.rs|2|RA|2|2021|4|8.5|B
+1|Veselić|Caka|24/1/01|1|MIRE ALEČKOVIĆ|67|VELIKA REMETA|Srbija|+38165391091|veselic.ra.1.2021@uns.ac.rs|1|RA|1|2021|4|0|B
+2|Kovrlija|Katarina|1/5/98|2|DARINKE BOROVIĆ|40|LjUBINIĆ|Bosna i Hercegovina|+3816749564|kovrlija.ra.2.2021@uns.ac.rs|2|RA|2|2021|4|9|B
 3|Zarubica|Đura|21/7/94|3|MIJE ALEKSIĆA|30|DONjA VREŽINA|Srbija|+38169584327|zarubica.ra.3.2021@uns.ac.rs|3|RA|3|2021|4|0|S
 4|Vilenica|Elena|6/10/03|4|SVETOMIRA MARIĆA|59|DONjI LjUBEŠ|Srbija|+38165343994|vilenica.ra.4.2021@uns.ac.rs|4|RA|4|2021|4|7.5|S
 5|Jelesijević|Fotije|27/2/94|5|STAROVLAŠKA|88|ČAJETINA|Srbija|+38165121848|jelesijevic.ra.5.2021@uns.ac.rs|5|RA|5|2021|4|0|S

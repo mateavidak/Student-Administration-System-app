@@ -65,7 +65,7 @@ namespace CLI.DAO
             oldStudent.Indeks = student.Indeks;
             oldStudent.TrenutnaGodinaStudija = student.TrenutnaGodinaStudija;
             oldStudent.Status = student.Status;
-            oldStudent.ProsjecnaOcjena = student.ProsjecnaOcjena;
+           // oldStudent.ProsjecnaOcjena = student.ProsjecnaOcjena;
             oldStudent.SpisakPolozenihIspita = student.SpisakPolozenihIspita;
             oldStudent.SpisakNepolozenihIspita = student.SpisakNepolozenihIspita;
             

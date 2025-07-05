@@ -42,6 +42,8 @@ namespace GUI.View
         public string Email;
         public Indeks indeks;
 
+        public double prosjecnaOcjena;
+
         public int Id;
         public Status statusStudenta { get; set; }
 
@@ -78,6 +80,7 @@ namespace GUI.View
             InitializeComponent();
             DataContext = this;
             Student = new StudentDTO();
+            Student = selectedStudent;
 
             ime = this.Student.Ime;
             prezime = this.Student.Prezime;
@@ -105,6 +108,7 @@ namespace GUI.View
             drzava = this.Student.Drzava;
             Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
 
+            prosjecnaOcjena = this.Student.ProsjecnaOcjena;
 
             this.studentController = studentController;
             this.adresaController = adresaController;
@@ -114,7 +118,7 @@ namespace GUI.View
             this.studentpredmetController = new StudentPredmetController();
 
 
-            Student = selectedStudent;
+            //Student = selectedStudent;
 
             UcitajPolozeneIspite();
             UcitajNepolozenePredmete();
@@ -217,13 +221,16 @@ namespace GUI.View
                     double prosek = Student.SpisakPolozenihIspita
                         .Average(o => (int)o.Ocjene);
                     Student.ProsjecnaOcjena = prosek;
+                    prosjecnaOcjena = prosek;
+        
 
                     ProsjekTextBlock.Text = prosek.ToString("0.00");
                 }
                 else
                 {
+                    prosjecnaOcjena = 5.0;
                     ProsjekTextBlock.Text = "0";
-                    Student.ProsjecnaOcjena = 0;
+                    Student.ProsjecnaOcjena = 5;
 
                 }
 
@@ -233,6 +240,7 @@ namespace GUI.View
             {
                 ProsjekTextBlock.Text = "0";
                 EspbTextBlock.Text = "0";
+                Student.prosjecnaOcjena = 5;
             }
         }
 

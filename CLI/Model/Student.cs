@@ -81,6 +81,22 @@ namespace CLI.Model
             SpisakPolozenihIspita = new List<OcenaNaIspitu>();
             SpisakNepolozenihIspita = new List<Predmet>();
         }
+        public Student(int id,string prezime, string ime, DateOnly datumRodjenja, Adresa adresa, string kontaktTelefon, string emailadresa, Indeks indeks, int trenutnaGodinaStudija, Status status)
+        {
+            this.StudentId = id;
+            this.Prezime = prezime;
+            this.Ime = ime;
+            this.DatumRodjenja = datumRodjenja;
+            this.Adresa = adresa;
+            this.KontaktTelefon = kontaktTelefon;
+            this.EmailAdresa = emailadresa;
+            this.Indeks = indeks;
+            this.TrenutnaGodinaStudija = trenutnaGodinaStudija;
+            this.Status = status;
+            SpisakPolozenihIspita = new List<OcenaNaIspitu>();
+            SpisakNepolozenihIspita = new List<Predmet>();
+        }
+
 
         public string[] ToCSV()
         {

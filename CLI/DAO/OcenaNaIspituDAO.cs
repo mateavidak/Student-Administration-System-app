@@ -73,7 +73,26 @@ namespace CLI.DAO
         {
             return _ocjene.Find(o => o.OcjenaId == id);
         }
+        public double getAverageGrade(int studentid)
+        {
+            var polozene = _ocjene
+                .Where(o => o.StudentKojiJePolozioIspit == studentid && (int)o.Ocjene >= 6)
+            .ToList();
 
+            if (polozene.Count == 0)
+                return 5.0; 
+
+            return polozene.Average(o =>(int) o.Ocjene);
+        }
+
+        public List<OcenaNaIspitu>GetByStudentId(int studentid)
+        {
+         
+      
+            return _ocjene.Where(o => o.StudentKojiJePolozioIspit == studentid).ToList();
+      
+
+        }
         public List<OcenaNaIspitu> GetAllOcjenaNaIspitu()
         {
             return _ocjene;

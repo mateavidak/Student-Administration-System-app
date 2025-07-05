@@ -191,39 +191,24 @@ namespace GUI
             
             Predmeti.Clear();
             foreach (Predmet predmet in PredmetController.DobaviSvePredmete()) Predmeti.Add(new PredmetDTO(predmet));
-            OceneNaIspitu.Clear(); 
+            /*OceneNaIspitu.Clear(); 
             var sveOcene = OceneNaIspituController.GetAllOcjenaNaIspitu();
 
             foreach (var ocena in sveOcene)
             {
                 OceneNaIspitu.Add(new OceneNaIspituDTO(ocena));
-            }
-
+            }*/
+            
             Studenti.Clear();
             foreach (Student student in StudentController.GetAllStudent())
             {
                 Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
                 Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
 
-                var polozeniIspiti = sveOcene
-                    .Where(o => o.StudentKojiJePolozioIspit == student.StudentId && (int)o.Ocjene >= 6)
-                    .ToList();
-
-                student.SpisakPolozenihIspita = polozeniIspiti;
-
-                if (polozeniIspiti.Count > 0)
-                {
-                    student.ProsjecnaOcjena = polozeniIspiti.Average(o => (double)o.Ocjene);
-                }
-                else
-                {
-                    student.ProsjecnaOcjena = 0; 
-                }
-
-                var studentDto = new StudentDTO(student, indeks, adresa);
-                Studenti.Add(studentDto);
+                Studenti.Add(new StudentDTO(student, indeks, adresa));
             }
         }
+
 
 
 
@@ -303,21 +288,6 @@ namespace GUI
         {
             Close();
         }
-        public void UpdateStudentInCollection(StudentDTO updatedStudent)
-        {
-            var student = Studenti.FirstOrDefault(s => s.Id == updatedStudent.Id);
-            if (student != null)
-            {
-                student.Ime = updatedStudent.Ime;
-                student.Prezime = updatedStudent.Prezime;
-                student.ProsjecnaOcjena = updatedStudent.ProsjecnaOcjena;
-                student.Status = updatedStudent.Status;
-                student.EmailAdresa = updatedStudent.EmailAdresa;
-                // i ostala polja koja želiš osvježiti...
-
-                // Ako DTO implementira INotifyPropertyChanged, UI će se osvježiti automatski.
-            }
-        }
 
 
         private void Update_Click(object sender, RoutedEventArgs e) 
@@ -357,6 +327,7 @@ namespace GUI
                     UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent, AdresaController, IndeksController);
                     updateStudent.ShowDialog();
                     Update();
+
                 }
                 else
                 {

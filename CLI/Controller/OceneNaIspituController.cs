@@ -44,6 +44,18 @@ namespace CLI.Controller
                 _ocjene.OceneSubject.Subscribe(observer);
             }
         }
+
+
+        public double GradeAverage(int studentid)
+        {
+            return _ocjene.getAverageGrade(studentid);
+        }
+
+        public List<OcenaNaIspitu> GetOcjeneByStudentId(int studentId)
+        {
+            return _ocjene.GetByStudentId(studentId);
+        }
+
         public void PonistiOcjenu(OcenaNaIspitu ocena)
         {
             _ocjene.RemoveOcjena(ocena.OcjenaId);
