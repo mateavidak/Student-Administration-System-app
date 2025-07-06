@@ -36,6 +36,8 @@ namespace GUI
     {
         private string _currentTime;
         private DispatcherTimer _timer;
+        public MainViewModel ViewModel { get; set; }
+
 
         public string CurrentTime
         {
@@ -143,7 +145,7 @@ namespace GUI
             OceneNaIspituController = new OceneNaIspituController();
 
             ViewModel = new MainViewModel();
-            DataContext = ViewModel;
+           // DataContext = ViewModel;
 
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);
