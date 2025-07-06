@@ -135,6 +135,7 @@
                     AutoGenerateColumns ="False"
                     x:Name="ProfesoriDataGrid"
                     ItemsSource="{Binding PagedProfesori, UpdateSourceTrigger=PropertyChanged}"
+                    Sorting="ProfesoriDataGrid_Sorting"
                     SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
                     SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
                         <DataGrid.Columns>
@@ -160,6 +161,7 @@
                     AutoGenerateColumns ="False"
                         x:Name="PredmetiDataGrid"
                     ItemsSource="{Binding PagedPredmeti, UpdateSourceTrigger=PropertyChanged}"
+                    Sorting="PredmetiDataGrid_Sorting"
                     SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
                     SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
                         <DataGrid.Columns>
@@ -185,11 +187,12 @@
                     AutoGenerateColumns ="False"
                     x:Name="StudentiDataGrid"
                     ItemsSource="{Binding PagedStudenti, UpdateSourceTrigger=PropertyChanged}"
+                    Sorting="StudentiDataGrid_Sorting"
                     SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
                     SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0"
                     CanUserSortColumns="True">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Indeks" Width="80" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                            <DataGridTextColumn Header="Indeks" Width="80" Binding="{Binding PrintIndex}" SortMemberPath="printIndex"/>
                             <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
                             <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
                             <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>

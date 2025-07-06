@@ -18,4 +18,3 @@
 17|E37|Objektno orijentisano programiranje 1|Zimski|2|8|7
 18|E5|Servisno orijentisane arhitekture|Letnji|2|6|7
 19|E62|Sistemi bazirani na znanju|Letnji|3|6|4
-20|E55|Modeliranje|Letnji|1||3

@@ -15,6 +15,6 @@
 14|Oblakovi�|Spomenko|31/10/80|15|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+3816757415|spomenko.oblakovic@uns.ac.rs|963528130|Redovan|15|1
 15|�vorkov|Jakov|8/8/82|10|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38169416210|jakov.cvorkov@uns.ac.rs|955425450|Docent|10|1
 16|�urikin|Leonora|17/11/80|16|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38167769265|leonora.durikin@uns.ac.rs|982033521|Docent|16|1
-17|Banjali�|Stojmen|29/7/73|12|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+3816103067|stojmen.banjalic@uns.ac.rs|284423009|Redovan|12|2
+17|Banjali�|Stojmen|29/7/73|12|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+3816103067|stojmen.banjalic@uns.ac.rs|284423009|Redovan|12|0
 18|Joj�i�|Pauna|19/11/60|19|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38167157490|pauna.jojcic@uns.ac.rs|999930819|Docent|19|1
 19|Serdarevi�|Miloje|16/7/93|23|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+38169893744|miloje.serdarevic@uns.ac.rs|904283709|Redovan|23|2
