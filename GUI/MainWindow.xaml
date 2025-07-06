@@ -21,6 +21,9 @@
             <RowDefinition Height="*"/>
 
             <RowDefinition Height="Auto"/>
+            
+            
+            
 
         </Grid.RowDefinitions>
 
@@ -127,60 +130,82 @@
         <TabControl Grid.Row="2" x:Name="TabControl" Margin="0,5,0,0"  SelectionChanged="TabControl_SelectionChanged" Grid.ColumnSpan="2">
 
             <TabItem Header="Profesori">
-                <DataGrid Height="350"
-                AutoGenerateColumns ="False"
-                x:Name="ProfesoriDataGrid"
-                ItemsSource="{Binding Profesori, UpdateSourceTrigger=PropertyChanged}"
-                SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
-                SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
-                    <DataGrid.Columns>
+                <Grid>
+                    <DataGrid Height="350"
+                    AutoGenerateColumns ="False"
+                    x:Name="ProfesoriDataGrid"
+                    ItemsSource="{Binding PagedProfesori, UpdateSourceTrigger=PropertyChanged}"
+                    SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
+                    SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
+                        <DataGrid.Columns>
 
-                        <DataGridTextColumn Header="Ime" Width="100" Binding="{Binding Ime}"/>
-                        <DataGridTextColumn Header="Prezime" Width="100" Binding="{Binding Prezime}"/>
-                        <DataGridTextColumn Header="Zvanje" Width="100" Binding="{Binding Zvanje}"/>
-                        <DataGridTextColumn Header="Email"  Width="280" Binding="{Binding Email}"/>
+                            <DataGridTextColumn Header="Ime" Width="100" Binding="{Binding Ime}"  SortMemberPath="Ime"/>
+                            <DataGridTextColumn Header="Prezime" Width="100" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                            <DataGridTextColumn Header="Zvanje" Width="100" Binding="{Binding Zvanje}" SortMemberPath="Zvanje"/>
+                            <DataGridTextColumn Header="Email"  Width="280" Binding="{Binding Email}" SortMemberPath="Email"/>
 
-                    </DataGrid.Columns>
-                </DataGrid>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
+                        <Button Content="Prethodna" Click="PrethodnaStranaProfesori_Click" Margin="10"/>
+                        <Button Content="Sledeća" Click="SledecaStranaProfesori_Click" Margin="10"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
 
             <TabItem Header="Predmeti">
-                <DataGrid Height="350"
-                AutoGenerateColumns ="False"
-                x:Name="PredmetiDataGrid"
-                ItemsSource="{Binding Predmeti, UpdateSourceTrigger=PropertyChanged}"
-                SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
-                SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Sifra_predmeta" Binding="{Binding Sifra}"/>
-                        <DataGridTextColumn Header="Naziv_predmeta" Width="140" Binding="{Binding Naziv}"/>
-                        <DataGridTextColumn Header="Espb" Binding="{Binding Espb}"/>
-                        <DataGridTextColumn Header="Godina izvodjenja" Binding="{Binding GodIzvodjenja}"/>
-                        <DataGridTextColumn Header="Semestar" Width="215" Binding="{Binding Semestar}"/>
+                <Grid>
+                    <DataGrid Height="350"
+                    AutoGenerateColumns ="False"
+                        x:Name="PredmetiDataGrid"
+                    ItemsSource="{Binding PagedPredmeti, UpdateSourceTrigger=PropertyChanged}"
+                    SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+                    SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Sifra_predmeta" Binding="{Binding Sifra}" SortMemberPath="Sifra"/>
+                            <DataGridTextColumn Header="Naziv_predmeta" Width="140" Binding="{Binding Naziv}" SortMemberPath="Naziv"/>
+                            <DataGridTextColumn Header="Espb" Binding="{Binding Espb}" SortMemberPath="Espb"/>
+                            <DataGridTextColumn Header="Godina izvodjenja" Binding="{Binding GodIzvodjenja}" SortMemberPath="GodIzvodjenja"/>
+                            <DataGridTextColumn Header="Semestar" Width="215" Binding="{Binding Semestar}" SortMemberPath="Semestar"/>
 
-                    </DataGrid.Columns>
-                </DataGrid>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
+                        <Button Content="Prethodna" Click="PrethodnaStranaPredmeti_Click" Margin="10"/>
+                        <Button Content="Sledeća" Click="SledecaStranaPredmeti_Click" Margin="10"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
+                
             <TabItem Header="Studenti">
-                <DataGrid Height="350"
-                AutoGenerateColumns ="False"
-                x:Name="StudentiDataGrid"
-                ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
-                SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
-                SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0"
-                CanUserSortColumns="True">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Indeks" Width="80" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
-                        <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
-                        <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
-                        <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena,StringFormat=N2}"  SortMemberPath="ProsjecnaOcjena"/>
+                <Grid>
+                    <DataGrid Height="350"
+                    AutoGenerateColumns ="False"
+                    x:Name="StudentiDataGrid"
+                    ItemsSource="{Binding PagedStudenti, UpdateSourceTrigger=PropertyChanged}"
+                    SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+                    SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0"
+                    CanUserSortColumns="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Indeks" Width="80" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                            <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                            <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
+                            <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena,StringFormat=N2}"  SortMemberPath="ProsjecnaOcjena"/>
 
 
 
-                    </DataGrid.Columns>
-                </DataGrid>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
+                        <Button Content="Prethodna" Click="PrethodnaStrana_Click" Margin="10"/>
+                        <Button Content="Sledeća" Click="SledecaStrana_Click" Margin="10"/>
+                    </StackPanel>
+                </Grid>
             </TabItem>
 
 

@@ -38,7 +38,7 @@ namespace GUI
         private DispatcherTimer _timer;
         public MainViewModel ViewModel { get; set; }
 
-
+       
         public string CurrentTime
         {
             get => _currentTime;
@@ -77,6 +77,8 @@ namespace GUI
             // Postavi inicijalno vreme
             CurrentTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
             CurrentTab = "Profesori"; // Pretpostavimo da je inicijalni tab "Profesori"
+
+
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -91,7 +93,7 @@ namespace GUI
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
-    public partial class MainWindow : Window,IObserver
+    public partial class MainWindow : Window, IObserver, INotifyPropertyChanged
     {
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
         public ObservableCollection<StudentDTO> Studenti { get; set; }
@@ -100,6 +102,40 @@ namespace GUI
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
 
         public ObservableCollection<OceneNaIspituDTO> OceneNaIspitu{ get; set; }
+
+        //studenti sortiranje
+        public ObservableCollection<StudentDTO> PagedStudenti { get; set; } = new ObservableCollection<StudentDTO>();
+     
+        private int trenutnaStranica = 1;
+        private int brojPoStrani = 16;
+        private string trenutnoSortiranoPo = "Prezime";
+        private ListSortDirection trenutniSmerSortiranja = ListSortDirection.Ascending;
+
+        public string TrenutnaStranaText => $"Strana {trenutnaStranica}";
+
+        //profesori sortiranje
+        public ObservableCollection<ProfesorDTO> PagedProfesori { get; set; } = new ObservableCollection<ProfesorDTO>();
+
+        private int trenutnaStranicaProfesori = 1;
+        private int brojPoStraniProfesori = 16;
+        private string trenutnoSortiranoPoProfesori = "Prezime";
+        private ListSortDirection trenutniSmerSortiranjaProfesori = ListSortDirection.Ascending;
+
+        public string TrenutnaStranaProfesoriText => $"Strana {trenutnaStranicaProfesori}";
+
+
+        //predmeti sortiranje
+        public ObservableCollection<PredmetDTO> PagedPredmeti { get; set; } = new ObservableCollection<PredmetDTO>();
+
+        private int trenutnaStranicaPredmeti = 1;
+        private int brojPoStraniPredmeti = 16;
+        private string trenutnoSortiranoPoPredmeti = "Naziv";
+        private ListSortDirection trenutniSmerSortiranjaPredmeti = ListSortDirection.Ascending;
+
+        public string TrenutnaStranaPredmetiText => $"Strana {trenutnaStranicaPredmeti}";
+
+
+
 
 
 
@@ -126,6 +162,12 @@ namespace GUI
         public MainViewModel ViewModel { get; }
         private StudentDAO studentDao { get; set; }
 
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
 
         public MainWindow()
         {
@@ -164,7 +206,7 @@ namespace GUI
 
             Update();
 
-
+            
 
         }
 
@@ -180,7 +222,7 @@ namespace GUI
             Width = targetWidth;
             Height = targetHeight;
         }
-
+     
         public void Update()
         {
             Profesori.Clear();
@@ -209,12 +251,282 @@ namespace GUI
 
                 Studenti.Add(new StudentDTO(student, indeks, adresa));
             }
+
+            trenutnaStranica = 1;
+            PrimeniSortiranjeIPaginaciju();
+
+            trenutnaStranicaProfesori = 1;
+            PrimeniSortiranjeIPaginacijuProfesori();
+
+            trenutnaStranicaPredmeti = 1;
+            PrimeniSortiranjeIPaginacijuPredmeti();
+
+
+        }
+
+        private void PrimeniSortiranjeIPaginaciju()
+        {
+            IEnumerable<StudentDTO> sortirano = Studenti;
+
+            switch (trenutnoSortiranoPo)
+            {
+                case "PrintIndex":
+                    sortirano = (trenutniSmerSortiranja == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(s => s.PrintIndex)
+                        : sortirano.OrderByDescending(s => s.PrintIndex);
+                    break;
+                case "Ime":
+                    sortirano = (trenutniSmerSortiranja == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(s => s.Ime)
+                        : sortirano.OrderByDescending(s => s.Ime);
+                    break;
+                case "Prezime":
+                    sortirano = (trenutniSmerSortiranja == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(s => s.Prezime)
+                        : sortirano.OrderByDescending(s => s.Prezime);
+                    break;
+                case "TrenutnaGodinaStudija":
+                    sortirano = (trenutniSmerSortiranja == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(s => s.TrenutnaGodinaStudija)
+                        : sortirano.OrderByDescending(s => s.TrenutnaGodinaStudija);
+                    break;
+                case "Status":
+                    sortirano = (trenutniSmerSortiranja == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(s => s.Status)
+                        : sortirano.OrderByDescending(s => s.Status);
+                    break;
+                case "ProsjecnaOcjena":
+                    sortirano = (trenutniSmerSortiranja == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(s => s.ProsjecnaOcjena)
+                        : sortirano.OrderByDescending(s => s.ProsjecnaOcjena);
+                    break;
+            }
+
+            int skip = (trenutnaStranica - 1) * brojPoStrani;
+            var paginacija = sortirano.Skip(skip).Take(brojPoStrani).ToList();
+
+            PagedStudenti.Clear();
+            foreach (var student in paginacija)
+                PagedStudenti.Add(student);
+
+            OnPropertyChanged(nameof(TrenutnaStranaText));
+        }
+
+        private void PrimeniSortiranjeIPaginacijuProfesori()
+        {
+            IEnumerable<ProfesorDTO> sortirano = Profesori;
+
+            switch (trenutnoSortiranoPoProfesori)
+            {
+                case "Ime":
+                    sortirano = (trenutniSmerSortiranjaProfesori == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Ime)
+                        : sortirano.OrderByDescending(p => p.Ime);
+                    break;
+                case "Prezime":
+                    sortirano = (trenutniSmerSortiranjaProfesori == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Prezime)
+                        : sortirano.OrderByDescending(p => p.Prezime);
+                    break;
+                case "Zvanje":
+                    sortirano = (trenutniSmerSortiranjaProfesori == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Zvanje)
+                        : sortirano.OrderByDescending(p => p.Zvanje);
+                    break;
+                case "Email":
+                    sortirano = (trenutniSmerSortiranjaProfesori == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Email)
+                        : sortirano.OrderByDescending(p => p.Email);
+                    break;
+            }
+
+            int skip = (trenutnaStranicaProfesori - 1) * brojPoStraniProfesori;
+            var paginacija = sortirano.Skip(skip).Take(brojPoStraniProfesori).ToList();
+
+            PagedProfesori.Clear();
+            foreach (var profesor in paginacija)
+                PagedProfesori.Add(profesor);
+
+            OnPropertyChanged(nameof(TrenutnaStranaProfesoriText));
+        }
+
+
+        private void PrimeniSortiranjeIPaginacijuPredmeti()
+        {
+            IEnumerable<PredmetDTO> sortirano = Predmeti;
+
+            switch (trenutnoSortiranoPoPredmeti)
+            {
+                case "Sifra":
+                    sortirano = (trenutniSmerSortiranjaPredmeti == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Sifra)
+                        : sortirano.OrderByDescending(p => p.Sifra);
+                    break;
+                case "Naziv":
+                    sortirano = (trenutniSmerSortiranjaPredmeti == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Naziv)
+                        : sortirano.OrderByDescending(p => p.Naziv);
+                    break;
+                case "Semestar":
+                    sortirano = (trenutniSmerSortiranjaPredmeti == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Semestar)
+                        : sortirano.OrderByDescending(p => p.Semestar);
+                    break;
+                case "GodIzvodjenja":
+                    sortirano = (trenutniSmerSortiranjaPredmeti == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.GodIzvodjenja)
+                        : sortirano.OrderByDescending(p => p.GodIzvodjenja);
+                    break;
+                case "Espb":
+                    sortirano = (trenutniSmerSortiranjaPredmeti == ListSortDirection.Ascending)
+                        ? sortirano.OrderBy(p => p.Espb)
+                        : sortirano.OrderByDescending(p => p.Espb);
+                    break;
+            }
+
+            int skip = (trenutnaStranicaPredmeti - 1) * brojPoStraniPredmeti;
+            var paginacija = sortirano.Skip(skip).Take(brojPoStraniPredmeti).ToList();
+
+            PagedPredmeti.Clear();
+            foreach (var predmet in paginacija)
+                PagedPredmeti.Add(predmet);
+
+            OnPropertyChanged(nameof(TrenutnaStranaPredmetiText));
+        }
+
+
+        private void StudentiDataGrid_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            e.Handled = true;
+
+            string novoPolje = e.Column.SortMemberPath;
+
+            if (trenutnoSortiranoPo == novoPolje)
+            {
+                trenutniSmerSortiranja = (trenutniSmerSortiranja == ListSortDirection.Ascending)
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+            }
+            else
+            {
+                trenutnoSortiranoPo = novoPolje;
+                trenutniSmerSortiranja = ListSortDirection.Ascending;
+            }
+
+            e.Column.SortDirection = trenutniSmerSortiranja;
+            trenutnaStranica = 1;
+            PrimeniSortiranjeIPaginaciju();
+        }
+
+        private void ProfesoriDataGrid_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            e.Handled = true;
+
+            string novoPolje = e.Column.SortMemberPath;
+
+            if (trenutnoSortiranoPoProfesori == novoPolje)
+            {
+                trenutniSmerSortiranjaProfesori = (trenutniSmerSortiranjaProfesori == ListSortDirection.Ascending)
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+            }
+            else
+            {
+                trenutnoSortiranoPoProfesori = novoPolje;
+                trenutniSmerSortiranjaProfesori = ListSortDirection.Ascending;
+            }
+
+            e.Column.SortDirection = trenutniSmerSortiranjaProfesori;
+            trenutnaStranicaProfesori = 1;
+            PrimeniSortiranjeIPaginacijuProfesori();
+        }
+
+        private void PredmetiDataGrid_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            e.Handled = true;
+
+            string novoPolje = e.Column.SortMemberPath;
+
+            if (trenutnoSortiranoPoPredmeti == novoPolje)
+            {
+                trenutniSmerSortiranjaPredmeti = (trenutniSmerSortiranjaPredmeti == ListSortDirection.Ascending)
+                    ? ListSortDirection.Descending
+                    : ListSortDirection.Ascending;
+            }
+            else
+            {
+                trenutnoSortiranoPoPredmeti = novoPolje;
+                trenutniSmerSortiranjaPredmeti = ListSortDirection.Ascending;
+            }
+
+            e.Column.SortDirection = trenutniSmerSortiranjaPredmeti;
+            trenutnaStranicaPredmeti = 1;
+            PrimeniSortiranjeIPaginacijuPredmeti();
         }
 
 
 
+        private void SledecaStrana_Click(object sender, RoutedEventArgs e)
+        {
+            int maxStrana = (int)Math.Ceiling((double)Studenti.Count / brojPoStrani);
+            if (trenutnaStranica < maxStrana)
+            {
+                trenutnaStranica++;
+                PrimeniSortiranjeIPaginaciju();
+            }
+        }
 
-        
+        private void PrethodnaStrana_Click(object sender, RoutedEventArgs e)
+        {
+            if (trenutnaStranica > 1)
+            {
+                trenutnaStranica--;
+                PrimeniSortiranjeIPaginaciju();
+            }
+        }
+
+
+        private void SledecaStranaProfesori_Click(object sender, RoutedEventArgs e)
+        {
+            int maxStrana = (int)Math.Ceiling((double)Profesori.Count / brojPoStraniProfesori);
+            if (trenutnaStranicaProfesori < maxStrana)
+            {
+                trenutnaStranicaProfesori++;
+                PrimeniSortiranjeIPaginacijuProfesori();
+            }
+        }
+
+        private void PrethodnaStranaProfesori_Click(object sender, RoutedEventArgs e)
+        {
+            if (trenutnaStranicaProfesori > 1)
+            {
+                trenutnaStranicaProfesori--;
+                PrimeniSortiranjeIPaginacijuProfesori();
+            }
+        }
+
+
+        private void SledecaStranaPredmeti_Click(object sender, RoutedEventArgs e)
+        {
+            int maxStrana = (int)Math.Ceiling((double)Predmeti.Count / brojPoStraniPredmeti);
+            if (trenutnaStranicaPredmeti < maxStrana)
+            {
+                trenutnaStranicaPredmeti++;
+                PrimeniSortiranjeIPaginacijuPredmeti();
+            }
+        }
+
+        private void PrethodnaStranaPredmeti_Click(object sender, RoutedEventArgs e)
+        {
+            if (trenutnaStranicaPredmeti > 1)
+            {
+                trenutnaStranicaPredmeti--;
+                PrimeniSortiranjeIPaginacijuPredmeti();
+            }
+        }
+
+
+
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (TabControl.SelectedItem is TabItem selectedTab)
@@ -545,9 +857,17 @@ namespace GUI
                     s.Prezime.ToLower().Contains(delovi[2]));
             }
 
-            StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
+            //StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
+
+            Studenti.Clear();
+            foreach (var student in rezultat)
+                Studenti.Add(student);
+
+            trenutnaStranica = 1;
+            PrimeniSortiranjeIPaginaciju();
+
         }
-        
+
         /*
         private void PretraziDugmeStudent()
         {
@@ -601,7 +921,7 @@ namespace GUI
             StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
         }
         */
-        
+
         public void PretraziDugmeProfesor()
         {
             string searchText = Pretraži.Text.Trim();

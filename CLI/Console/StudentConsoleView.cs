@@ -58,10 +58,12 @@ namespace CLI.Console
             }
         }
 
+        
         private void ShowAllStudents()
         {
             PrintStudents(_studentDao.GetAllStudent());
         }
+        
 
         private void PrintStudents(List<Student> students)
         {
@@ -197,5 +199,8 @@ namespace CLI.Console
 
             System.Console.WriteLine("Student uklonjen!");
         }
+
     }
+
+
 }
