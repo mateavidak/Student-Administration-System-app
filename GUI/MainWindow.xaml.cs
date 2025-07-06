@@ -76,7 +76,7 @@ namespace GUI
 
             // Postavi inicijalno vreme
             CurrentTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
-          //  CurrentTab = "Profesori"; // Pretpostavimo da je inicijalni tab "Profesori"
+            CurrentTab = "Profesori"; // Pretpostavimo da je inicijalni tab "Profesori"
         }
 
         private void Timer_Tick(object sender, EventArgs e)
