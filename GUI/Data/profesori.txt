@@ -1,4 +1,4 @@
-0|Raspopovi�|Dragoslava|1/4/84|8|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38168734572|dragoslava.raspopovic@uns.ac.rs|276681361|Docent|8|1
+0|Raspopovi�|Dragoslava|1/4/84|8|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38168734572|dragoslava.raspopovic@uns.ac.rs|276681361|Docent|8|0
 1|Prvanovi�|Stojko|14/2/84|21|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+38164533567|stojko.prvanovic@uns.ac.rs|403390402|Redovan|29|2
 2|Talovi�|Budimir|13/11/93|22|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+38163433336|budimir.talovic@uns.ac.rs|176283015|Redovan|25|2
 3|Batrovi�|Dobrica|31/5/77|26|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38163651140|dobrica.batrovic@uns.ac.rs|39606943|Docent|26|1

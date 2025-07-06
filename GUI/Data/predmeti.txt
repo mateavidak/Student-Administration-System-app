@@ -1,12 +1,12 @@
-0|E43|Tehnologije i alati u ma�inskom u�enju|Letnji|4|8|8
+0|E43|Tehnologije i alati u ma�inskom u�enju|Letnji|4|0|8
 1|E79|Napredni algoritmi i strukture podataka|Zimski|4|0|6
-2|E76|Testiranje softvera|Letnji|1|0|9
-3|E94|Specifikacija i modeliranje softvera|Letnji|3|3|4
+2|E76|Testiranje softvera|Letnji|1|5|9
+3|E94|Specifikacija i modeliranje softvera|Letnji|3|18|4
 4|E12|Uvod u informacione tehnologije u geomatici|Letnji|3|0|8
 5|E23|Tehnologije i sistemi eUprave|Zimski|1|1|4
-6|E60|Klijentske web tehnologije|Zimski|3|5|5
+6|E60|Klijentske web tehnologije|Zimski|3|8|5
 7|E75|Internet mre�e|Letnji|1|6|7
-8|E67|XML i veb servisi|Letnji|2|1|10
+8|E67|XML i veb servisi|Letnji|2|10|10
 9|E51|Metodologije razvoja softvera|Zimski|3|9|4
 10|E74|Uvod u informacione tehnologije u geomatici|Zimski|3|3|8
 11|E17|Poslovna informatika|Letnji|3|4|10
@@ -18,3 +18,4 @@
 17|E37|Objektno orijentisano programiranje 1|Zimski|2|8|7
 18|E5|Servisno orijentisane arhitekture|Letnji|2|6|7
 19|E62|Sistemi bazirani na znanju|Letnji|3|6|4
+20|E55|Modeliranje|Letnji|1||3

@@ -175,7 +175,7 @@ namespace GUI.DTO
                 if (columnName == "Sifra")
                 {
                     if (string.IsNullOrEmpty(Sifra))
-                        return "Ime predmeta je obavezno!";
+                        return "Sifra predmeta je obavezna!";
 
                     Match match2 = _Sifra.Match(Sifra);
                     if (!match2.Success)

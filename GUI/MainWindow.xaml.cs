@@ -505,7 +505,11 @@ namespace GUI
                 }
             }
         }
+
+        
         private void PretraziDugmeStudent()
+
+
         {
             string tekst = Pretraži.Text.Trim(); // TextBox za pretragu
             if (string.IsNullOrWhiteSpace(tekst))
@@ -541,15 +545,69 @@ namespace GUI
 
             StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
         }
+        
+        /*
+        private void PretraziDugmeStudent()
+        {
+            string tekst = Pretraži.Text.Trim();
 
+            if (string.IsNullOrWhiteSpace(tekst))
+            {
+                StudentiDataGrid.ItemsSource = Studenti;
+                return;
+            }
+
+            // Split po zarezu i/ili razmaku
+            string[] delovi = tekst
+                .Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => s.Trim().ToLower())
+                .ToArray();
+
+            IEnumerable<StudentDTO> rezultat;
+
+            if (delovi.Length == 1)
+            {
+                string prezime = delovi[0];
+                rezultat = Studenti.Where(s =>
+                    s.Prezime != null && s.Prezime.ToLower().Contains(prezime));
+            }
+            else if (delovi.Length == 2)
+            {
+                string prezime = delovi[0];
+                string ime = delovi[1];
+                rezultat = Studenti.Where(s =>
+                    s.Prezime != null && s.Prezime.ToLower().Contains(prezime) &&
+                    s.Ime != null && s.Ime.ToLower().Contains(ime));
+            }
+            else if (delovi.Length == 3)
+            {
+                string indeks = delovi[0];
+                string ime = delovi[1];
+                string prezime = delovi[2];
+                rezultat = Studenti.Where(s =>
+                    s.printIndex != null && s.printIndex.ToLower().Contains(indeks) &&
+                    s.Ime != null && s.Ime.ToLower().Contains(ime) &&
+                    s.Prezime != null && s.Prezime.ToLower().Contains(prezime));
+            }
+            else
+            {
+                MessageBox.Show("Upit može da sadrži najviše tri reči!");
+                StudentiDataGrid.ItemsSource = Studenti;
+                return;
+            }
+
+            StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
+        }
+        */
+        
         public void PretraziDugmeProfesor()
         {
             string searchText = Pretraži.Text.Trim();
 
-     
-            string[] searchWords = searchText.Split(',');
 
-         
+           
+            string[] searchWords = searchText.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim().ToLower()).Where(s => !string.IsNullOrWhiteSpace(s)).ToArray();
+
             if (searchWords.Length == 1)
             { 
                 try
@@ -568,6 +626,7 @@ namespace GUI
             }
             else if (searchWords.Length == 2)
             {
+                /*
                 try
                 {
                     var result = Profesori.Where(profesor => profesor.Prezime.Contains(searchWords[0]) && profesor.Ime.Contains(searchWords[1])).ToList();
@@ -578,6 +637,21 @@ namespace GUI
                 {
                     MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
+                */
+                
+                string rec1 = searchWords[0];
+                string rec2 = searchWords[1];
+
+                var rezultat = Profesori.Where(p =>
+                    (
+                        (!string.IsNullOrEmpty(p.Prezime) && p.Prezime.ToLower().Contains(rec1)) &&
+                        (!string.IsNullOrEmpty(p.Ime) && p.Ime.ToLower().Contains(rec2))
+                    )
+ 
+                ).ToList();
+
+                ProfesoriDataGrid.ItemsSource = rezultat;
+                
             }
 
             else
@@ -587,14 +661,64 @@ namespace GUI
             }
 
         }
+        
+        /*
+        private void PretraziDugmeProfesor()
+        {
+            string tekst = Pretraži.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(tekst))
+            {
+                ProfesoriDataGrid.ItemsSource = Profesori;
+                return;
+            }
+
+            // Split po zarezu i/ili razmaku
+            string[] delovi = tekst
+                .Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => s.Trim().ToLower())
+                .ToArray();
+
+            IEnumerable<ProfesorDTO> rezultat;
+
+            if (delovi.Length == 1)
+            {
+                string trazeniDeo = delovi[0];
+                rezultat = Profesori.Where(p =>
+                    (p.Prezime != null && p.Prezime.ToLower().Contains(trazeniDeo)) ||
+                    (p.Ime != null && p.Ime.ToLower().Contains(trazeniDeo)));
+            }
+            else if (delovi.Length == 2)
+            {
+                string deo1 = delovi[0];
+                string deo2 = delovi[1];
+
+                // Tražimo da oba dela postoje, bilo koji u imenu ili prezimenu, ali oba moraju biti negde
+                rezultat = Profesori.Where(p =>
+                    ((p.Prezime != null && p.Prezime.ToLower().Contains(deo1)) ||
+                     (p.Ime != null && p.Ime.ToLower().Contains(deo1))) &&
+                    ((p.Prezime != null && p.Prezime.ToLower().Contains(deo2)) ||
+                     (p.Ime != null && p.Ime.ToLower().Contains(deo2)))
+                );
+            }
+            else
+            {
+                MessageBox.Show("Upit može da sadrži najviše dve reči!");
+                ProfesoriDataGrid.ItemsSource = Profesori;
+                return;
+            }
+
+            ProfesoriDataGrid.ItemsSource = new ObservableCollection<ProfesorDTO>(rezultat);
+        }
+        */
 
         public void PretraziDugmePredmet() 
         {
             string searchText = Pretraži.Text.Trim();
 
-            string[] searchWords = searchText.Split(',');
+            string[] searchWords = searchText.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim().ToLower()).Where(s => !string.IsNullOrWhiteSpace(s)).ToArray();
 
-       
+
             if (searchWords.Length == 1)
             {
                
@@ -613,6 +737,7 @@ namespace GUI
             }
             else if (searchWords.Length == 2)
             {
+                /*
                 try
                 {
                     var result = Predmeti.Where(predmet => predmet.Sifra.ToString().Contains(searchWords[0]) && predmet.Naziv.Contains(searchWords[1])).ToList();
@@ -622,7 +747,20 @@ namespace GUI
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                }*/
+
+                string rec1 = searchWords[0];
+                string rec2 = searchWords[1];
+
+                var rezultat = Predmeti.Where(p =>
+                    (
+                        (!string.IsNullOrEmpty(p.Sifra) && p.Sifra.ToLower().Contains(rec1)) &&
+                        (!string.IsNullOrEmpty(p.Naziv) && p.Naziv.ToLower().Contains(rec2))
+                    )
+
+                ).ToList();
+
+                PredmetiDataGrid.ItemsSource = rezultat;
             }
 
             else

@@ -119,11 +119,14 @@ namespace GUI.View
             MessageBoxResult result = MessageBox.Show("Da li ste sigurni da zelite da uklonite profesora sa predmeta", "Brisanje profesora sa predmeta", MessageBoxButton.YesNo);
             if (result == MessageBoxResult.Yes)
             {
-                Predmet.Profesor = null;
+                //Predmet.Profesor = null;
+                Predmet.Profesor.PredmetiPredaje.RemoveAll(p => p.PredmetId == Predmet.PredmetId);
+                Predmet.Profesor = new Profesor();
                 predmetController.Update(Predmet.ToPredmet());
                 ProfaString.Text = "";
                 ObrisiDugme.IsEnabled = false;
                 DodajDugme.IsEnabled = true;
+     
             }
         }
 

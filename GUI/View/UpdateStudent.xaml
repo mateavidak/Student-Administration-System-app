@@ -192,7 +192,7 @@
                             
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
                         <Button Content="Dodaj" Width="80" Margin="5" Click="DodajNepolozeniPredmet_Click" Background="Blue" Foreground="White"/>
-                        <Button Content="Obriši" Width="80" Margin="5" Click="ObrisiNepolozeniPredmet_Click" Background="Blue" Foreground="White"/>
+                        <Button Content="Ukloni" Width="80" Margin="5" Click="UkloniNepolozeniPredmet_Click" Background="Blue" Foreground="White"/>
                         <Button Content="Polaganje" Width="80" Margin="5" Click="PolaganjeNepolozenogPredmeta_Click" Background="Blue" Foreground="White"/>
                     </StackPanel>
 
