@@ -6,7 +6,7 @@
 5|E23|Tehnologije i sistemi eUprave|Zimski|1|1|4
 6|E60|Klijentske web tehnologije|Zimski|3|5|5
 7|E75|Internet mre�e|Letnji|1|6|7
-8|E67|XML i veb servisi|Letnji|2|1|10
+8|E67|XML i veb servisi|Letnji|2||10
 9|E51|Metodologije razvoja softvera|Zimski|3|9|4
 10|E74|Uvod u informacione tehnologije u geomatici|Zimski|3|3|8
 11|E17|Poslovna informatika|Letnji|3|4|10
