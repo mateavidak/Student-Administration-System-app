@@ -36,6 +36,8 @@ namespace GUI
     {
         private string _currentTime;
         private DispatcherTimer _timer;
+        public MainViewModel ViewModel { get; set; }
+
 
         public string CurrentTime
         {
@@ -74,7 +76,7 @@ namespace GUI
 
             // Postavi inicijalno vreme
             CurrentTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
-            CurrentTab = "Profesori"; // Pretpostavimo da je inicijalni tab "Profesori"
+          //  CurrentTab = "Profesori"; // Pretpostavimo da je inicijalni tab "Profesori"
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -143,7 +145,7 @@ namespace GUI
             OceneNaIspituController = new OceneNaIspituController();
 
             ViewModel = new MainViewModel();
-            DataContext = ViewModel;
+           // DataContext = ViewModel;
 
             StudentController.Subscribe(this);
             ProfesorController.Subscribe(this);

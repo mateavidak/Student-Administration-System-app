@@ -189,16 +189,16 @@
 
 
 
-        <StatusBar Grid.Row="2" Height="25" Grid.ColumnSpan="2" Margin="0,461,0,0" Grid.RowSpan="2">
+        <StatusBar Grid.Row="3" Height="25"  Grid.RowSpan="2">
 
             <StatusBarItem HorizontalAlignment="Left" Margin="0">
                 <TextBlock Text="Studentska služba" HorizontalAlignment="Left" Padding="7,0,0,0" />
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Left">
-                <TextBlock Text="{Binding CurrentTab}" />
+                <TextBlock Text="{Binding ViewModel.CurrentTab}" />
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Right">
-                <TextBlock Text="{Binding CurrentTime}" />
+                <TextBlock Text="{Binding ViewModel.CurrentTime}" />
             </StatusBarItem>
         </StatusBar>
     </Grid>
