@@ -358,22 +358,28 @@ namespace GUI.View
             UcitajNepolozenePredmete();
         }
 
-        private void ObrisiNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
+        private void UkloniNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
         {
             if (DataGridNepolozeni.SelectedItem is PredmetDTO selected)
             {
-                // Pronađi zapis u StudentPredmetController za tog studenta i predmet
-                var zapis = studentpredmetController
+
+                var rezultat = MessageBox.Show("Da li ste sigurni da želite da uklonite predmet?", "Uklanjanje predmeta", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                if (rezultat == MessageBoxResult.Yes)
+                {
+                    // Pronađi zapis u StudentPredmetController za tog studenta i predmet
+                    var zapis = studentpredmetController
                     .DobaviPredmetepoStudentu(Student.Id)
                     .FirstOrDefault(sp => sp.IdPredmeta == selected.PredmetId);
 
-                if (zapis != null)
-                {
-                    studentpredmetController.Delete(zapis.Id);
-                }
+                    if (zapis != null)
+                    {
+                        studentpredmetController.Delete(zapis.Id);
+                    }
 
-                // Ukloni iz ObservableCollection da osveži prikaz
-                NepolozeniPredmeti.Remove(selected);
+                    // Ukloni iz ObservableCollection da osveži prikaz
+                    NepolozeniPredmeti.Remove(selected);
+                }
             }
             else
             {

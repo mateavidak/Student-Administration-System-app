@@ -112,7 +112,7 @@
                    VerticalAlignment="Top" />
 
 
-                    <Button Name="PretražiDugme" Click="PretraziDugme_Click">
+                    <Button Name="PretražiDugme" Click="PretraziDugme_Click" Margin="5,0,0,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="Images/search.png" Width="25" Height="25" />
                         </StackPanel>
