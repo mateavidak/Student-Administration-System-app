@@ -610,7 +610,7 @@ namespace GUI
             {
                 if (SelectedProfesor != null)
                 {
-                    UpdateProfesor updateProfesor = new UpdateProfesor(ProfesorController, SelectedProfesor, AdresaController);
+                    UpdateProfesor updateProfesor = new UpdateProfesor(ProfesorController, SelectedProfesor, AdresaController, PredmetController);
                     updateProfesor.ShowDialog();
                     Update();
                 }

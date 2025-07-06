@@ -54,14 +54,14 @@ namespace GUI.View
         public ProfesorDTO Profesor { get; set; }
         private ProfesorController profesorController;
         private AdresaController adresaController;
-
+        private PredmetController predmetController;
         public List<string> Zvanje { get; set; } = new List<string> { "Redovan", "Vanredan", "Docent", "Asistent" };
         private List<PredmetDTO> predmetiProfesora;
 
 
 
 
-        public UpdateProfesor(ProfesorController profesorcontroller, ProfesorDTO selectedProfesor, AdresaController adresaController)
+        public UpdateProfesor(ProfesorController profesorcontroller, ProfesorDTO selectedProfesor, AdresaController adresaController, PredmetController predmetController)
         {
             InitializeComponent();
             DataContext = this;
@@ -89,6 +89,7 @@ namespace GUI.View
             DataContext = this;
             this.ProfesorController = profesorcontroller;
             this.AdresaController = adresaController;
+            this.predmetController = predmetController;
             UcitajPredmete();
     
 
@@ -180,7 +181,7 @@ namespace GUI.View
                 foreach (var predmet in selektovani)
                 {
                     predmet.Profesor = null;
-                    new PredmetController().Update(predmet.ToPredmet());
+                    predmetController.Update(predmet.ToPredmet());
                 }
                 UcitajPredmete();
             }
