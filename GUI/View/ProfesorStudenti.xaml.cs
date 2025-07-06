@@ -52,7 +52,9 @@ namespace GUI.View
             Studenti.Clear();
 
             var sviPredmeti = predmetController.DobaviSvePredmete();
-            var predmetiProfesora = sviPredmeti.Where(p => p.Profesor.ProfId == selectedProfesor.ProfId).ToList();
+            var predmetiProfesora = sviPredmeti
+                .Where(p => p.Profesor != null && p.Profesor.ProfId == selectedProfesor.ProfId)
+                .ToList();
 
             var sviStudentPredmeti = studentPredmetController.DobaviSveStudentPredmete();
             var sviStudenti = studentController.GetAllStudent();

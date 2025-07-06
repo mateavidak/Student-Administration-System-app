@@ -1,4 +1,4 @@
-0|E43|Tehnologije i alati u ma�inskom u�enju|Letnji|4|9|8
+0|E43|Tehnologije i alati u ma�inskom u�enju|Letnji|4|8|8
 1|E79|Napredni algoritmi i strukture podataka|Zimski|4|0|6
 2|E76|Testiranje softvera|Letnji|1|0|9
 3|E94|Specifikacija i modeliranje softvera|Letnji|3|3|4
