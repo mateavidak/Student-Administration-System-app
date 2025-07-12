@@ -22,7 +22,7 @@ namespace GUI.Properties {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class Resources {
+    internal class Resources {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace GUI.Properties {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Resources.ResourceManager ResourceManager {
+        internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("GUI.Properties.Resources", typeof(Resources).Assembly);
@@ -51,7 +51,7 @@ namespace GUI.Properties {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Globalization.CultureInfo Culture {
+        internal static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -61,63 +61,324 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O nama.
+        /// </summary>
+        internal static string About {
+            get {
+                return ResourceManager.GetString("About", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj.
+        /// </summary>
+        internal static string Add {
+            get {
+                return ResourceManager.GetString("Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj profesora.
+        /// </summary>
+        internal static string Add_Professor {
+            get {
+                return ResourceManager.GetString("Add Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj studenta.
+        /// </summary>
+        internal static string Add_Student {
+            get {
+                return ResourceManager.GetString("Add Student", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj predmet.
+        /// </summary>
+        internal static string Add_Subject {
+            get {
+                return ResourceManager.GetString("Add Subject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adresa.
+        /// </summary>
+        internal static string Address {
+            get {
+                return ResourceManager.GetString("Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodavanje predmeta profesoru.
+        /// </summary>
+        internal static string AddSubjectToProfessor {
+            get {
+                return ResourceManager.GetString("AddSubjectToProfessor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodavanje predmeta studentu.
+        /// </summary>
+        internal static string AddSubjectToStudent {
+            get {
+                return ResourceManager.GetString("AddSubjectToStudent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Postavi za šefa katedre.
+        /// </summary>
+        internal static string Assign_as_Head_of_Department {
+            get {
+                return ResourceManager.GetString("Assign as Head of Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prosječna ocjena.
+        /// </summary>
+        internal static string Average_Grade {
+            get {
+                return ResourceManager.GetString("Average Grade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poništi.
+        /// </summary>
+        internal static string Cancel {
+            get {
+                return ResourceManager.GetString("Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izaberi drugi predmet.
+        /// </summary>
+        internal static string Choose_Another_Subject {
+            get {
+                return ResourceManager.GetString("Choose Another Subject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Izaberi profesora.
+        /// </summary>
+        internal static string Choose_Professor {
+            get {
+                return ResourceManager.GetString("Choose Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grad.
+        /// </summary>
+        internal static string City {
+            get {
+                return ResourceManager.GetString("City", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Zatvori.
         /// </summary>
-        public static string Close {
+        internal static string Close {
             get {
                 return ResourceManager.GetString("Close", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Potvrdi.
+        /// </summary>
+        internal static string Confirm {
+            get {
+                return ResourceManager.GetString("Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uslov za predmet.
+        /// </summary>
+        internal static string Course_Prerequisite {
+            get {
+                return ResourceManager.GetString("Course Prerequisite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trenutna godina studija.
+        /// </summary>
+        internal static string Current_Year_of_Study {
+            get {
+                return ResourceManager.GetString("Current Year of Study", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum rodjenja.
+        /// </summary>
+        internal static string Date_of_Birth {
+            get {
+                return ResourceManager.GetString("Date of Birth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Obrisi.
         /// </summary>
-        public static string Delete {
+        internal static string Delete {
             get {
                 return ResourceManager.GetString("Delete", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Katedra.
+        /// </summary>
+        internal static string Department {
+            get {
+                return ResourceManager.GetString("Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID katedre.
+        /// </summary>
+        internal static string Department_ID {
+            get {
+                return ResourceManager.GetString("Department ID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime katedre.
+        /// </summary>
+        internal static string Department_Name {
+            get {
+                return ResourceManager.GetString("Department Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profesori na katedri.
+        /// </summary>
+        internal static string Department_Professors {
+            get {
+                return ResourceManager.GetString("Department Professors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Katedre.
+        /// </summary>
+        internal static string Departments {
+            get {
+                return ResourceManager.GetString("Departments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Uredi.
         /// </summary>
-        public static string Edit {
+        internal static string Edit {
             get {
                 return ResourceManager.GetString("Edit", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Email.
+        /// </summary>
+        internal static string Email {
+            get {
+                return ResourceManager.GetString("Email", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Engleski.
         /// </summary>
-        public static string English {
+        internal static string English {
             get {
                 return ResourceManager.GetString("English", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Broj upisa.
+        /// </summary>
+        internal static string Enrollment_Number {
+            get {
+                return ResourceManager.GetString("Enrollment Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godina upisa.
+        /// </summary>
+        internal static string Enrollment_Year {
+            get {
+                return ResourceManager.GetString("Enrollment Year", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Espb.
+        /// </summary>
+        internal static string Espb {
+            get {
+                return ResourceManager.GetString("Espb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fajl.
         /// </summary>
-        public static string File {
+        internal static string File {
             get {
                 return ResourceManager.GetString("File", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ime.
+        ///   Looks up a localized string similar to Prvi predmet.
         /// </summary>
-        public static string FirstName {
+        internal static string First_Subject {
             get {
-                return ResourceManager.GetString("FirstName", resourceCulture);
+                return ResourceManager.GetString("First Subject", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Broj licne karte.
+        ///   Looks up a localized string similar to Šef katedre.
         /// </summary>
-        public static string IdCard {
+        internal static string Head_of_Department {
+            get {
+                return ResourceManager.GetString("Head of Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pomoć.
+        /// </summary>
+        internal static string Help {
+            get {
+                return ResourceManager.GetString("Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj lične karte.
+        /// </summary>
+        internal static string IdCard {
             get {
                 return ResourceManager.GetString("IdCard", resourceCulture);
             }
@@ -126,72 +387,387 @@ namespace GUI.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Indeks.
         /// </summary>
-        public static string Index {
+        internal static string Index {
             get {
                 return ResourceManager.GetString("Index", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Prezime.
+        ///   Looks up a localized string similar to Informacije.
         /// </summary>
-        public static string LastName {
+        internal static string Information {
             get {
-                return ResourceManager.GetString("LastName", resourceCulture);
+                return ResourceManager.GetString("Information", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Lokalizacija.
         /// </summary>
-        public static string Localization {
+        internal static string Localization {
             get {
                 return ResourceManager.GetString("Localization", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Oznaka smera.
+        /// </summary>
+        internal static string Major_Code {
+            get {
+                return ResourceManager.GetString("Major Code", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ime.
+        /// </summary>
+        internal static string Name {
+            get {
+                return ResourceManager.GetString("Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Novi.
         /// </summary>
-        public static string New {
+        internal static string New {
             get {
                 return ResourceManager.GetString("New", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sledeća.
+        /// </summary>
+        internal static string Next {
+            get {
+                return ResourceManager.GetString("Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Broj.
+        /// </summary>
+        internal static string Number {
+            get {
+                return ResourceManager.GetString("Number", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Otvori.
+        /// </summary>
+        internal static string Open {
+            get {
+                return ResourceManager.GetString("Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Položili prvi predmet.
+        /// </summary>
+        internal static string Passed_the_First_Course {
+            get {
+                return ResourceManager.GetString("Passed the First Course", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Položili drugi predmet.
+        /// </summary>
+        internal static string Passed_the_Second_Course {
+            get {
+                return ResourceManager.GetString("Passed the Second Course", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prethodna.
+        /// </summary>
+        internal static string Previous {
+            get {
+                return ResourceManager.GetString("Previous", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Predmetni profesor.
+        /// </summary>
+        internal static string Professor {
+            get {
+                return ResourceManager.GetString("Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profesor (ime).
+        /// </summary>
+        internal static string Professor__Name_ {
+            get {
+                return ResourceManager.GetString("Professor (Name)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profesor (prezime).
+        /// </summary>
+        internal static string Professor__Surname_ {
+            get {
+                return ResourceManager.GetString("Professor (Surname)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Profesori.
         /// </summary>
-        public static string Professors {
+        internal static string Professors {
             get {
                 return ResourceManager.GetString("Professors", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Profesori i predmeti studenta.
+        /// </summary>
+        internal static string Professors_and_Subjects_of_the_Student {
+            get {
+                return ResourceManager.GetString("Professors and Subjects of the Student", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ukloni profesora.
+        /// </summary>
+        internal static string Remove_Professor {
+            get {
+                return ResourceManager.GetString("Remove Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sačuvaj.
+        /// </summary>
+        internal static string Save {
+            get {
+                return ResourceManager.GetString("Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drugi predmet.
+        /// </summary>
+        internal static string Second_Subject {
+            get {
+                return ResourceManager.GetString("Second Subject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Semestar.
+        /// </summary>
+        internal static string Semester {
+            get {
+                return ResourceManager.GetString("Semester", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Srpski.
         /// </summary>
-        public static string Serbian {
+        internal static string Serbian {
             get {
                 return ResourceManager.GetString("Serbian", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Prikaži profesore.
+        /// </summary>
+        internal static string Show_Professors {
+            get {
+                return ResourceManager.GetString("Show Professors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prikaži predmete.
+        /// </summary>
+        internal static string Show_Subjects {
+            get {
+                return ResourceManager.GetString("Show Subjects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Država.
+        /// </summary>
+        internal static string State {
+            get {
+                return ResourceManager.GetString("State", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        internal static string Status {
+            get {
+                return ResourceManager.GetString("Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lokalizacija primjer.
         /// </summary>
-        public static string StatusBarString {
+        internal static string StatusBarString {
             get {
                 return ResourceManager.GetString("StatusBarString", resourceCulture);
             }
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ulica.
+        /// </summary>
+        internal static string Street {
+            get {
+                return ResourceManager.GetString("Street", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Studentska Služba.
+        /// </summary>
+        internal static string Student_Service {
+            get {
+                return ResourceManager.GetString("Student Service", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Studenti.
         /// </summary>
-        public static string Students {
+        internal static string Students {
             get {
                 return ResourceManager.GetString("Students", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Studenti koji slušaju oba predmeta.
+        /// </summary>
+        internal static string Students_Attending_Both_Courses {
+            get {
+                return ResourceManager.GetString("Students Attending Both Courses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Studenti profesora.
+        /// </summary>
+        internal static string Students_for_Professor {
+            get {
+                return ResourceManager.GetString("Students for Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Šifra predmeta.
+        /// </summary>
+        internal static string Subject_Code {
+            get {
+                return ResourceManager.GetString("Subject Code", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naziv predmeta.
+        /// </summary>
+        internal static string Subject_Name {
+            get {
+                return ResourceManager.GetString("Subject Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Predmeti.
+        /// </summary>
+        internal static string Subjects {
+            get {
+                return ResourceManager.GetString("Subjects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Predmeti po katedri.
+        /// </summary>
+        internal static string Subjects_by_Department {
+            get {
+                return ResourceManager.GetString("Subjects by Department", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prezime.
+        /// </summary>
+        internal static string Surname {
+            get {
+                return ResourceManager.GetString("Surname", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon.
+        /// </summary>
+        internal static string Telephone {
+            get {
+                return ResourceManager.GetString("Telephone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zvanje.
+        /// </summary>
+        internal static string Title {
+            get {
+                return ResourceManager.GetString("Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ažuriraj.
+        /// </summary>
+        internal static string Update {
+            get {
+                return ResourceManager.GetString("Update", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ažuriraj predmet.
+        /// </summary>
+        internal static string Update_Subject {
+            get {
+                return ResourceManager.GetString("Update Subject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godina izvođenja.
+        /// </summary>
+        internal static string Year_of_Study {
+            get {
+                return ResourceManager.GetString("Year of Study", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Godine staža.
+        /// </summary>
+        internal static string Years_of_Experience {
+            get {
+                return ResourceManager.GetString("Years of Experience", resourceCulture);
             }
         }
     }

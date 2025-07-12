@@ -37,10 +37,10 @@
                     <MenuItem.Icon>
                         <Image Source=" Images/open.png" Width="16" Height="16" />
                     </MenuItem.Icon>
-                    <MenuItem Header="Student" Click="Studenti_Open"></MenuItem>
-                    <MenuItem Header="Profesor" Click="Profesori_Open"></MenuItem>
-                    <MenuItem Header="Predmet" Click="Predmeti_Open"></MenuItem>
-                    <MenuItem Header="Katedre" Click="Katedre_Open"></MenuItem>
+                    <MenuItem Header="{ns:Loc Students}" Click="Studenti_Open"></MenuItem>
+                    <MenuItem Header="{ns:Loc Professors}" Click="Profesori_Open"></MenuItem>
+                    <MenuItem Header="{ns:Loc Subjects}" Click="Predmeti_Open"></MenuItem>
+                    <MenuItem Header="{ns:Loc Departments}" Click="Katedre_Open"></MenuItem>
                 </MenuItem>
                 <MenuItem Header="{ns:Loc Close}" Click="Close_Click" InputGestureText="Ctrl + W">
                     <MenuItem.Icon>
@@ -188,7 +188,7 @@
                 <TextBlock Text="{ns:Loc Student Service}" HorizontalAlignment="Left" Padding="7,0,0,0" />
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Left">
-                <TextBlock Text="{Binding ViewModel.CurrentTab}" />
+                <TextBlock x:Name="CurrentTabTextBlock" Text="|   Trenutni tab -> Profesori" />
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock Text="{Binding ViewModel.CurrentTime}" />
