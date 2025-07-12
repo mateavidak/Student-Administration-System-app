@@ -216,4 +216,13 @@
   <data name="Student Service" xml:space="preserve">
     <value>Student Service</value>
   </data>
+  <data name="Departments" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="CurrentTabPrefix" xml:space="preserve">
+    <value> "|   Current Tab -&gt; "</value>
+  </data>
+  <data name="SelectStudentMB" xml:space="preserve">
+    <value>Please select a student</value>
+  </data>
 </root>

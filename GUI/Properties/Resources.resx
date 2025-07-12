@@ -216,4 +216,13 @@
   <data name="Student Service" xml:space="preserve">
     <value>Studentska Služba</value>
   </data>
+  <data name="Departments" xml:space="preserve">
+    <value>Katedre</value>
+  </data>
+  <data name="CurrentTabPrefix" xml:space="preserve">
+    <value> "|   Trenutni tab -&gt; "</value>
+  </data>
+  <data name="SelectStudentMB" xml:space="preserve">
+    <value>Molim vas izaberite studenta!</value>
+  </data>
 </root>

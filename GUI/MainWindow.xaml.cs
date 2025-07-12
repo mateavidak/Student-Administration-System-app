@@ -26,6 +26,10 @@ using System.Net;
 using System.Diagnostics.Contracts;
 using System.DirectoryServices;
 using System.Diagnostics;
+using GUI.Localization;
+using GUI.Properties;
+using System.Threading;
+using System.Globalization;
 
 
 
@@ -38,7 +42,7 @@ namespace GUI
         private DispatcherTimer _timer;
         public MainViewModel ViewModel { get; set; }
 
-       
+
         public string CurrentTime
         {
             get => _currentTime;
@@ -58,8 +62,14 @@ namespace GUI
             {
                 if (_currentTab != value)
                 {
-                    _currentTab = $"|   Trenutni tab -> {value}";
-                    OnPropertyChanged();
+                    var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName ?? "en";
+
+                    if (lang == "sr")
+                        _currentTab = $"|   Trenutni tab -> {value}";
+                    else
+                        _currentTab = $"|   Current tab -> {value}";
+
+                    OnPropertyChanged(nameof(CurrentTab));
                 }
             }
         }
@@ -76,7 +86,7 @@ namespace GUI
 
            
             CurrentTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
-            CurrentTab = "Profesori"; 
+            CurrentTab = "Professors"; 
 
 
         }
@@ -95,6 +105,7 @@ namespace GUI
     }
     public partial class MainWindow : Window, IObserver, INotifyPropertyChanged
     {
+
         private App app;
         private const string SRB = "sr-RS";
         private const string ENG = "en-US";
@@ -223,7 +234,10 @@ namespace GUI
             FilteredProfesori = Profesori.ToList();
             FilteredPredmeti = Predmeti.ToList();
 
-
+            if (TabControl.SelectedItem is TabItem selectedTab)
+            {
+                UpdateCurrentTabText(selectedTab);
+            }
 
         }
 
@@ -563,31 +577,45 @@ namespace GUI
         }
 
 
-
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (TabControl.SelectedItem is TabItem selectedTab)
             {
-                ViewModel.CurrentTab = selectedTab.Header.ToString();
+                UpdateCurrentTabText(selectedTab);
             }
         }
-       
+
+        private void UpdateCurrentTabText(TabItem selectedTab)
+        {
+
+            string prefix;
+
+
+            if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                prefix = "Trenutni tab ->";
+            else
+                prefix = "Current tab ->";
+
+
+            CurrentTabTextBlock.Text = $"|   {prefix} {selectedTab.Header.ToString()}";
+        }
+
         private void Add_Click(object sender, RoutedEventArgs e) 
         {
             if (TabControl.SelectedItem is TabItem selectedTab)
             {
                
-                if (selectedTab.Header.ToString() == "Studenti")
+                if (selectedTab.Header.ToString() == "Studenti" || selectedTab.Header.ToString() == "Students")
                 {
                     AddStudent addStudentWindow = new AddStudent(StudentController,IndeksController,AdresaController);
                     addStudentWindow.ShowDialog();
                 }
-                else if (selectedTab.Header.ToString() == "Profesori")
+                else if (selectedTab.Header.ToString() == "Profesori" || selectedTab.Header.ToString() == "Professors")
                 {
                     AddProfesor addProfesorWindow = new AddProfesor(ProfesorController, AdresaController);
                     addProfesorWindow.ShowDialog();   
                 }
-                else if (selectedTab.Header.ToString() == "Predmeti")
+                else if (selectedTab.Header.ToString() == "Predmeti" || selectedTab.Header.ToString() == "Subjects")
                 {
                     AddPredmet addPredmetWindow = new AddPredmet(PredmetController);
                     addPredmetWindow.ShowDialog();    
@@ -619,21 +647,21 @@ namespace GUI
         {
             TabControl.SelectedItem = TabControl.Items
          .Cast<TabItem>()
-         .FirstOrDefault(tab => tab.Header.ToString() == "Studenti");
+         .FirstOrDefault(tab =>( tab.Header.ToString() == "Studenti" || tab.Header.ToString() == "Students" ));
         }
 
         private void Profesori_Open(object sender, RoutedEventArgs e)
         {
             TabControl.SelectedItem = TabControl.Items
          .Cast<TabItem>()
-         .FirstOrDefault(tab => tab.Header.ToString() == "Profesori");
+         .FirstOrDefault(tab =>( tab.Header.ToString() == "Profesori"|| tab.Header.ToString() == "Professors" ));
         }
 
         private void Predmeti_Open(object sender, RoutedEventArgs e)
         {
             TabControl.SelectedItem = TabControl.Items
         .Cast<TabItem>()
-        .FirstOrDefault(tab => tab.Header.ToString() == "Predmeti");
+        .FirstOrDefault(tab => (tab.Header.ToString() == "Predmeti" || tab.Header.ToString() == "Subjects" ));
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
@@ -641,8 +669,7 @@ namespace GUI
             Close();
         }
 
-
-        private void Update_Click(object sender, RoutedEventArgs e) 
+        private void Update_Click(object sender, RoutedEventArgs e)
         {
             if (TabControl.SelectedIndex == 0)
             {
@@ -654,40 +681,46 @@ namespace GUI
                 }
                 else
                 {
-                    MessageBox.Show("Izaberite profesora kojeg cete da azurirate!");
+                    if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                        MessageBox.Show("Izaberite profesora kojeg ćete da ažurirate!");
+                    else
+                        MessageBox.Show("Please select a professor to update!");
                 }
             }
             else if (TabControl.SelectedIndex == 1)
             {
                 if (SelectedPredmet != null)
                 {
-
-                    UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet,PredmetController,ProfesorController);
+                    UpdatePredmet updatePredmet = new UpdatePredmet(SelectedPredmet, PredmetController, ProfesorController);
                     updatePredmet.ShowDialog();
                     Update();
                 }
                 else
                 {
-                    MessageBox.Show("Izaberite predmet kojeg cete da azurirate!");
+                    if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                        MessageBox.Show("Izaberite predmet kojeg ćete da ažurirate!");
+                    else
+                        MessageBox.Show("Please select a subject to update!");
                 }
             }
             else if (TabControl.SelectedIndex == 2)
             {
                 if (SelectedStudent != null)
                 {
-
                     UpdateStudent updateStudent = new UpdateStudent(StudentController, SelectedStudent, AdresaController, IndeksController);
                     updateStudent.ShowDialog();
                     Update();
-
                 }
                 else
                 {
-                    MessageBox.Show("Izaberite studenta koji cete da azurirate!");
+                    if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                        MessageBox.Show("Izaberite studenta kog želite da ažurirate!");
+                    else
+                        MessageBox.Show("Please select a student to update!");
                 }
             }
-            
         }
+
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
@@ -695,106 +728,80 @@ namespace GUI
             about.ShowDialog();
         }
         private void Delete_Click(object sender, RoutedEventArgs e)
-
         {
-
             if (TabControl.SelectedItem is TabItem selectedTab)
             {
+                string lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName ?? "en";
 
-               if (selectedTab.Header.ToString() == "Profesori")
+                if (selectedTab.Header.ToString() == "Profesori" || selectedTab.Header.ToString() == "Professors")
                 {
                     if (SelectedProfesor == null)
                     {
-
-                            MessageBox.Show("Izaberite profesora kojeg cete da obrisete!");
-                   
+                        MessageBox.Show(
+                            lang == "sr" ? "Izaberite profesora kojeg ćete da obrišete!" :
+                                           "Please select a professor to delete!");
                     }
                     else
                     {
-                        string message = "";
-                        string title = "";
-                        message = "Da li ste sigurni da zelite da obrisete profesora?";
-                        title = "Brisanje profesora";
+                        string message = lang == "sr" ? "Da li ste sigurni da želite da obrišete profesora?" :
+                                                       "Are you sure you want to delete the professor?";
+                        string title = lang == "sr" ? "Brisanje profesora" : "Delete Professor";
 
-                        MessageBoxResult result =
-                         MessageBox.Show(message, title,
-               MessageBoxButton.OKCancel);
+                        MessageBoxResult result = MessageBox.Show(message, title, MessageBoxButton.OKCancel);
 
                         if (result == MessageBoxResult.OK)
                         {
-
                             ProfesorController.Delete(SelectedProfesor.ProfId);
                         }
-
-                        else
-                        { }
-
                     }
                 }
-                else if (selectedTab.Header.ToString() == "Studenti")
+                else if (selectedTab.Header.ToString() == "Studenti" || selectedTab.Header.ToString() == "Students")
                 {
                     if (SelectedStudent == null)
                     {
-                       
-                            MessageBox.Show("Izaberite studenta kojeg cete da obrisete!");
-                        
+                        MessageBox.Show(
+                            lang == "sr" ? "Izaberite studenta kojeg ćete da obrišete!" :
+                                           "Please select a student to delete!");
                     }
-
                     else
                     {
-                        string message = "";
-                        string title = "";
-                        
-                            message = "Da li ste sigurni da zelite da obrisete studenta?";
-                            title = "Brisanje studenta";
-                    
-                        MessageBoxResult result =
-                             MessageBox.Show(message, title,
-                   MessageBoxButton.OKCancel);
+                        string message = lang == "sr" ? "Da li ste sigurni da želite da obrišete studenta?" :
+                                                       "Are you sure you want to delete the student?";
+                        string title = lang == "sr" ? "Brisanje studenta" : "Delete Student";
+
+                        MessageBoxResult result = MessageBox.Show(message, title, MessageBoxButton.OKCancel);
 
                         if (result == MessageBoxResult.OK)
                         {
                             StudentController.Delete(SelectedStudent.Id);
                         }
-
                     }
                 }
-
-                else if (selectedTab.Header.ToString() == "Predmeti")
-
+                else if (selectedTab.Header.ToString() == "Predmeti" || selectedTab.Header.ToString() == "Subjects")
+                {
+                    if (SelectedPredmet == null)
                     {
-                        if (SelectedPredmet == null)
-                    {
-                      
-                            MessageBox.Show("Izaberite predmet koji cete da obrisete!");
-                       
+                        MessageBox.Show(
+                            lang == "sr" ? "Izaberite predmet koji ćete da obrišete!" :
+                                           "Please select a subject to delete!");
                     }
                     else
                     {
-                        string message = "";
-                        string title = "";
-                       
-                            message = "Da li ste sigurni da zelite da obrisete predmet?";
-                            title = "Brisanje predmeta";
-                      
+                        string message = lang == "sr" ? "Da li ste sigurni da želite da obrišete predmet?" :
+                                                       "Are you sure you want to delete the subject?";
+                        string title = lang == "sr" ? "Brisanje predmeta" : "Delete Subject";
 
-                        MessageBoxResult result =
-                         MessageBox.Show(message, title,
-               MessageBoxButton.OKCancel);
+                        MessageBoxResult result = MessageBox.Show(message, title, MessageBoxButton.OKCancel);
 
                         if (result == MessageBoxResult.OK)
                         {
                             PredmetController.Delete(SelectedPredmet.PredmetId);
                         }
-
-                        else
-                        { }
                     }
                 }
             }
         }
 
-       
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
@@ -906,8 +913,12 @@ namespace GUI
              }
              else
              {
-                 MessageBox.Show("Upit može da sadrži najviše tri reči!");
-                 StudentiDataGrid.ItemsSource = Studenti;
+                string lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName ?? "en";
+
+                string message = lang == "sr"
+                    ? "Upit može da sadrži najviše tri reči!"
+                    : "The query can contain at most three words!";
+                StudentiDataGrid.ItemsSource = Studenti;
                  return;
              }
 
@@ -961,7 +972,11 @@ namespace GUI
             }
             else
             {
-                MessageBox.Show("Upit može da sadrži najviše dve reči!");
+                string lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName ?? "en";
+
+                string message = lang == "sr"
+                    ? "Upit može da sadrži najviše dve reči!"
+                    : "The query can contain at most two words!";
                 ProfesoriDataGrid.ItemsSource = Profesori;
                 return;
             }
@@ -1013,8 +1028,11 @@ namespace GUI
             }
             else
             {
-                MessageBox.Show("Upit može da sadrži najviše dve reči!", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
-                FilteredPredmeti = Predmeti.ToList();
+                string lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName ?? "en";
+
+                string message = lang == "sr"
+                    ? "Upit može da sadrži najviše dve reči!"
+                    : "The query can contain at most two words!"; FilteredPredmeti = Predmeti.ToList();
                 trenutnaStranicaPredmeti = 1;
                 PrimeniSortiranjeIPaginacijuPredmeti();
                 return;
@@ -1025,22 +1043,27 @@ namespace GUI
             PrimeniSortiranjeIPaginacijuPredmeti();
         }
 
-       
 
         private void Datoteke_Click(object sender, RoutedEventArgs e)
         {
+            string lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName ?? "en";
+
+            string msgProfesor = lang == "sr" ? "Izaberite profesora za kojeg zelite da prikazete podatke" : "Please select a professor to display data";
+            string msgPredmet = lang == "sr" ? "Izaberite predmet za kojeg zelite da prikazete podatke" : "Please select a subject to display data";
+            string msgStudent = lang == "sr" ? "Izaberite studenta za kojeg zelite da prikazete podatke" : "Please select a student to display data";
+
             if (TabControl.SelectedIndex == 0)
             {
                 if (SelectedProfesor != null)
                 {
-                    ProfesorStudenti profStud = new ProfesorStudenti(SelectedProfesor,PredmetController,StudentPredmetController,StudentController);
+                    ProfesorStudenti profStud = new ProfesorStudenti(SelectedProfesor, PredmetController, StudentPredmetController, StudentController);
                     profStud.ShowDialog();
                 }
                 else
                 {
-                    MessageBox.Show("Izaberite profesora za kojeg zelite da prikazete podatke");
+                    MessageBox.Show(msgProfesor);
                 }
-            } 
+            }
             else if (TabControl.SelectedIndex == 1)
             {
                 if (SelectedPredmet != null)
@@ -1050,51 +1073,41 @@ namespace GUI
                 }
                 else
                 {
-                    MessageBox.Show("Izaberite predmet za kojeg zelite da prikazete podatke");
+                    MessageBox.Show(msgPredmet);
                 }
             }
-             else if (TabControl.SelectedIndex == 2)
-    {
-        if (SelectedStudent != null)
-        {
-            StudentProfesori studentProfesori = new StudentProfesori(SelectedStudent, PredmetController, ProfesorController, StudentPredmetController);
-            studentProfesori.ShowDialog();
-        }
-        else
-        {
-            MessageBox.Show("Izaberite studenta za kojeg zelite da prikazete podatke");
-        }
-    }
-
-
-        }
-
-        private void PrikaziProfesoreZaStudenta_Click(object sender, RoutedEventArgs e)
-        {
-            if (SelectedStudent == null)
+            else if (TabControl.SelectedIndex == 2)
             {
-                MessageBox.Show("Izaberite studenta za kojeg želite da prikažete profesore.", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
+                if (SelectedStudent != null)
+                {
+                    StudentProfesori studentProfesori = new StudentProfesori(SelectedStudent, PredmetController, ProfesorController, StudentPredmetController);
+                    studentProfesori.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show(msgStudent);
+                }
             }
-
-            var prozor = new StudentProfesori(
-                SelectedStudent,
-                PredmetController,
-                ProfesorController,
-                StudentPredmetController);
-
-            prozor.ShowDialog();
         }
+
 
 
         private void MenuItem_Click_Serbian(object sender, RoutedEventArgs e)
         {
             app.ChangeLanguage(SRB);
+            if (TabControl.SelectedItem is TabItem selectedTab)
+            {
+                UpdateCurrentTabText(selectedTab);
+            }
         }
 
         private void MenuItem_Click_English(object sender, RoutedEventArgs e)
         {
             app.ChangeLanguage(ENG);
+            if (TabControl.SelectedItem is TabItem selectedTab)
+            {
+                UpdateCurrentTabText(selectedTab);
+            }
         }
 
 
