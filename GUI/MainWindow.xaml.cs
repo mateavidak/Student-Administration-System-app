@@ -861,8 +861,11 @@ namespace GUI
 
              if (string.IsNullOrWhiteSpace(tekst))
              {
-                 StudentiDataGrid.ItemsSource = Studenti;
-                 return;
+                // StudentiDataGrid.ItemsSource = Studenti;
+                FilteredStudenti = Studenti.ToList();
+                trenutnaStranica = 1;
+                PrimeniSortiranjeIPaginaciju();
+                return;
              }
 
            
@@ -900,8 +903,10 @@ namespace GUI
              else
              {
                  MessageBox.Show("Upit može da sadrži najviše tri reči!");
-                 StudentiDataGrid.ItemsSource = Studenti;
-                 return;
+                FilteredStudenti = Studenti.ToList();
+                trenutnaStranica = 1;
+                PrimeniSortiranjeIPaginaciju();
+                return;
              }
 
            
@@ -920,7 +925,9 @@ namespace GUI
 
             if (string.IsNullOrWhiteSpace(tekst))
             {
-                ProfesoriDataGrid.ItemsSource = Profesori;
+                FilteredProfesori = Profesori.ToList();
+                trenutnaStranicaProfesori = 1;
+                PrimeniSortiranjeIPaginacijuProfesori();
                 return;
             }
 
@@ -955,12 +962,14 @@ namespace GUI
             else
             {
                 MessageBox.Show("Upit može da sadrži najviše dve reči!");
-                ProfesoriDataGrid.ItemsSource = Profesori;
+                FilteredProfesori = Profesori.ToList();
+                trenutnaStranicaProfesori = 1;
+                PrimeniSortiranjeIPaginacijuProfesori();
                 return;
             }
 
             FilteredProfesori = rezultat.ToList();
-            trenutnaStranica = 1;
+            trenutnaStranicaProfesori = 1;
             PrimeniSortiranjeIPaginacijuProfesori();
 
 
