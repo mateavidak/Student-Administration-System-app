@@ -95,6 +95,9 @@ namespace GUI
     }
     public partial class MainWindow : Window, IObserver, INotifyPropertyChanged
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ObservableCollection<ProfesorDTO> Profesori { get; set; }
         public ObservableCollection<StudentDTO> Studenti { get; set; }
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
@@ -178,7 +181,8 @@ namespace GUI
 
         public MainWindow()
         {
-
+            app = (App)Application.Current;
+            app.ChangeLanguage(SRB);
             Profesori = new ObservableCollection<ProfesorDTO>();
             Studenti = new ObservableCollection<StudentDTO>();
             Predmeti = new ObservableCollection<PredmetDTO>();
@@ -208,6 +212,8 @@ namespace GUI
             DataContext = this;
             InitializeComponent();     
 
+
+
            this.Focus();
 
 
@@ -217,7 +223,8 @@ namespace GUI
             FilteredProfesori = Profesori.ToList();
             FilteredPredmeti = Predmeti.ToList();
 
-           
+
+
         }
 
 
@@ -1080,7 +1087,16 @@ namespace GUI
         }
 
 
-       
+        private void MenuItem_Click_Serbian(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(SRB);
+        }
+
+        private void MenuItem_Click_English(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(ENG);
+        }
+
 
     }
 }
