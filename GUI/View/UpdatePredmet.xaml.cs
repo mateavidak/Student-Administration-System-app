@@ -149,6 +149,13 @@ namespace GUI.View
 
             if (Predmet.IsValid)
             {
+                SifraTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                NazivTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                GodIzvodjenjaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                EspbTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+
+                SemestarComboBox.GetBindingExpression(ComboBox.SelectedItemProperty)?.UpdateSource();
+
                 profesorController.Save();
                 predmetController.Update(Predmet.ToPredmet());
                 Close();
