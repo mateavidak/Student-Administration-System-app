@@ -103,6 +103,14 @@ namespace GUI
 
         public ObservableCollection<OceneNaIspituDTO> OceneNaIspitu{ get; set; }
 
+        //novo
+
+        private List<StudentDTO> FilteredStudenti;
+        private List<ProfesorDTO> FilteredProfesori;
+        private List<PredmetDTO> FilteredPredmeti;
+
+        //
+
         //studenti sortiranje
         public ObservableCollection<StudentDTO> PagedStudenti { get; set; } = new ObservableCollection<StudentDTO>();
      
@@ -206,7 +214,13 @@ namespace GUI
 
             Update();
 
-            
+            //novo
+
+            FilteredStudenti = Studenti.ToList();
+            FilteredProfesori = Profesori.ToList();
+            FilteredPredmeti = Predmeti.ToList();
+
+            //
 
         }
 
@@ -222,8 +236,9 @@ namespace GUI
             Width = targetWidth;
             Height = targetHeight;
         }
-     
-        public void Update()
+
+        /* staro 
+         * public void Update()
         {
             Profesori.Clear();
 
@@ -242,16 +257,61 @@ namespace GUI
             {
                 OceneNaIspitu.Add(new OceneNaIspituDTO(ocena));
             }*/
-            
+
+        /* staro nastavak Studenti.Clear();
+         foreach (Student student in StudentController.GetAllStudent())
+         {
+             Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
+             Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
+
+             Studenti.Add(new StudentDTO(student, indeks, adresa));
+         }
+
+         trenutnaStranica = 1;
+         PrimeniSortiranjeIPaginaciju();
+
+         trenutnaStranicaProfesori = 1;
+         PrimeniSortiranjeIPaginacijuProfesori();
+
+         trenutnaStranicaPredmeti = 1;
+         PrimeniSortiranjeIPaginacijuPredmeti();
+
+
+     } */
+
+        //novo
+        public void Update()
+        {
+            Profesori.Clear();
+            foreach (Profesor profesor in ProfesorController.GetAllProfesori())
+            {
+                Adresa adresa = AdresaController.getAddressById(profesor.Adresa.AdresaId);
+                Profesori.Add(new ProfesorDTO(profesor, adresa));
+            }
+
+            Predmeti.Clear();
+            foreach (Predmet predmet in PredmetController.DobaviSvePredmete())
+                Predmeti.Add(new PredmetDTO(predmet));
+
+            // OceneNaIspitu.Clear(); 
+            // var sveOcene = OceneNaIspituController.GetAllOcjenaNaIspitu();
+            // foreach (var ocena in sveOcene)
+            //     OceneNaIspitu.Add(new OceneNaIspituDTO(ocena));
+
             Studenti.Clear();
             foreach (Student student in StudentController.GetAllStudent())
             {
                 Indeks indeks = IndeksController.getIndexById(student.Indeks.IndeksId);
                 Adresa adresa = AdresaController.getAddressById(student.Adresa.AdresaId);
-
                 Studenti.Add(new StudentDTO(student, indeks, adresa));
             }
 
+           
+            FilteredStudenti = Studenti.ToList();
+            FilteredProfesori = Profesori.ToList();
+            FilteredPredmeti = Predmeti.ToList();
+
+            
             trenutnaStranica = 1;
             PrimeniSortiranjeIPaginaciju();
 
@@ -260,13 +320,19 @@ namespace GUI
 
             trenutnaStranicaPredmeti = 1;
             PrimeniSortiranjeIPaginacijuPredmeti();
-
-
         }
+
+        //
 
         private void PrimeniSortiranjeIPaginaciju()
         {
-            IEnumerable<StudentDTO> sortirano = Studenti;
+            //staro IEnumerable<StudentDTO> sortirano = Studenti;
+
+            //novo
+
+            IEnumerable<StudentDTO> sortirano = FilteredStudenti;
+
+            //
 
             switch (trenutnoSortiranoPo)
             {
@@ -315,7 +381,13 @@ namespace GUI
 
         private void PrimeniSortiranjeIPaginacijuProfesori()
         {
-            IEnumerable<ProfesorDTO> sortirano = Profesori;
+            //staro  IEnumerable<ProfesorDTO> sortirano = Profesori;
+
+            //novo
+
+            IEnumerable<ProfesorDTO> sortirano = FilteredProfesori;
+            
+            //
 
             switch (trenutnoSortiranoPoProfesori)
             {
@@ -354,8 +426,13 @@ namespace GUI
 
         private void PrimeniSortiranjeIPaginacijuPredmeti()
         {
-            IEnumerable<PredmetDTO> sortirano = Predmeti;
+            //staro IEnumerable<PredmetDTO> sortirano = Predmeti;
 
+            //novo
+
+            IEnumerable<PredmetDTO> sortirano = FilteredPredmeti;
+
+            //
             switch (trenutnoSortiranoPoPredmeti)
             {
                 case "Sifra":
@@ -475,7 +552,14 @@ namespace GUI
 
         private void SledecaStrana_Click(object sender, RoutedEventArgs e)
         {
-            int maxStrana = (int)Math.Ceiling((double)Studenti.Count / brojPoStrani);
+            //staro int maxStrana = (int)Math.Ceiling((double)Studenti.Count / brojPoStrani);
+
+            //novo
+
+            int maxStrana = (int)Math.Ceiling((double)FilteredStudenti.Count / brojPoStrani);
+
+            //
+
             if (trenutnaStranica < maxStrana)
             {
                 trenutnaStranica++;
@@ -880,10 +964,18 @@ namespace GUI
                  return;
              }
 
-            StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
-          
+            //staro StudentiDataGrid.ItemsSource = new ObservableCollection<StudentDTO>(rezultat);
+
+            //novo
+
+            FilteredStudenti = rezultat.ToList();
+            trenutnaStranica = 1;
+            PrimeniSortiranjeIPaginaciju();
+
+            //
+
         }
-         
+
         private void PretraziDugmeProfesor()
         {
             string tekst = Pretraži.Text.Trim();
@@ -929,68 +1021,130 @@ namespace GUI
                 return;
             }
 
-            ProfesoriDataGrid.ItemsSource = new ObservableCollection<ProfesorDTO>(rezultat);
+            //staro ProfesoriDataGrid.ItemsSource = new ObservableCollection<ProfesorDTO>(rezultat);
+
+            //novo
+
+            FilteredProfesori = rezultat.ToList();
+            trenutnaStranica = 1;
+            PrimeniSortiranjeIPaginacijuProfesori();
+
+
         }
 
+
+        /* staro  public void PretraziDugmePredmet()
+          {
+
+              string searchText = Pretraži.Text.Trim();
+
+              string[] searchWords = searchText.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim().ToLower()).Where(s => !string.IsNullOrWhiteSpace(s)).ToArray();
+
+
+              if (searchWords.Length == 1)
+              {
+
+                  try
+                  {
+
+                      var result = Predmeti.Where(predmet => predmet.Naziv.Contains(searchWords[0])).ToList();
+
+                      PredmetiDataGrid.ItemsSource = result;
+                  }
+                  catch (Exception ex)
+                  {
+                      MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                  }
+
+              }
+              else if (searchWords.Length == 2)
+              {
+                  /*
+                  try
+                  {
+                      var result = Predmeti.Where(predmet => predmet.Sifra.ToString().Contains(searchWords[0]) && predmet.Naziv.Contains(searchWords[1])).ToList();
+
+                      PredmetiDataGrid.ItemsSource = result;
+                  }
+                  catch (Exception ex)
+                  {
+                      MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                  }*/
+
+        /* nastavak starog string rec1 = searchWords[0];
+         string rec2 = searchWords[1];
+
+         var rezultat = Predmeti.Where(p =>
+             (
+                 (!string.IsNullOrEmpty(p.Sifra) && p.Sifra.ToLower().Contains(rec1)) &&
+                 (!string.IsNullOrEmpty(p.Naziv) && p.Naziv.ToLower().Contains(rec2))
+             )
+
+         ).ToList();
+
+         PredmetiDataGrid.ItemsSource = rezultat;
+     }
+
+     else
+     {
+         MessageBox.Show($"Greška prilikom pretrage: ", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+
+     }
+ } */
+
+        //novo
 
         public void PretraziDugmePredmet()
         {
-
             string searchText = Pretraži.Text.Trim();
 
-            string[] searchWords = searchText.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim().ToLower()).Where(s => !string.IsNullOrWhiteSpace(s)).ToArray();
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                FilteredPredmeti = Predmeti.ToList();
+                trenutnaStranicaPredmeti = 1;
+                PrimeniSortiranjeIPaginacijuPredmeti();
+                return;
+            }
 
+            string[] searchWords = searchText
+                .Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => s.Trim().ToLower())
+                .ToArray();
+
+            IEnumerable<PredmetDTO> rezultat;
 
             if (searchWords.Length == 1)
             {
+                string rec = searchWords[0];
 
-                try
-                {
-
-                    var result = Predmeti.Where(predmet => predmet.Naziv.Contains(searchWords[0])).ToList();
-
-                    PredmetiDataGrid.ItemsSource = result;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-
+                rezultat = Predmeti.Where(p =>
+                    (!string.IsNullOrEmpty(p.Sifra) && p.Sifra.ToLower().Contains(rec)) ||
+                    (!string.IsNullOrEmpty(p.Naziv) && p.Naziv.ToLower().Contains(rec)));
             }
             else if (searchWords.Length == 2)
             {
-                /*
-                try
-                {
-                    var result = Predmeti.Where(predmet => predmet.Sifra.ToString().Contains(searchWords[0]) && predmet.Naziv.Contains(searchWords[1])).ToList();
-
-                    PredmetiDataGrid.ItemsSource = result;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Greška prilikom pretrage: {ex.Message}", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                }*/
-
                 string rec1 = searchWords[0];
                 string rec2 = searchWords[1];
 
-                var rezultat = Predmeti.Where(p =>
-                    (
-                        (!string.IsNullOrEmpty(p.Sifra) && p.Sifra.ToLower().Contains(rec1)) &&
-                        (!string.IsNullOrEmpty(p.Naziv) && p.Naziv.ToLower().Contains(rec2))
-                    )
-
-                ).ToList();
-
-                PredmetiDataGrid.ItemsSource = rezultat;
+                rezultat = Predmeti.Where(p =>
+                    (!string.IsNullOrEmpty(p.Sifra) && p.Sifra.ToLower().Contains(rec1)) &&
+                    (!string.IsNullOrEmpty(p.Naziv) && p.Naziv.ToLower().Contains(rec2)));
             }
-
             else
             {
-                MessageBox.Show($"Greška prilikom pretrage: ", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-
+                MessageBox.Show("Upit može da sadrži najviše dve reči!", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                FilteredPredmeti = Predmeti.ToList();
+                trenutnaStranicaPredmeti = 1;
+                PrimeniSortiranjeIPaginacijuPredmeti();
+                return;
             }
+
+            FilteredPredmeti = rezultat.ToList();
+            trenutnaStranicaPredmeti = 1;
+            PrimeniSortiranjeIPaginacijuPredmeti();
         }
+
+        //
 
         private void Datoteke_Click(object sender, RoutedEventArgs e)
         {
