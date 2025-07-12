@@ -8,11 +8,20 @@ using System.ComponentModel;
 
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+using GUI.Localization;
 
 namespace GUI.DTO
 {
     public class KatedraDTO:INotifyPropertyChanged
     {
+
+        private string GetValidationMessage(string keySr, string keyEn)
+        {
+            if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                return keySr;
+            else
+                return keyEn;
+        }
 
         public int KatedraId { get; set; }
 

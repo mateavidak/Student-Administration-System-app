@@ -67,7 +67,7 @@
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <ComboBox Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar}" Margin="6,5,10,20">
+                <ComboBox Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar,  Mode=TwoWay}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"  Margin="6,5,10,20">
                 </ComboBox>
 
                 <TextBox Grid.Row="3" Grid.Column="1"
