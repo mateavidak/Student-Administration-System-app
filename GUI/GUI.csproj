@@ -16,6 +16,7 @@
     <None Remove="Images\add.png" />
     <None Remove="Images\close.png" />
     <None Remove="Images\delete.png" />
+    <None Remove="Images\display.jpeg" />
     <None Remove="Images\edit.png" />
     <None Remove="Images\open.png" />
     <None Remove="Images\person.png" />
@@ -38,6 +39,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\delete.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\display.jpeg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Images\edit.png">

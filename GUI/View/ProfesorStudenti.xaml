@@ -15,7 +15,7 @@
         <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="10">
             <Button Name="PretražiDugme" Click="PretraziDugme_Click" ToolTip="Pretraži">
                 <StackPanel Orientation="Horizontal">
-                    <Image Source="../Images/search.png" Width="25" Height="25" />
+                    <Image Source="/Images/search.png" Width="25" Height="25" />
                 </StackPanel>
             </Button>
             <TextBox x:Name="PretragaTextBox" Width="200" Margin="10,0,0,0" VerticalAlignment="Center"/>

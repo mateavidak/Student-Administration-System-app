@@ -107,7 +107,7 @@
 
                 <Button Name="Datoteke" Click="Datoteke_Click">
                     <StackPanel Orientation="Horizontal">
-                        <Image Source="Images/search.png" Width="20" Height="20" />
+                        <Image Source="/Images/display.jpeg" Width="20" Height="20" />
                     </StackPanel>
                 </Button>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
