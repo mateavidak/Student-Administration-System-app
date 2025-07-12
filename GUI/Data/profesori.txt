@@ -2,7 +2,7 @@
 1|Prvanovi�|Stojko|14/2/84|21|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+38164533567|stojko.prvanovic@uns.ac.rs|403390402|Redovan|29|2
 2|Talovi�|Budimir|13/11/93|22|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+38163433336|budimir.talovic@uns.ac.rs|176283015|Redovan|25|2
 3|Batrovi�|Dobrica|31/5/77|26|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38163651140|dobrica.batrovic@uns.ac.rs|39606943|Docent|26|1
-4|Balabanovi�|Arsenije|4/11/85|16|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38166421759|arsenije.balabanovic@uns.ac.rs|3296960|Docent|16|1
+4|Balabanovi�d|Arsenijed|4/11/85|16|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38166421759|arsenijdde.balabanovic@uns.ac.rs|3296960|Redovan|15|0
 5|Bu�evac|Rastko|31/8/68|6|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38166705409|rastko.bucevac@uns.ac.rs|520064301|Vanredni|6|1
 6|Lo�njakovi�|Bogdanka|26/11/71|14|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina|+38163904215|bogdanka.loznjakovic@uns.ac.rs|306180424|Vanredni|14|2
 7|Mio�inovi�|Veljko|24/6/70|8|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija|+38169997020|veljko.miocinovic@uns.ac.rs|125955509|Vanredni|8|1

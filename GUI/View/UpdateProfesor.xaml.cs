@@ -126,6 +126,21 @@ namespace GUI.View
 
             try
             {
+                ImeTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                PrezimeTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                DatumTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                UlicaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                BrojTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                GradTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                DrzavaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                TelefonTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                EmailTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                LicnaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                GodStazaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+
+                var zvanjeBinding = BindingOperations.GetBindingExpression(ZvanjeComboBox, ComboBox.SelectedItemProperty);
+                zvanjeBinding?.UpdateSource();
+
                 AdresaController.Update(Profesor.ToAdresa());
                 ProfesorController.Update(Profesor.ToProfesor());
                 Close();
