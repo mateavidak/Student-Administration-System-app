@@ -18,6 +18,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Net;
+using GUI.Localization;
 
 
 
@@ -100,26 +101,29 @@ namespace GUI.View
     
 
         }
-
         private void Update_Click(object sender, RoutedEventArgs e)
         {
             if (Profesor.IsValid)
             {
-                
                 AdresaController.Update(Profesor.ToAdresa());
                 ProfesorController.Update(Profesor.ToProfesor());
                 Close();
             }
             else
             {
-                MessageBox.Show("Professor can not be updated. Not all fields are valid.");
+                var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
+                string msg = (lang == "sr")
+                    ? "Profesor ne može biti ažuriran. Nisu sva polja ispravna."
+                    : "Professor cannot be updated. Not all fields are valid.";
 
+                MessageBox.Show(msg);
             }
         }
 
-      
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
+            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
+
             try
             {
                 AdresaController.Update(Profesor.ToAdresa());
@@ -128,11 +132,14 @@ namespace GUI.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Došlo je do greške: " + ex.Message);
+                string msg = (lang == "sr")
+                    ? "Došlo je do greške: "
+                    : "An error occurred: ";
+                MessageBox.Show(msg + ex.Message);
             }
         }
-  
-            private void Cancel_Click(object sender, RoutedEventArgs e)
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             Close();
         }
@@ -154,7 +161,7 @@ namespace GUI.View
 
         private void DodajPredmet_Click(object sender, RoutedEventArgs e)
         {
-            var dijalog = new DodavanjePredmetaProfesoru(Profesor) 
+            var dijalog = new DodavanjePredmetaProfesoru(Profesor)
             {
                 Owner = this
             };
@@ -167,20 +174,28 @@ namespace GUI.View
 
         private void UkloniPredmet_Click(object sender, RoutedEventArgs e)
         {
+            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
+
             var selektovani = PredmetiProfesoraDataGrid.SelectedItems
                 .Cast<PredmetDTO>()
                 .ToList();
 
             if (selektovani.Count == 0)
             {
-                MessageBox.Show("Izaberite barem jedan predmet koji želite ukloniti.");
+                string msg = (lang == "sr")
+                    ? "Izaberite barem jedan predmet koji želite ukloniti."
+                    : "Please select at least one subject to remove.";
+                MessageBox.Show(msg);
                 return;
             }
 
-            var rezultat = MessageBox.Show(
-                "Da li ste sigurni da želite da uklonite profesora sa selektovanih predmeta?",
-                "Potvrda",
-                MessageBoxButton.YesNo);
+            string confirmMsg = (lang == "sr")
+                ? "Da li ste sigurni da želite da uklonite profesora sa selektovanih predmeta?"
+                : "Are you sure you want to remove the professor from the selected subjects?";
+
+            string title = (lang == "sr") ? "Potvrda" : "Confirmation";
+
+            var rezultat = MessageBox.Show(confirmMsg, title, MessageBoxButton.YesNo);
 
             if (rezultat == MessageBoxResult.Yes)
             {

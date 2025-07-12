@@ -1,5 +1,6 @@
 ﻿using CLI.Model;
 using GUI.DTO;
+using GUI.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,13 +45,27 @@ namespace GUI.View
         {
             if (!int.TryParse(OcenaTextBox.Text, out int ocena) || ocena < 6 || ocena > 10)
             {
-                MessageBox.Show("Ocena mora biti broj između 6 i 10.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Ocena mora biti broj između 6 i 10.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                else
+                {
+                    MessageBox.Show("Grade must be a number between 6 and 10.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
                 return;
             }
 
             if (DatumDatePicker.SelectedDate == null)
             {
-                MessageBox.Show("Morate izabrati datum.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Morate izabrati datum.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                else
+                {
+                    MessageBox.Show("You must select a date.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
                 return;
             }
 

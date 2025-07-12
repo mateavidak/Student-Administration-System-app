@@ -22,6 +22,7 @@ using CLI.DAO;
 using GUI.View;
 using System.Diagnostics;
 using System.Collections.ObjectModel;
+using GUI.Localization;
 
 
 namespace GUI.View
@@ -120,41 +121,33 @@ namespace GUI.View
 
         private void ObrisiProfu_Click(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show("Da li ste sigurni da zelite da uklonite profesora sa predmeta", "Brisanje profesora sa predmeta", MessageBoxButton.YesNo);
+            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
+
+            string msg = (lang == "sr")
+                ? "Da li ste sigurni da želite da uklonite profesora sa predmeta?"
+                : "Are you sure you want to remove the professor from the subject?";
+
+            string title = (lang == "sr")
+                ? "Brisanje profesora sa predmeta"
+                : "Removing professor from subject";
+
+            MessageBoxResult result = MessageBox.Show(msg, title, MessageBoxButton.YesNo);
+
             if (result == MessageBoxResult.Yes)
             {
-                //Predmet.Profesor = null;
                 Predmet.Profesor.PredmetiPredaje.RemoveAll(p => p.PredmetId == Predmet.PredmetId);
                 Predmet.Profesor = new Profesor();
                 predmetController.Update(Predmet.ToPredmet());
                 ProfaString.Text = "";
                 ObrisiDugme.IsEnabled = false;
                 DodajDugme.IsEnabled = true;
-     
             }
         }
-
-        private void Add_Click(object sender, RoutedEventArgs e)
-        {
-
-            predmetController.Add(Predmet.ToPredmet());
-            Close();
-            // ZA VALIDACIJU
-            if (Predmet.IsValid)
-            {
-                predmetController.Add(Predmet.ToPredmet());
-                Close();
-            }
-            else
-            {
-                MessageBox.Show("Došlo je do greške");
-            }
-        }
-
-        
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
-            if(Predmet.IsValid) 
+            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
+
+            if (Predmet.IsValid)
             {
                 profesorController.Save();
                 predmetController.Update(Predmet.ToPredmet());
@@ -162,9 +155,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Došlo je do greške");
+                string msg = (lang == "sr")
+                    ? "Došlo je do greške"
+                    : "An error has occurred";
+
+                MessageBox.Show(msg);
             }
         }
+
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {

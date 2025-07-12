@@ -1,6 +1,7 @@
 ﻿using CLI.Controller;
 using CLI.Model;
 using GUI.DTO;
+using GUI.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -49,7 +50,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Subject can not be created. Not all fields are valid.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Predmet ne može biti kreiran. Nisu sva polja validna.");
+                }
+                else
+                {
+                    MessageBox.Show("Subject can not be created. Not all fields are valid.");
+                }
             }
         }
 

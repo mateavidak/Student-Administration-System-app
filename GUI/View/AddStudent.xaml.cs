@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using GUI.DTO;
 using CLI.Controller;
 using CLI.Model;
+using GUI.Localization;
 
 namespace GUI.View
 {
@@ -63,7 +64,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Student can not be created. Not all fields are valid.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Student ne može biti kreiran. Nisu sva polja validna.");
+                }
+                else
+                {
+                    MessageBox.Show("Student can not be created. Not all fields are valid.");
+                }
             }
         }
 
