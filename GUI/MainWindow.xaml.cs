@@ -602,10 +602,11 @@ namespace GUI
 
         private void Katedre_Open(object sender, RoutedEventArgs e)
         {
-            KatedraProzor katedra = new KatedraProzor(KatedraController,ProfesorController);
+            KatedraProzor katedra = new KatedraProzor(KatedraController, ProfesorController, PredmetController);
             katedra.ShowDialog();
             Update();
         }
+
 
         private void Studenti_Open(object sender, RoutedEventArgs e)
         {

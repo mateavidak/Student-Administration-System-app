@@ -1,41 +1,33 @@
 ﻿using CLI.Controller;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using CLI.Observer;
 using GUI.DTO;
-using CLI.Model;
 
 namespace GUI.View
 {
-    
     public partial class KatedraProzor : Window
     {
+        private KatedraController KatedraController { get; set; }
+        private ProfesorController ProfesorController { get; set; }
+        private PredmetController PredmetController { get; set; }  // Dodat PredmetController
 
-        private KatedraController KatedraController { get; set; }   
         public ObservableCollection<KatedraDTO> Katedre { get; set; }
         public KatedraDTO? SelectedKatedra { get; set; }
-        private ProfesorController ProfesorController;
 
-        public KatedraProzor(KatedraController katedraController,ProfesorController profesorController)
+        // Konstruktor sa PredmetController
+        public KatedraProzor(KatedraController katedraController, ProfesorController profesorController, PredmetController predmetController)
         {
             InitializeComponent();
+
             KatedraController = katedraController;
             ProfesorController = profesorController;
+            PredmetController = predmetController;
+
             Katedre = new ObservableCollection<KatedraDTO>();
             DataContext = this;
-
 
             var sveKatedre = KatedraController.GetAllKatedra();
 
@@ -54,11 +46,10 @@ namespace GUI.View
                     KatedraId = k.KatedraId,
                     NazivKatedre = k.NazivKatedre,
                     SefKatedre = k.SefKatedre,
-                    ImePrezimeSefa=imePrezime
+                    ImePrezimeSefa = imePrezime
                 });
             }
         }
-
 
         private void PrikaziProfesore_Click(object sender, RoutedEventArgs e)
         {
@@ -68,13 +59,25 @@ namespace GUI.View
                 return;
             }
 
-            var sviProfesori = ProfesorController.GetAllProfesori(); 
+            var sviProfesori = ProfesorController.GetAllProfesori();
             var profesoriDTO = sviProfesori
                 .Where(p => p.KatedraId == SelectedKatedra.KatedraId)
-                .Select(p => new ProfesorDTO(p,p.Adresa))
+                .Select(p => new ProfesorDTO(p, p.Adresa))
                 .ToList();
 
-            var prozor = new ProfesoriZaKatedre(profesoriDTO,SelectedKatedra);
+            var prozor = new ProfesoriZaKatedre(profesoriDTO, SelectedKatedra);
+            prozor.ShowDialog();
+        }
+
+        private void PrikaziPredmete_Click(object sender, RoutedEventArgs e)
+        {
+            if (SelectedKatedra == null)
+            {
+                MessageBox.Show("Molimo selektujte katedru.");
+                return;
+            }
+
+            var prozor = new KatedraPredmeti(SelectedKatedra, PredmetController, ProfesorController);
             prozor.ShowDialog();
         }
     }
