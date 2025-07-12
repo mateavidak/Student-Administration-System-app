@@ -354,4 +354,55 @@
   <data name="Professor" xml:space="preserve">
     <value>Predmetni profesor</value>
   </data>
+  <data name="Update Professor" xml:space="preserve">
+    <value>Ažuriraj profesora</value>
+  </data>
+  <data name="Remove Subject" xml:space="preserve">
+    <value>Ukloni predmet</value>
+  </data>
+  <data name="Update Student" xml:space="preserve">
+    <value>Ažuriraj studenta</value>
+  </data>
+  <data name="Passed" xml:space="preserve">
+    <value>Položeni</value>
+  </data>
+  <data name="Revoke Grade" xml:space="preserve">
+    <value>Poništi ocenu</value>
+  </data>
+  <data name="Grade" xml:space="preserve">
+    <value>Ocena</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Total Espb:" xml:space="preserve">
+    <value>Ukupno Espb:</value>
+  </data>
+  <data name="Average Grade:" xml:space="preserve">
+    <value>Prosečna ocena:</value>
+  </data>
+  <data name="Not Passed" xml:space="preserve">
+    <value>Nepoloženi</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="Take an Exam" xml:space="preserve">
+    <value>Polaganje</value>
+  </data>
+  <data name="Grade Entry" xml:space="preserve">
+    <value>Upis ocene</value>
+  </data>
+  <data name="Subject Code:" xml:space="preserve">
+    <value>Šifra predmeta:</value>
+  </data>
+  <data name="Subject Name:" xml:space="preserve">
+    <value>Naziv predmeta:</value>
+  </data>
+  <data name="Grade (6 - 10):" xml:space="preserve">
+    <value>Ocena (6 - 10):</value>
+  </data>
+  <data name="Exam Date:" xml:space="preserve">
+    <value>Datum polaganja:</value>
+  </data>
 </root>

@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="Azuriraj profesora" Height="450" Width="800">
+        Title="{ns:Loc Update Professor}" Height="450" Width="800">
 
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
@@ -22,7 +23,7 @@
             <RowDefinition Height="0*"/>
         </Grid.RowDefinitions>
         <TabControl x:Name="TabControl_IzmenaProfesora" Grid.RowSpan="2">
-            <TabItem Header="Informacije">
+            <TabItem Header="{ns:Loc Information}">
 
                 <Grid Height="382" Margin="10,0,0,0">
 
@@ -52,18 +53,18 @@
                     </Grid.RowDefinitions>
 
 
-                    <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"  Content="Ime" Margin="0,0,0,2" Grid.RowSpan="2"></Label>
-                    <Label Grid.Column="0" Grid.ColumnSpan="3" Content="Prezime" Margin="0,29,0,5" Grid.RowSpan="2"/>
-                    <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="Datum rodjenja"></Label>
-                    <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="Ulica" Margin="0,4,0,1"/>
-                    <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Content="Broj" Margin="0,1,0,28" Grid.RowSpan="2"/>
-                    <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Content="Grad" Margin="0,1,0,3"/>
-                    <Label Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Content="Drzava" Margin="0,2,4,4"/>
-                    <Label Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Content="Telefon" Margin="0,3,0,0"/>
-                    <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Content="Email" Margin="0,4,0,0"/>
-                    <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Content="Broj licne karte" Margin="0,31,0,5" Grid.RowSpan="2"></Label>
-                    <Label Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="3" Content="Zvanje"></Label>
-                    <Label Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="3" Content="Godine staza" Margin="0,3,0,31" Grid.RowSpan="2"/>
+                    <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"  Content="{ns:Loc Name}" Margin="0,0,0,2" Grid.RowSpan="2"></Label>
+                    <Label Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Surname}" Margin="0,29,0,5" Grid.RowSpan="2"/>
+                    <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Date of Birth}"></Label>
+                    <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Street}" Margin="0,4,0,1"/>
+                    <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Number}" Margin="0,1,0,28" Grid.RowSpan="2"/>
+                    <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc City}" Margin="0,1,0,3"/>
+                    <Label Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc State}" Margin="0,2,4,4"/>
+                    <Label Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Telephone}" Margin="0,3,0,0"/>
+                    <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Email}" Margin="0,4,0,0"/>
+                    <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc IdCard}" Margin="0,31,0,5" Grid.RowSpan="2"></Label>
+                    <Label Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Title}"></Label>
+                    <Label Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Years of Experience}" Margin="0,3,0,31" Grid.RowSpan="2"/>
 
                     <TextBox Grid.Row="0" Grid.Column="1"
                     Text="{Binding Profesor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
@@ -130,24 +131,24 @@
                     Margin="6,7,269,3" Grid.ColumnSpan="2">
                     </TextBox>
 
-                    <Button Grid.Row="12" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,2,0,2">Sacuvaj</Button>
-                    <Button Grid.Row="12" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="34,2,0,3" Grid.Column="1">Ponisti</Button>
+                    <Button Grid.Row="12" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,2,0,2" Content="{ns:Loc Save}"></Button>
+                    <Button Grid.Row="12" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="34,2,0,3" Grid.Column="1" Content="{ns:Loc Cancel}"></Button>
 
                 </Grid>
             </TabItem>
-            <TabItem Header="Predmeti">
+            <TabItem Header="{ns:Loc Subjects}">
                 <StackPanel Margin="10">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
-                        <Button Content="Dodaj predmet" Width="120" Margin="0,0,10,0" Click="DodajPredmet_Click"/>
-                        <Button Content="Ukloni predmet" Width="120" Click="UkloniPredmet_Click"/>
+                        <Button Content="{ns:Loc Add Subject}" Width="120" Margin="0,0,10,0" Click="DodajPredmet_Click"/>
+                        <Button Content="{ns:Loc Remove Subject}" Width="120" Click="UkloniPredmet_Click"/>
                     </StackPanel>
 
                     <DataGrid x:Name="PredmetiProfesoraDataGrid"  AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="80"/>
-                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="200"/>
-                            <DataGridTextColumn Header="Godina studija" Binding="{Binding GodIzvodjenja}" Width="100"/>
-                            <DataGridTextColumn Header="Semestar" Binding="{Binding Semestar}" Width="100"/>
+                            <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" Width="80"/>
+                            <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding Naziv}" Width="200"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding GodIzvodjenja}" Width="100"/>
+                            <DataGridTextColumn Header="{ns:Loc Semester}" Binding="{Binding Semestar}" Width="100"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </StackPanel>

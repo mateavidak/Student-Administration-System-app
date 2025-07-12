@@ -151,6 +151,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Prosečna ocena:.
+        /// </summary>
+        internal static string Average_Grade_ {
+            get {
+                return ResourceManager.GetString("Average Grade:", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Poništi.
         /// </summary>
         internal static string Cancel {
@@ -219,6 +228,15 @@ namespace GUI.Properties {
         internal static string Current_Year_of_Study {
             get {
                 return ResourceManager.GetString("Current Year of Study", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum.
+        /// </summary>
+        internal static string Date {
+            get {
+                return ResourceManager.GetString("Date", resourceCulture);
             }
         }
         
@@ -340,6 +358,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Datum polaganja:.
+        /// </summary>
+        internal static string Exam_Date_ {
+            get {
+                return ResourceManager.GetString("Exam Date:", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fajl.
         /// </summary>
         internal static string File {
@@ -354,6 +381,33 @@ namespace GUI.Properties {
         internal static string First_Subject {
             get {
                 return ResourceManager.GetString("First Subject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocena.
+        /// </summary>
+        internal static string Grade {
+            get {
+                return ResourceManager.GetString("Grade", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ocena (6 - 10):.
+        /// </summary>
+        internal static string Grade__6___10__ {
+            get {
+                return ResourceManager.GetString("Grade (6 - 10):", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upis ocene.
+        /// </summary>
+        internal static string Grade_Entry {
+            get {
+                return ResourceManager.GetString("Grade Entry", resourceCulture);
             }
         }
         
@@ -448,6 +502,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Nepoloženi.
+        /// </summary>
+        internal static string Not_Passed {
+            get {
+                return ResourceManager.GetString("Not Passed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Broj.
         /// </summary>
         internal static string Number {
@@ -462,6 +525,15 @@ namespace GUI.Properties {
         internal static string Open {
             get {
                 return ResourceManager.GetString("Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Položeni.
+        /// </summary>
+        internal static string Passed {
+            get {
+                return ResourceManager.GetString("Passed", resourceCulture);
             }
         }
         
@@ -538,11 +610,38 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ukloni.
+        /// </summary>
+        internal static string Remove {
+            get {
+                return ResourceManager.GetString("Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ukloni profesora.
         /// </summary>
         internal static string Remove_Professor {
             get {
                 return ResourceManager.GetString("Remove Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ukloni predmet.
+        /// </summary>
+        internal static string Remove_Subject {
+            get {
+                return ResourceManager.GetString("Remove Subject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Poništi ocenu.
+        /// </summary>
+        internal static string Revoke_Grade {
+            get {
+                return ResourceManager.GetString("Revoke Grade", resourceCulture);
             }
         }
         
@@ -682,11 +781,29 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Šifra predmeta:.
+        /// </summary>
+        internal static string Subject_Code_ {
+            get {
+                return ResourceManager.GetString("Subject Code:", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Naziv predmeta.
         /// </summary>
         internal static string Subject_Name {
             get {
                 return ResourceManager.GetString("Subject Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Naziv predmeta:.
+        /// </summary>
+        internal static string Subject_Name_ {
+            get {
+                return ResourceManager.GetString("Subject Name:", resourceCulture);
             }
         }
         
@@ -718,6 +835,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Polaganje.
+        /// </summary>
+        internal static string Take_an_Exam {
+            get {
+                return ResourceManager.GetString("Take an Exam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Telefon.
         /// </summary>
         internal static string Telephone {
@@ -736,11 +862,38 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ukupno Espb:.
+        /// </summary>
+        internal static string Total_Espb_ {
+            get {
+                return ResourceManager.GetString("Total Espb:", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ažuriraj.
         /// </summary>
         internal static string Update {
             get {
                 return ResourceManager.GetString("Update", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ažuriraj profesora.
+        /// </summary>
+        internal static string Update_Professor {
+            get {
+                return ResourceManager.GetString("Update Professor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ažuriraj studenta.
+        /// </summary>
+        internal static string Update_Student {
+            get {
+                return ResourceManager.GetString("Update Student", resourceCulture);
             }
         }
         
