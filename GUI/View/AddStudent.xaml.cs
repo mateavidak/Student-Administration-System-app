@@ -20,6 +20,10 @@ namespace GUI.View
 {
     public partial class AddStudent : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
@@ -35,6 +39,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             Student = new StudentDTO();
             this.studentController = studentController;
             this.indeksController = indeksController;

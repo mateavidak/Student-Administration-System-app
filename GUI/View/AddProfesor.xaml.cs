@@ -21,6 +21,10 @@ namespace GUI.View
 {
     public partial class AddProfesor : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ProfesorDTO Profesor { get; set; }
 
         private ProfesorController profesorController;
@@ -31,6 +35,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             Profesor = new ProfesorDTO();
             this.adresaController = adresaController;
             this.profesorController = profesorController;

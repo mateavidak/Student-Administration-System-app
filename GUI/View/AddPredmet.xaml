@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="DodajPremdet" Height="450" Width="800">
+        Title="{ns:Loc Add Subject}" Height="450" Width="800">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
@@ -32,11 +33,11 @@
 
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Grid.RowSpan="6" Content=" Sifra_predmeta"></Label>
-        <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Naziv_predmeta"></Label>
-        <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content=" Semestar"></Label>
-        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Godina_izvodjenja"></Label>
-        <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Espb"></Label>
+        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Grid.RowSpan="6" Content="{ns:Loc Subject Code}"></Label>
+        <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Subject Name}"></Label>
+        <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Semester}"></Label>
+        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Year of Study}"></Label>
+        <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Espb}"></Label>
 
         <Button Grid.Row="5" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
         <Button Grid.Row="5" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>

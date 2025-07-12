@@ -14,6 +14,10 @@ namespace GUI.View
 {
     public partial class StudentProfesori : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ObservableCollection<ProfesorPredmetDTO> ProfesorPredmeti { get; set; }
 
         private ICollectionView profesoriView;
@@ -30,6 +34,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
 
             this.student = student;
             this.predmetController = predmetController;

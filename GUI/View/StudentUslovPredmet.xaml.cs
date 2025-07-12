@@ -24,6 +24,10 @@ namespace GUI.View
     /// </summary>
     public partial class StudentUslovPredmet : Window, IObserver
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ObservableCollection<PredmetDTO> Predmeti { get; set; }
         public ObservableCollection<StudentDTO> StudentiSlusaju { get; set; }
         public ObservableCollection<StudentDTO> PoloziliPrvi{ get; set; }
@@ -39,7 +43,7 @@ namespace GUI.View
         {
 
             InitializeComponent();
-
+            app = (App)Application.Current;
 
             DataContext = this;
 

@@ -13,6 +13,9 @@ namespace GUI.View
 {
     public partial class KatedraPredmeti : Window
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ObservableCollection<KatedraPredmetDTO> Predmeti { get; set; }
         private ICollectionView predmetiView;
 
@@ -26,6 +29,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
 
             this.selectedKatedra = katedra;
             this.predmetController = predmetController;

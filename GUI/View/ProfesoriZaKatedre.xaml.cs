@@ -22,6 +22,11 @@ namespace GUI.View
     /// </summary>
     public partial class ProfesoriZaKatedre : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+
         private List<ProfesorDTO> profesori;
         private KatedraDTO katedra;
 
@@ -32,6 +37,7 @@ namespace GUI.View
         public ProfesoriZaKatedre(List<ProfesorDTO> profesori, KatedraDTO katedra)
         {
             InitializeComponent();
+            app = (App)Application.Current;
             this.profesori = profesori;
             this.katedra = katedra;
             ProfesoriDataGrid.ItemsSource = profesori;

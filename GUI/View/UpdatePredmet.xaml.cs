@@ -31,6 +31,9 @@ namespace GUI.View
     /// </summary>
     public partial class UpdatePredmet : Window, INotifyPropertyChanged
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
 
         public string Sifra;
 
@@ -74,6 +77,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
 
             this.Predmet = selectedPredmet;
             Sifra = this.Predmet.Sifra;

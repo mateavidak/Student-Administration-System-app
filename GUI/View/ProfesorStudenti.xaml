@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="ProfesorStudenti" Height="450" Width="800">
+        Title="{ns:Loc Students for Professor}" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -33,13 +34,13 @@
               CanUserSortColumns="True"
               Margin="10">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Indeks" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
-                <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
-                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
-                <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
-                <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
-                <DataGridTextColumn Header="Prosek" Width="240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
-                <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding PredmetiKodProfesora}" Width="*" />
+                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                <DataGridTextColumn Header="{ns:Loc Current Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width="240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding PredmetiKodProfesora}" Width="*" />
 
             </DataGrid.Columns>
         </DataGrid>

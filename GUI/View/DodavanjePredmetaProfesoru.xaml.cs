@@ -23,6 +23,9 @@ namespace GUI.View
     /// </summary>
     public partial class DodavanjePredmetaProfesoru : Window
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ObservableCollection<PredmetDTO> DostupniPredmeti { get; set; }
         public ObservableCollection<PredmetDTO> SelektovaniPredmeti { get; set; } = new();
         private readonly ProfesorDTO profesor;
@@ -32,7 +35,7 @@ namespace GUI.View
         {
             InitializeComponent();
 
-
+            app = (App)Application.Current;
             this.profesor = profesorDTO;
             this.predmetController = new PredmetController();
 

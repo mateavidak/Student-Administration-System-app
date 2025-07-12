@@ -10,6 +10,10 @@ namespace GUI.View
 {
     public partial class KatedraProzor : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         private KatedraController KatedraController { get; set; }
         private ProfesorController ProfesorController { get; set; }
         private PredmetController PredmetController { get; set; }  // Dodat PredmetController
@@ -21,7 +25,7 @@ namespace GUI.View
         public KatedraProzor(KatedraController katedraController, ProfesorController profesorController, PredmetController predmetController)
         {
             InitializeComponent();
-
+            app = (App)Application.Current;
             KatedraController = katedraController;
             ProfesorController = profesorController;
             PredmetController = predmetController;

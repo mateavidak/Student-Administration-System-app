@@ -142,7 +142,7 @@
     <value>Pomoć</value>
   </data>
   <data name="IdCard" xml:space="preserve">
-    <value>Broj licne karte</value>
+    <value>Broj lične karte</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Indeks</value>
@@ -215,5 +215,143 @@
   </data>
   <data name="Student Service" xml:space="preserve">
     <value>Studentska Služba</value>
+  </data>
+  <data name="Add Subject" xml:space="preserve">
+    <value>Dodaj predmet</value>
+  </data>
+  <data name="Add Professor" xml:space="preserve">
+    <value>Dodaj profesora</value>
+  </data>
+  <data name="Date of Birth" xml:space="preserve">
+    <value>Datum rodjenja</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Ulica</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>Broj</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Grad</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>Država</value>
+  </data>
+  <data name="Years of Experience" xml:space="preserve">
+    <value>Godine staža</value>
+  </data>
+  <data name="Telephone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Poništi</value>
+  </data>
+  <data name="Add Student" xml:space="preserve">
+    <value>Dodaj studenta</value>
+  </data>
+  <data name="Current Year of Study" xml:space="preserve">
+    <value>Trenutna godina studija</value>
+  </data>
+  <data name="Major Code" xml:space="preserve">
+    <value>Oznaka smera</value>
+  </data>
+  <data name="Enrollment Number" xml:space="preserve">
+    <value>Broj upisa</value>
+  </data>
+  <data name="Enrollment Year" xml:space="preserve">
+    <value>Godina upisa</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adresa</value>
+  </data>
+  <data name="AddSubjectToProfessor" xml:space="preserve">
+    <value>Dodavanje predmeta profesoru</value>
+  </data>
+  <data name="AddSubjectToStudent" xml:space="preserve">
+    <value>Dodavanje predmeta studentu</value>
+  </data>
+  <data name="Choose Professor" xml:space="preserve">
+    <value>Izaberi profesora</value>
+  </data>
+  <data name="Subjects by Department" xml:space="preserve">
+    <value>Predmeti po katedri</value>
+  </data>
+  <data name="Professor (Surname)" xml:space="preserve">
+    <value>Profesor (prezime)</value>
+  </data>
+  <data name="Professor (Name)" xml:space="preserve">
+    <value>Profesor (ime)</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>Katedra</value>
+  </data>
+  <data name="Departments" xml:space="preserve">
+    <value>Katedre</value>
+  </data>
+  <data name="Show Professors" xml:space="preserve">
+    <value>Prikaži profesore</value>
+  </data>
+  <data name="Show Subjects" xml:space="preserve">
+    <value>Prikaži predmete</value>
+  </data>
+  <data name="Department ID" xml:space="preserve">
+    <value>ID katedre</value>
+  </data>
+  <data name="Department Name" xml:space="preserve">
+    <value>Ime katedre</value>
+  </data>
+  <data name="Head of Department" xml:space="preserve">
+    <value>Šef katedre</value>
+  </data>
+  <data name="Department Professors" xml:space="preserve">
+    <value>Profesori na katedri</value>
+  </data>
+  <data name="Assign as Head of Department" xml:space="preserve">
+    <value>Postavi za šefa katedre</value>
+  </data>
+  <data name="Students for Professor" xml:space="preserve">
+    <value>Studenti profesora</value>
+  </data>
+  <data name="Professors and Subjects of the Student" xml:space="preserve">
+    <value>Profesori i predmeti studenta</value>
+  </data>
+  <data name="Course Prerequisite" xml:space="preserve">
+    <value>Uslov za predmet</value>
+  </data>
+  <data name="Choose Another Subject" xml:space="preserve">
+    <value>Izaberi drugi predmet</value>
+  </data>
+  <data name="First Subject" xml:space="preserve">
+    <value>Prvi predmet</value>
+  </data>
+  <data name="Second Subject" xml:space="preserve">
+    <value>Drugi predmet</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+  <data name="Students Attending Both Courses" xml:space="preserve">
+    <value>Studenti koji slušaju oba predmeta</value>
+  </data>
+  <data name="Passed the First Course" xml:space="preserve">
+    <value>Položili prvi predmet</value>
+  </data>
+  <data name="Passed the Second Course" xml:space="preserve">
+    <value>Položili drugi predmet</value>
+  </data>
+  <data name="Update Subject" xml:space="preserve">
+    <value>Ažuriraj predmet</value>
+  </data>
+  <data name="Remove Professor" xml:space="preserve">
+    <value>Ukloni profesora</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Informacije</value>
+  </data>
+  <data name="Professor" xml:space="preserve">
+    <value>Predmetni profesor</value>
   </data>
 </root>

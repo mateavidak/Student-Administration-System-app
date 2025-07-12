@@ -20,6 +20,9 @@ namespace GUI.View
    
     public partial class AddPredmet : Window
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public PredmetDTO Predmet { get; set; }
         private PredmetController predmetController;
         public List<string> Semestar { get; set; } = new List<string> { "Letnji", "Zimski" };
@@ -28,6 +31,7 @@ namespace GUI.View
         {
            InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             Predmet = new PredmetDTO();
             this.predmetController = predmetController;
 

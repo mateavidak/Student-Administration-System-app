@@ -27,6 +27,10 @@ namespace GUI.View
     public partial class IzborProfesoraZaPredmet : Window
     {
 
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+
         private PredmetController predmetController;
         private ProfesorController profesorController;
         private PredmetDTO predmet;
@@ -40,6 +44,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             this.predmetController = predmetController;
             this.profesorController = profesorController;
 

@@ -216,4 +216,142 @@
   <data name="Student Service" xml:space="preserve">
     <value>Student Service</value>
   </data>
+  <data name="Add Subject" xml:space="preserve">
+    <value>Add Subject</value>
+  </data>
+  <data name="Add Professor" xml:space="preserve">
+    <value>Add Professor</value>
+  </data>
+  <data name="Date of Birth" xml:space="preserve">
+    <value>Date of Birth</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Street</value>
+  </data>
+  <data name="Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="Years of Experience" xml:space="preserve">
+    <value>Years of Experience</value>
+  </data>
+  <data name="Telephone" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Add Student" xml:space="preserve">
+    <value>Add Student</value>
+  </data>
+  <data name="Current Year of Study" xml:space="preserve">
+    <value>Current Study Year</value>
+  </data>
+  <data name="Major Code" xml:space="preserve">
+    <value>Major Code</value>
+  </data>
+  <data name="Enrollment Number" xml:space="preserve">
+    <value>Enrollment Number</value>
+  </data>
+  <data name="Enrollment Year" xml:space="preserve">
+    <value>Enrollemnt Year</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="AddSubjectToProfessor" xml:space="preserve">
+    <value>Add Subject To Professor</value>
+  </data>
+  <data name="AddSubjectToStudent" xml:space="preserve">
+    <value>Add Subject to Student</value>
+  </data>
+  <data name="Choose Professor" xml:space="preserve">
+    <value>Choose Professor</value>
+  </data>
+  <data name="Subjects by Department" xml:space="preserve">
+    <value>Subjects by Department</value>
+  </data>
+  <data name="Professor (Surname)" xml:space="preserve">
+    <value>Professor (Last Name)</value>
+  </data>
+  <data name="Professor (Name)" xml:space="preserve">
+    <value>Professor (First Name)</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="Departments" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="Show Professors" xml:space="preserve">
+    <value>Show Professors</value>
+  </data>
+  <data name="Show Subjects" xml:space="preserve">
+    <value>Show Subjects</value>
+  </data>
+  <data name="Department ID" xml:space="preserve">
+    <value>Department ID</value>
+  </data>
+  <data name="Department Name" xml:space="preserve">
+    <value>Department Name</value>
+  </data>
+  <data name="Head of Department" xml:space="preserve">
+    <value>Head of Department</value>
+  </data>
+  <data name="Department Professors" xml:space="preserve">
+    <value>Department Professors</value>
+  </data>
+  <data name="Assign as Head of Department" xml:space="preserve">
+    <value>Assign as Head of Department</value>
+  </data>
+  <data name="Students for Professor" xml:space="preserve">
+    <value>Students for Professors</value>
+  </data>
+  <data name="Professors and Subjects of the Student" xml:space="preserve">
+    <value>Professors and Subjects of the Student</value>
+  </data>
+  <data name="Course Prerequisite" xml:space="preserve">
+    <value>Course Prerequisite</value>
+  </data>
+  <data name="Choose Another Subject" xml:space="preserve">
+    <value>Choose Another Subject</value>
+  </data>
+  <data name="First Subject" xml:space="preserve">
+    <value>First Subject</value>
+  </data>
+  <data name="Second Subject" xml:space="preserve">
+    <value>Second Subject</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Students Attending Both Courses" xml:space="preserve">
+    <value>Students Attending Both Courses</value>
+  </data>
+  <data name="Passed the First Course" xml:space="preserve">
+    <value>Passed the First Course</value>
+  </data>
+  <data name="Passed the Second Course" xml:space="preserve">
+    <value>Passed the Second Course</value>
+  </data>
+  <data name="Update Subject" xml:space="preserve">
+    <value>Update Subject</value>
+  </data>
+  <data name="Remove Professor" xml:space="preserve">
+    <value>Remove Professor</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Professor" xml:space="preserve">
+    <value>Professor</value>
+  </data>
 </root>
