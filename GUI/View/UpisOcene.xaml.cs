@@ -21,7 +21,9 @@ namespace GUI.View
     /// </summary>
     public partial class UpisOcene : Window
     {
-
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public OceneNaIspituDTO NovaOcena { get; private set; }
 
         private readonly PredmetDTO predmet;
@@ -29,6 +31,7 @@ namespace GUI.View
         public UpisOcene(PredmetDTO predmet, int studentId)
         {
             InitializeComponent();
+            app = (App)Application.Current;
             this.predmet = predmet;
             this.studentId = studentId;
 

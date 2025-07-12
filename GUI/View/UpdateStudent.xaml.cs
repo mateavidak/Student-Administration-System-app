@@ -22,6 +22,10 @@ namespace GUI.View
 
     public partial class UpdateStudent : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public MainWindow SelectedStudent { get; set; }
         public string prezime;
         public string ime;
@@ -79,6 +83,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             Student = new StudentDTO();
             Student = selectedStudent;
 
