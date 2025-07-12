@@ -57,7 +57,7 @@
 
     
 
-        <ComboBox Height="25" Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Semestar}" SelectedItem="{Binding Predmet.Semestar, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
+        <ComboBox Height="25" Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar, UpdateSourceTrigger=PropertyChanged}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20">
         </ComboBox>
 
         <TextBox Grid.Row="3" Grid.Column="2"

@@ -26,7 +26,7 @@ namespace GUI.View
         private const string ENG = "en-US";
         public PredmetDTO Predmet { get; set; }
         private PredmetController predmetController;
-        public List<string> Semestar { get; set; } = new List<string> { "Letnji", "Zimski" };
+        public static IEnumerable<Semestar> Semestri => Enum.GetValues(typeof(Semestar)).Cast<Semestar>();
 
         public AddPredmet(PredmetController predmetController)
         {
