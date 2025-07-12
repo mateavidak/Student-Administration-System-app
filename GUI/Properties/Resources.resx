@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="About" xml:space="preserve">
+    <value>O nama</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Zatvori</value>
   </data>
@@ -132,8 +135,11 @@
   <data name="File" xml:space="preserve">
     <value>Fajl</value>
   </data>
-  <data name="FirstName" xml:space="preserve">
+  <data name="Name" xml:space="preserve">
     <value>Ime</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Pomoć</value>
   </data>
   <data name="IdCard" xml:space="preserve">
     <value>Broj licne karte</value>
@@ -141,7 +147,7 @@
   <data name="Index" xml:space="preserve">
     <value>Indeks</value>
   </data>
-  <data name="LastName" xml:space="preserve">
+  <data name="Surname" xml:space="preserve">
     <value>Prezime</value>
   </data>
   <data name="Localization" xml:space="preserve">
@@ -150,8 +156,14 @@
   <data name="New" xml:space="preserve">
     <value>Novi</value>
   </data>
+  <data name="Open" xml:space="preserve">
+    <value>Otvori</value>
+  </data>
   <data name="Professors" xml:space="preserve">
     <value>Profesori</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Sačuvaj</value>
   </data>
   <data name="Serbian" xml:space="preserve">
     <value>Srpski</value>
@@ -161,5 +173,47 @@
   </data>
   <data name="Students" xml:space="preserve">
     <value>Studenti</value>
+  </data>
+  <data name="Subjects" xml:space="preserve">
+    <value>Predmeti</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Ažuriraj</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Zvanje</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Prethodna</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Sledeća</value>
+  </data>
+  <data name="Subject Code" xml:space="preserve">
+    <value>Šifra predmeta</value>
+  </data>
+  <data name="Subject Name" xml:space="preserve">
+    <value>Naziv predmeta</value>
+  </data>
+  <data name="Espb" xml:space="preserve">
+    <value>Espb</value>
+  </data>
+  <data name="Year of Study" xml:space="preserve">
+    <value>Godina izvođenja</value>
+  </data>
+  <data name="Semester" xml:space="preserve">
+    <value>Semestar</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Average Grade" xml:space="preserve">
+    <value>Prosječna ocjena</value>
+  </data>
+  <data name="Student Service" xml:space="preserve">
+    <value>Studentska Služba</value>
   </data>
 </root>

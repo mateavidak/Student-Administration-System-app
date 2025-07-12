@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
   <data name="Close" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -132,8 +135,11 @@
   <data name="File" xml:space="preserve">
     <value>File</value>
   </data>
-  <data name="FirstName" xml:space="preserve">
-    <value>First name</value>
+  <data name="Name" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Help</value>
   </data>
   <data name="IdCard" xml:space="preserve">
     <value>Id card number</value>
@@ -141,8 +147,8 @@
   <data name="Index" xml:space="preserve">
     <value>Index</value>
   </data>
-  <data name="LastName" xml:space="preserve">
-    <value>Last name</value>
+  <data name="Surname" xml:space="preserve">
+    <value>Last Name</value>
   </data>
   <data name="Localization" xml:space="preserve">
     <value>Localization</value>
@@ -150,8 +156,14 @@
   <data name="New" xml:space="preserve">
     <value>New</value>
   </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
   <data name="Professors" xml:space="preserve">
     <value>Professors</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
   </data>
   <data name="Serbian" xml:space="preserve">
     <value>Serbian</value>
@@ -161,5 +173,47 @@
   </data>
   <data name="Students" xml:space="preserve">
     <value>Students</value>
+  </data>
+  <data name="Subjects" xml:space="preserve">
+    <value>Subjects</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Subject Code" xml:space="preserve">
+    <value>Subject Code</value>
+  </data>
+  <data name="Subject Name" xml:space="preserve">
+    <value>Subject Name</value>
+  </data>
+  <data name="Espb" xml:space="preserve">
+    <value>Espb</value>
+  </data>
+  <data name="Year of Study" xml:space="preserve">
+    <value>Year of Study</value>
+  </data>
+  <data name="Semester" xml:space="preserve">
+    <value>Semester</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Average Grade" xml:space="preserve">
+    <value>Average Grade</value>
+  </data>
+  <data name="Student Service" xml:space="preserve">
+    <value>Student Service</value>
   </data>
 </root>

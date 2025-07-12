@@ -16,34 +16,24 @@
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-
             <RowDefinition Height="Auto"/>
-
             <RowDefinition Height="*"/>
-
             <RowDefinition Height="Auto"/>
-            
-            
-            
-
         </Grid.RowDefinitions>
 
         <Menu Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,36" Grid.RowSpan="2">
-            <MenuItem Header="File">
-
-                <MenuItem Header ="New" Click="Add_Click" InputGestureText="Ctrl + N">
+            <MenuItem Header="{ns:Loc File}">
+                <MenuItem Header="{ns:Loc New}" Click="Add_Click" InputGestureText="Ctrl + N">
                     <MenuItem.Icon>
                         <Image Source=" Images/add.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
-
-                <MenuItem Header="Save" Click="Save_Click" InputGestureText="Ctrl + S">
+                <MenuItem Header="{ns:Loc Save}" Click="Save_Click" InputGestureText="Ctrl + S">
                     <MenuItem.Icon>
                         <Image Source=" Images/save.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
-
-                <MenuItem Header="Open" InputGestureText="Ctrl + O">
+                <MenuItem Header="{ns:Loc Open}" InputGestureText="Ctrl + O">
                     <MenuItem.Icon>
                         <Image Source=" Images/open.png" Width="16" Height="16" />
                     </MenuItem.Icon>
@@ -52,31 +42,27 @@
                     <MenuItem Header="Predmet" Click="Predmeti_Open"></MenuItem>
                     <MenuItem Header="Katedre" Click="Katedre_Open"></MenuItem>
                 </MenuItem>
-
-                <MenuItem Header="Close" Click="Close_Click" InputGestureText="Ctrl + W">
+                <MenuItem Header="{ns:Loc Close}" Click="Close_Click" InputGestureText="Ctrl + W">
                     <MenuItem.Icon>
                         <Image Source=" Images/close.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="Edit" InputGestureText="Ctrl + E" >
-
-                <MenuItem Header="Update" Click="Update_Click" InputGestureText="Ctrl + R">
-
+            <MenuItem Header="{ns:Loc Edit}" InputGestureText="Ctrl + E" >
+                <MenuItem Header="{ns:Loc Update}" Click="Update_Click" InputGestureText="Ctrl + R">
                     <MenuItem.Icon>
                         <Image Source=" Images/edit.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
-
-                <MenuItem Header=" Delete" Click="Delete_Click" InputGestureText="Ctrl + D">
+                <MenuItem Header="{ns:Loc Delete}" Click="Delete_Click" InputGestureText="Ctrl + D">
                     <MenuItem.Icon>
                         <Image Source=" Images/delete.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="Help" >
-                <MenuItem Header="About" Click="About_Click" InputGestureText="Ctrl + A">
+            <MenuItem Header="{ns:Loc Help}" >
+                <MenuItem Header="{ns:Loc About}" Click="About_Click" InputGestureText="Ctrl + A">
                     <MenuItem.Icon>
                         <Image Source=" Images/about.png" Width="16" Height="16" />
                     </MenuItem.Icon>
@@ -86,14 +72,10 @@
                 <MenuItem Header="{ns:Loc Serbian}" Click="MenuItem_Click_Serbian" InputGestureText="Ctrl + R"></MenuItem>
                 <MenuItem Header="{ns:Loc English}" Click="MenuItem_Click_English" InputGestureText="Ctrl + E"></MenuItem>
             </MenuItem>
-
         </Menu>
-
-
 
         <ToolBarTray Grid.Row="1" Grid.ColumnSpan="2"  Grid.RowSpan="2">
             <ToolBar Margin="0,0,0,0">
-
                 <Button Name="Dodaj" Click="Add_Click" >
                     <StackPanel Orientation="Horizontal">
                         <Image Source=" Images/add.png" Width="16" Height="16" />
@@ -109,7 +91,6 @@
                         <Image Source="Images/delete.png" Width="20" Height="20" />
                     </StackPanel>
                 </Button>
-
                 <Button Name="Datoteke" Click="Datoteke_Click">
                     <StackPanel Orientation="Horizontal">
                         <Image Source="Images/search.png" Width="20" Height="20" />
@@ -118,23 +99,17 @@
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="530,0,0,0" 
                    VerticalAlignment="Top" />
-
-
                     <Button Name="PretražiDugme" Click="PretraziDugme_Click" Margin="5,0,0,0">
                         <StackPanel Orientation="Horizontal">
                             <Image Source="Images/search.png" Width="25" Height="25" />
                         </StackPanel>
                     </Button>
-
                 </StackPanel>
             </ToolBar>
         </ToolBarTray>
 
-
-
         <TabControl Grid.Row="2" x:Name="TabControl" Margin="0,5,0,0"  SelectionChanged="TabControl_SelectionChanged" Grid.ColumnSpan="2">
-
-            <TabItem Header="Profesori">
+            <TabItem Header="{ns:Loc Professors}">
                 <Grid>
                     <DataGrid Height="350"
                     AutoGenerateColumns ="False"
@@ -144,23 +119,20 @@
                     SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
                     SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
                         <DataGrid.Columns>
-
-                            <DataGridTextColumn Header="Ime" Width="100" Binding="{Binding Ime}"  SortMemberPath="Ime"/>
-                            <DataGridTextColumn Header="Prezime" Width="100" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
-                            <DataGridTextColumn Header="Zvanje" Width="100" Binding="{Binding Zvanje}" SortMemberPath="Zvanje"/>
-                            <DataGridTextColumn Header="Email"  Width="280" Binding="{Binding Email}" SortMemberPath="Email"/>
-
+                            <DataGridTextColumn Header="{ns:Loc Name}" Width="100" Binding="{Binding Ime}"  SortMemberPath="Ime"/>
+                            <DataGridTextColumn Header="{ns:Loc Surname}" Width="100" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                            <DataGridTextColumn Header="{ns:Loc Title}" Width="100" Binding="{Binding Zvanje}" SortMemberPath="Zvanje"/>
+                            <DataGridTextColumn Header="{ns:Loc Email}"  Width="280" Binding="{Binding Email}" SortMemberPath="Email"/>
                         </DataGrid.Columns>
                     </DataGrid>
-
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
-                        <Button Content="Prethodna" Click="PrethodnaStranaProfesori_Click" Margin="10"/>
-                        <Button Content="Sledeća" Click="SledecaStranaProfesori_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Previous}" Click="PrethodnaStranaProfesori_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Next}" Click="SledecaStranaProfesori_Click" Margin="10"/>
                     </StackPanel>
                 </Grid>
             </TabItem>
 
-            <TabItem Header="Predmeti">
+            <TabItem Header="{ns:Loc Subjects}">
                 <Grid>
                     <DataGrid Height="350"
                     AutoGenerateColumns ="False"
@@ -170,23 +142,21 @@
                     SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
                     SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Sifra_predmeta" Binding="{Binding Sifra}" SortMemberPath="Sifra"/>
-                            <DataGridTextColumn Header="Naziv_predmeta" Width="140" Binding="{Binding Naziv}" SortMemberPath="Naziv"/>
-                            <DataGridTextColumn Header="Espb" Binding="{Binding Espb}" SortMemberPath="Espb"/>
-                            <DataGridTextColumn Header="Godina izvodjenja" Binding="{Binding GodIzvodjenja}" SortMemberPath="GodIzvodjenja"/>
-                            <DataGridTextColumn Header="Semestar" Width="215" Binding="{Binding Semestar}" SortMemberPath="Semestar"/>
-
+                            <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" SortMemberPath="Sifra"/>
+                            <DataGridTextColumn Header="{ns:Loc Subject Name}" Width="140" Binding="{Binding Naziv}" SortMemberPath="Naziv"/>
+                            <DataGridTextColumn Header="{ns:Loc Espb}" Binding="{Binding Espb}" SortMemberPath="Espb"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding GodIzvodjenja}" SortMemberPath="GodIzvodjenja"/>
+                            <DataGridTextColumn Header="{ns:Loc Semester}" Width="215" Binding="{Binding Semestar}" SortMemberPath="Semestar"/>
                         </DataGrid.Columns>
                     </DataGrid>
-
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
-                        <Button Content="Prethodna" Click="PrethodnaStranaPredmeti_Click" Margin="10"/>
-                        <Button Content="Sledeća" Click="SledecaStranaPredmeti_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Previous}" Click="PrethodnaStranaPredmeti_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Next}" Click="SledecaStranaPredmeti_Click" Margin="10"/>
                     </StackPanel>
                 </Grid>
             </TabItem>
-                
-            <TabItem Header="Studenti">
+
+            <TabItem Header="{ns:Loc Students}">
                 <Grid>
                     <DataGrid Height="350"
                     AutoGenerateColumns ="False"
@@ -197,35 +167,25 @@
                     SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0"
                     CanUserSortColumns="True">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Indeks" Width="80" Binding="{Binding PrintIndex}" SortMemberPath="printIndex"/>
-                            <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
-                            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
-                            <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
-                            <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena,StringFormat=N2}"  SortMemberPath="ProsjecnaOcjena"/>
-
-
-
+                            <DataGridTextColumn Header="{ns:Loc Index}" Width="80" Binding="{Binding PrintIndex}" SortMemberPath="printIndex"/>
+                            <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                            <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                            <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                            <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena,StringFormat=N2}"  SortMemberPath="ProsjecnaOcjena"/>
                         </DataGrid.Columns>
                     </DataGrid>
-
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
-                        <Button Content="Prethodna" Click="PrethodnaStrana_Click" Margin="10"/>
-                        <Button Content="Sledeća" Click="SledecaStrana_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Previous}" Click="PrethodnaStrana_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Next}" Click="SledecaStrana_Click" Margin="10"/>
                     </StackPanel>
                 </Grid>
             </TabItem>
-
-
         </TabControl>
 
-
-
-
         <StatusBar Grid.Row="3" Height="25"  Grid.RowSpan="2">
-
             <StatusBarItem HorizontalAlignment="Left" Margin="0">
-                <TextBlock Text="Studentska služba" HorizontalAlignment="Left" Padding="7,0,0,0" />
+                <TextBlock Text="{ns:Loc Student Service}" HorizontalAlignment="Left" Padding="7,0,0,0" />
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Left">
                 <TextBlock Text="{Binding ViewModel.CurrentTab}" />
@@ -236,4 +196,4 @@
         </StatusBar>
     </Grid>
 
-</Window> 
+</Window>
