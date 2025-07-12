@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using GUI.DTO;
+using GUI.Localization;
 
 namespace GUI.View
 {
@@ -59,7 +60,14 @@ namespace GUI.View
         {
             if (SelectedKatedra == null)
             {
-                MessageBox.Show("Molimo selektujte katedru.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Molimo selektujte katedru.");
+                }
+                else
+                {
+                    MessageBox.Show("Please select a department.");
+                }
                 return;
             }
 
@@ -77,7 +85,14 @@ namespace GUI.View
         {
             if (SelectedKatedra == null)
             {
-                MessageBox.Show("Molimo selektujte katedru.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Molimo selektujte katedru.");
+                }
+                else
+                {
+                    MessageBox.Show("Please select a department.");
+                }
                 return;
             }
 

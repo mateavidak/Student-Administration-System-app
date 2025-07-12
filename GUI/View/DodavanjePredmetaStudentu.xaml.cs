@@ -18,6 +18,7 @@ using CLI.Model;
 using GUI.DTO;
 using CLI.Observer;
 using CLI.DAO;
+using GUI.Localization;
 
 namespace GUI.View
 {
@@ -58,24 +59,9 @@ namespace GUI.View
 
         private void UcitajPredmete()
         {
-            /*  PredmetiZaDodavanje.Clear();
-
-              foreach (var predmet in SviPredmeti)
-              {/*
-                  bool vecIma = Student.SpisakNepolozenihIspita.Any(p => p.PredmetId == predmet.PredmetId) ||
-                                Student.SpisakPolozenihIspita.Any(p => p.PredmetId == predmet.PredmetId);
-
-                  bool odgovarajucaGodina = Student.godinaUpisa >= predmet.GodIzvodjenja;
-
-                  if (!vecIma && odgovarajucaGodina)
-                  {*/
-            //      PredmetiZaDodavanje.Add(predmet);
-            //  }
-            //  }*/
 
             var sviStudentPredmeti = studentpredemtController.DobaviSveStudentPredmete(); 
 
-            // ID-jevi predmeta koje je student već upisao
             var predmetiVecDodata = sviStudentPredmeti
                 .Where(sp => sp.IdStudenta == Student.Id)
                 .Select(sp => sp.IdPredmeta)
@@ -103,21 +89,9 @@ namespace GUI.View
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
-            /*
+
             if (PredmetiListBox.SelectedItem is PredmetDTO selektovani)
             {
-                Student.SpisakNepolozenihIspita.Add(selektovani);
-                studentController.Update(Student.ToStudent());
-                MessageBox.Show("Predmet uspjesno dodat.");
-                Close();
-            }
-            else
-            {
-                MessageBox.Show("Morate izabrati predmet.");
-            }*/
-            if (PredmetiListBox.SelectedItem is PredmetDTO selektovani)
-            {
-                // Kreiraj novi zapis StudentPredmet i dodaj u fajl kroz DAO
                 var noviStudentPredmet = new StudentPredmet
                 {
                     IdStudenta = Student.Id,
@@ -127,13 +101,29 @@ namespace GUI.View
                 studentpredemtController.Add(noviStudentPredmet);
                 PredmetiZaDodavanje.Remove(selektovani);
 
-                MessageBox.Show("Predmet uspešno dodat.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Predmet uspešno dodat.");
+                }
+                else
+                {
+                    MessageBox.Show("Subject successfully added.");
+                }
+
                 DialogResult = true;
                 Close();
+
             }
             else
             {
-                MessageBox.Show("Morate izabrati predmet.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Morate izabrati predmet.");
+                }
+                else
+                {
+                    MessageBox.Show("You must select a subject.");
+                }
             }
 
         }

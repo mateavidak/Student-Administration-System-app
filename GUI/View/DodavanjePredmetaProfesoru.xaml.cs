@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using CLI.Controller;
 using CLI.Model;
 using GUI.DTO;
+using GUI.Localization;
 
 namespace GUI.View
 {
@@ -58,7 +59,14 @@ namespace GUI.View
             var selektovani = PredmetiListBox.SelectedItems.Cast<PredmetDTO>().ToList();
             if (selektovani.Count == 0)
             {
-                MessageBox.Show("Morate izabrati barem jedan predmet.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Morate izabrati barem jedan predmet.");
+                }
+                else
+                {
+                    MessageBox.Show("You must select at least one subject.");
+                }
                 return;
             }
 

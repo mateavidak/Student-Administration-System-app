@@ -16,6 +16,7 @@ using GUI.DTO;
 using CLI.Controller;
 using CLI.Model;
 using System.Net;
+using GUI.Localization;
 
 namespace GUI.View
 {
@@ -56,7 +57,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Profesor can not be created. Not all fields are valid.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Profesor ne može biti kreiran. Nisu sva polja validna.");
+                }
+                else
+                {
+                    MessageBox.Show("Professor can not be created. Not all fields are valid.");
+                }
             }
         }
       
