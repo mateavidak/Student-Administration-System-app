@@ -28,28 +28,8 @@ namespace GUI.View
         private const string SRB = "sr-RS";
         private const string ENG = "en-US";
         public MainWindow SelectedStudent { get; set; }
-        public string prezime;
-        public string ime;
-        public DateOnly datumRodjenja;
-        public string kontaktTelefon;
-        public int adresaId;
-        public string ulica;
-        public string broj;
-        public string grad;
-        public string drzava;
-        public Adresa adresa;
-        public int indeksId;
-        public string oznakaSmjera;
-        public int brojUpisa;
-        public int godinaUpisa;
-        public int Espb;
-        public DateTime dateTime { get; set; }
-        public string Email;
-        public Indeks indeks;
 
-        public double prosjecnaOcjena;
 
-        public int Id;
         public Status statusStudenta { get; set; }
 
 
@@ -83,38 +63,12 @@ namespace GUI.View
         public UpdateStudent(StudentController studentController, StudentDTO selectedStudent, AdresaController adresaController, IndeksController indeksController)
         {
             InitializeComponent();
-            DataContext = this;
             app = (App)Application.Current;
-            Student = new StudentDTO();
-            Student = selectedStudent;
+            this.student = selectedStudent;
+            this.Student = selectedStudent.Clone();
 
-            ime = this.Student.Ime;
-            prezime = this.Student.Prezime;
-            Email = this.Student.EmailAdresa;
-            Id = this.Student.Id;
-            this.datumRodjenja = new DateOnly(datumRodjenja.Year, datumRodjenja.Month, datumRodjenja.Day);
-            kontaktTelefon = this.Student.KontaktTelefon;
 
-            Statusi = new List<Status>();
-            Statusi.Add(Status.B);
-            Statusi.Add(Status.S);
-
-            statusStudenta = this.Student.Status;
-
-            indeksId = this.Student.IndeksId;
-            oznakaSmjera = this.Student.OznakaSmjera;
-            brojUpisa = this.Student.BrojUpisa;
-            godinaUpisa = this.Student.GodinaUpisa;
-            Indeks indeks = new Indeks(indeksId, oznakaSmjera, brojUpisa, godinaUpisa);
-
-            adresaId = this.Student.AdresaId;
-            ulica = this.Student.Ulica;
-            broj = this.Student.Broj;
-            grad = this.Student.Grad;
-            drzava = this.Student.Drzava;
-            Adresa adresa = new Adresa(adresaId, ulica, broj, grad, drzava);
-
-            prosjecnaOcjena = this.Student.ProsjecnaOcjena;
+            DataContext = this;
 
             this.studentController = studentController;
             this.adresaController = adresaController;
@@ -123,8 +77,6 @@ namespace GUI.View
             this.predmetController = new PredmetController();
             this.studentpredmetController = new StudentPredmetController();
 
-
-            //Student = selectedStudent;
 
             UcitajPolozeneIspite();
             UcitajNepolozenePredmete();
@@ -137,20 +89,16 @@ namespace GUI.View
 
             Close();
         }
-        private void Delete_Click(object sender, RoutedEventArgs e)
-        {
-            studentController.Delete(Student.Id);
-
-            Close();
-        }
 
         private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
             if (Student.IsValid)
             {
-                adresaController.Update(Student.ToAdresa());
-                indeksController.Update(Student.ToIndeks());
-                studentController.Update(Student.ToStudent());
+                student = Student;
+
+                adresaController.Update(student.ToAdresa());
+                indeksController.Update(student.ToIndeks());
+                studentController.Update(student.ToStudent());
 
 
 
@@ -234,15 +182,13 @@ namespace GUI.View
                     double prosek = Student.SpisakPolozenihIspita
                         .Average(o => (int)o.Ocjene);
                     Student.ProsjecnaOcjena = prosek;
-                    prosjecnaOcjena = prosek;
         
 
                     ProsjekTextBlock.Text = prosek.ToString("0.00");
                 }
                 else
                 {
-                    prosjecnaOcjena = 5.0;
-                    ProsjekTextBlock.Text = "0";
+                    ProsjekTextBlock.Text = "5.0";
                     Student.ProsjecnaOcjena = 5;
 
                 }
@@ -251,7 +197,7 @@ namespace GUI.View
             }
             else
             {
-                ProsjekTextBlock.Text = "0";
+                ProsjekTextBlock.Text = "5.0";
                 EspbTextBlock.Text = "0";
                 Student.prosjecnaOcjena = 5;
             }
@@ -358,7 +304,7 @@ namespace GUI.View
         private void DodajNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
         {
 
-            var dijalog = new DodavanjePredmetaStudentu(Student, studentController, predmetController,studentpredmetController);
+            var dijalog = new DodavanjePredmetaStudentu(student, studentController, predmetController,studentpredmetController);
 
             dijalog.ShowDialog();
 

@@ -607,7 +607,33 @@ namespace GUI.DTO
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-       
+        public StudentDTO Clone()
+        {
+            return new StudentDTO
+            {
+                Id = this.Id,
+                Ime = this.Ime,
+                Prezime = this.Prezime,
+                EmailAdresa = this.EmailAdresa,
+                DatumRodjenja = this.DatumRodjenja,
+                KontaktTelefon = this.KontaktTelefon,
+                TrenutnaGodinaStudija = this.TrenutnaGodinaStudija,
+                AdresaId = this.AdresaId,
+                Ulica = this.Ulica,
+                Broj = this.Broj,
+                Grad = this.Grad,
+                Drzava = this.Drzava,
+                IndeksId = this.IndeksId,
+                OznakaSmjera = this.OznakaSmjera,
+                BrojUpisa = this.BrojUpisa,
+                GodinaUpisa = this.GodinaUpisa,
+                Status = this.Status,
+                ProsjecnaOcjena = this.ProsjecnaOcjena,
+                SpisakPolozenihIspita = new List<OceneNaIspituDTO>(this.SpisakPolozenihIspita),
+                SpisakNepolozenihIspita = new List<PredmetDTO>(this.SpisakNepolozenihIspita)
+            };
+        }
+
         public StudentDTO(Student student,Indeks indeks,Adresa adresa)
         {
             Id = student.StudentId;
