@@ -32,27 +32,6 @@ namespace GUI.View
         private const string ENG = "en-US";
 
 
-        public string Prezime;
-
-        public string Ime;
-
-        public DateTime DatumRodjenja;
-        public int AdresaId;
-        public string Ulica;
-        public string Broj;
-        public string Grad;
-        public string Drzava;
-        public Adresa Adresa;
-        public string Telefon;
-       
-
-        public string Email;
-
-        public int ProfId;
-
-
-        public string ZvanjeProf;
-        public int GodineStazaProf;
        
 
         private ProfesorController ProfesorController;
@@ -70,30 +49,10 @@ namespace GUI.View
         public UpdateProfesor(ProfesorController profesorcontroller, ProfesorDTO selectedProfesor, AdresaController adresaController, PredmetController predmetController)
         {
             InitializeComponent();
+            this.Profesor = selectedProfesor.Clone();
             DataContext = this;
             app = (App)Application.Current;
-            this.Profesor = selectedProfesor;
-            Prezime = this.Profesor.Prezime;
-            Ime = this.Profesor.Ime;
-            DatumRodjenja = this.Profesor.DatumRodjenja;
 
-            AdresaId = this.Profesor.AdresaId;
-            Ulica = this.Profesor.Ulica;
-            Broj = this.Profesor.Broj;
-            Grad = this.Profesor.Grad;
-            Drzava = this.Profesor.Drzava;
-            Adresa Adresa = new Adresa(AdresaId, Ulica, Broj, Grad, Drzava);
-            this.DatumRodjenja = new DateTime(DatumRodjenja.Year, DatumRodjenja.Month, DatumRodjenja.Day);
-
-            Telefon = this.Profesor.Telefon;
-            Email = this.Profesor.Email;
-            ProfId = this.Profesor.ProfId;
-
-            Zvanje = new List<string> { "Redovan", "Vanredan", "Docent", "Asistent" };
-
-            ZvanjeProf = this.Profesor.Zvanje;
-            GodineStazaProf = this.Profesor.GodineStaza;
-            DataContext = this;
             this.ProfesorController = profesorcontroller;
             this.AdresaController = adresaController;
             this.predmetController = predmetController;
@@ -101,7 +60,9 @@ namespace GUI.View
     
 
         }
-        private void Update_Click(object sender, RoutedEventArgs e)
+
+
+        private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
             if (Profesor.IsValid)
             {
@@ -118,40 +79,7 @@ namespace GUI.View
 
                 MessageBox.Show(msg);
             }
-        }
 
-        private void SaveChanges_Click(object sender, RoutedEventArgs e)
-        {
-            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
-
-            try
-            {
-                ImeTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                PrezimeTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                DatumTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                UlicaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                BrojTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                GradTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                DrzavaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                TelefonTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                EmailTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                LicnaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-                GodStazaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
-
-                var zvanjeBinding = BindingOperations.GetBindingExpression(ZvanjeComboBox, ComboBox.SelectedItemProperty);
-                zvanjeBinding?.UpdateSource();
-
-                AdresaController.Update(Profesor.ToAdresa());
-                ProfesorController.Update(Profesor.ToProfesor());
-                Close();
-            }
-            catch (Exception ex)
-            {
-                string msg = (lang == "sr")
-                    ? "Došlo je do greške: "
-                    : "An error occurred: ";
-                MessageBox.Show(msg + ex.Message);
-            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
