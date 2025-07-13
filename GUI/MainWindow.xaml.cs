@@ -259,23 +259,12 @@ namespace GUI
         {
             Profesori.Clear();
           
-            List<Profesor> sviProfesori = ProfesorController.GetAllProfesori();
             foreach (Profesor profesor in ProfesorController.GetAllProfesori())
             {
                 Adresa adresa = AdresaController.getAddressById(profesor.Adresa.AdresaId);
                 Profesori.Add(new ProfesorDTO(profesor, adresa));
             }
-            
-            List<Predmet> sviPredmeti = PredmetController.DobaviSvePredmete();
 
-           
-            foreach (Predmet predmet in sviPredmeti)
-            {
-                if (predmet.TempProfesorId != null)
-                {
-                    predmet.Profesor = sviProfesori.FirstOrDefault(p => p.ProfId == predmet.TempProfesorId);
-                }
-            }
 
             Predmeti.Clear();
             foreach (Predmet predmet in PredmetController.DobaviSvePredmete())

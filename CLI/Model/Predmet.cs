@@ -95,7 +95,7 @@ namespace CLI.Model
             return csvVrednosti;
         }
 
-        /* staro        public void FromCSV(string[] vrednosti)
+           public void FromCSV(string[] vrednosti)
                 {
                     PredmetId = int.Parse(vrednosti[0]);
                     Sifra =vrednosti[1];
@@ -119,20 +119,7 @@ namespace CLI.Model
                     }
                     Espb = int.Parse(vrednosti[6]);
 
-                }*/
-        public int? TempProfesorId { get; set; } 
-
-        public void FromCSV(string[] vrednosti)
-        {
-            PredmetId = int.Parse(vrednosti[0]);
-            Sifra = vrednosti[1];
-            Naziv = vrednosti[2];
-            Semestar = vrednosti[3] == "Letnji" ? Semestar.Letnji : Semestar.Zimski;
-            GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
-
-            TempProfesorId = string.IsNullOrEmpty(vrednosti[5]) ? null : int.Parse(vrednosti[5]);
-            Espb = int.Parse(vrednosti[6]);
-        }
+                }
 
 
     }

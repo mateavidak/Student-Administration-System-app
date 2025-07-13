@@ -1,23 +1,23 @@
-0|E43|Tehnologije i alati u ma�inskom u�enju|Letnji|4|0|8
-1|E79|Napredni algoritmi i strukture podataka|Zimski|4|0|6
-2|E76|Testiranje softvera|Letnji|1|5|9
-3|E94|Specifikacija i modeliranje softvera|Letnji|3|18|4
-4|E12|Uvod u informacione tehnologije u geomatici|Letnji|3|0|8
-5|E23|Tehnologije i sistemi eUprave|Zimski|1|1|4
-6|E60|Klijentske web tehnologije|Zimski|3|8|5
-7|E75|Internet mre�e|Letnji|1|6|7
-8|E67|XML i veb servisi|Letnji|2|10|10
-9|E51|Metodologije razvoja softvera|Zimski|3|9|4
-10|E74|Uvod u informacione tehnologije u geomatici|Zimski|3|3|8
-11|E17|Poslovna informatika|Letnji|3|4|10
-12|E8|Ma�insko u�enje|Zimski|3|0|10
-13|E19|Soft kompjuting|Letnji|1|2|10
-14|E24|Specifikacija i modeliranje softvera|Zimski|2|9|6
-15|E22|ddInformaciona bezbednost|Letnji|4|3|5
-16|E9|Serverske web tehnologije|Zimski|4|3|4
-17|E37|Objektno orijentisano programiranje 1|Zimski|2|8|7
-18|E5|Servisno orijentisane arhitekture|Letnji|2|6|7
-19|E62|Sistemi bazirani na znanju|Letnji|3|6|4
-20|E22|FDF|Letnji|3|6|43
-21|E22|DSDS|Letnji|3|7|3
-22|E22|VDV|Letnji|4|5|4
+0|E43|Tehnologije i alati u ma�inskom u�enju|Letnji|4|4|8
+1|E79|Napredni algoritmi i strukture podataka|Zimski|4|4|6
+2|E76|Testiranje softvera|Letnji|1|4|9
+3|E94|Specifikacija i modeliranje softvera|Letnji|3||4
+4|E12|Uvod u informacione tehnologije u geomatici|Letnji|3|4|8
+5|E23|Tehnologije i sistemi eUprave|Zimski|1||4
+6|E60|Klijentske web tehnologije|Zimski|3||5
+7|E75|Internet mre�e|Letnji|1||7
+8|E67|XML i veb servisi|Letnji|2||10
+9|E51|Metodologije razvoja softvera|Zimski|3||4
+10|E74|Uvod u informacione tehnologije u geomatici|Zimski|3||8
+11|E17|Poslovna informatika|Letnji|3||10
+12|E8|Ma�insko u�enje|Zimski|3||10
+13|E19|Soft kompjuting|Letnji|1||10
+14|E24|Specifikacija i modeliranje softvera|Zimski|2||6
+15|E22|ddInformaciona bezbednost|Letnji|4||5
+16|E9|Serverske web tehnologije|Zimski|4||4
+17|E37|Objektno orijentisano programiranje 1|Zimski|2||7
+18|E5|Servisno orijentisane arhitekture|Letnji|2||7
+19|E62|Sistemi bazirani na znanju|Letnji|3||4
+20|E22|FDF|Letnji|3||43
+21|E22|DSDS|Letnji|3||3
+22|E22|VDV|Letnji|4||4
