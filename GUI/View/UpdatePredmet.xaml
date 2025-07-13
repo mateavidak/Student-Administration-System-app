@@ -53,25 +53,27 @@
 
 
 
-                <TextBox Grid.Row="0" Grid.Column="1"
-                Text="{Binding Path=Predmet.Sifra}"
-                                                             Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                <TextBox Grid.Row="0" Grid.Column="1" Name="SifraTextBox"
+                Text="{Binding Path=Predmet.Sifra, UpdateSourceTrigger=Explicit}"
+                         
+                Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                
 
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <TextBox Grid.Row="1" Grid.Column="1"
-                Text="{Binding Path=Predmet.Naziv}"
+                <TextBox Grid.Row="1" Grid.Column="1" Name="NazivTextBox"
+                Text="{Binding Path=Predmet.Naziv, UpdateSourceTrigger=Explicit}"
                                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <ComboBox Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar,  Mode=TwoWay}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"  Margin="6,5,10,20">
+                <ComboBox Name="SemestarComboBox" Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar,  Mode=TwoWay, UpdateSourceTrigger=Explicit}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"  Margin="6,5,10,20">
                 </ComboBox>
 
-                <TextBox Grid.Row="3" Grid.Column="1"
-                Text="{Binding Path=Predmet.GodIzvodjenja}"
+                <TextBox Grid.Row="3" Grid.Column="1" Name="GodIzvodjenjaTextBox"
+                Text="{Binding Path=Predmet.GodIzvodjenja, UpdateSourceTrigger=Explicit}"
                                                              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
@@ -83,8 +85,8 @@
 
 
 
-                <TextBox Grid.Row="4" Grid.Column="1"
-                Text="{Binding Path=Predmet.Espb}"
+                <TextBox Grid.Row="4" Grid.Column="1" Name="EspbTextBox"
+                Text="{Binding Path=Predmet.Espb, UpdateSourceTrigger=Explicit}"
                                                              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
