@@ -37,7 +37,6 @@ namespace CLI.Model
 
         public int KatedraId { get; set; }
 
-
         public Profesor()
         {
             PredmetiPredaje = new List<Predmet>();

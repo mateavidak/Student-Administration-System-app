@@ -25,8 +25,11 @@ namespace CLI.Model
 
         public int Espb { get; set; }
 
+        public int? ProfesorId => Profesor?.ProfId;
 
-       
+
+
+
         public List<Student> Polozili { get; set; }
 
         public List<Student> NisuPolozili { get; set; }
@@ -92,30 +95,45 @@ namespace CLI.Model
             return csvVrednosti;
         }
 
+        /* staro        public void FromCSV(string[] vrednosti)
+                {
+                    PredmetId = int.Parse(vrednosti[0]);
+                    Sifra =vrednosti[1];
+                    Naziv = vrednosti[2];
+                    if (vrednosti[3].Equals("Letnji"))
+                        Semestar = Semestar.Letnji;
+                    else
+                        Semestar = Semestar.Zimski;
+                    GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
+
+                    if (string.IsNullOrEmpty(vrednosti[5]))
+                        Profesor = null;
+                    else
+                    {
+                        if (Profesor == null)
+                        {
+                            Profesor = new Profesor(); // Inicijalizujte objekat Profesor
+                        }
+
+                        Profesor.ProfId = int.Parse(vrednosti[5]);
+                    }
+                    Espb = int.Parse(vrednosti[6]);
+
+                }*/
+        public int? TempProfesorId { get; set; } 
+
         public void FromCSV(string[] vrednosti)
         {
             PredmetId = int.Parse(vrednosti[0]);
-            Sifra =vrednosti[1];
+            Sifra = vrednosti[1];
             Naziv = vrednosti[2];
-            if (vrednosti[3].Equals("Letnji"))
-                Semestar = Semestar.Letnji;
-            else
-                Semestar = Semestar.Zimski;
+            Semestar = vrednosti[3] == "Letnji" ? Semestar.Letnji : Semestar.Zimski;
             GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
 
-            if (string.IsNullOrEmpty(vrednosti[5]))
-                Profesor = null;
-            else
-            {
-                if (Profesor == null)
-                {
-                    Profesor = new Profesor(); // Inicijalizujte objekat Profesor
-                }
-
-                Profesor.ProfId = int.Parse(vrednosti[5]);
-            }
+            TempProfesorId = string.IsNullOrEmpty(vrednosti[5]) ? null : int.Parse(vrednosti[5]);
             Espb = int.Parse(vrednosti[6]);
-
         }
+
+
     }
 }
