@@ -434,6 +434,28 @@ namespace GUI.DTO
             GodineStaza = profesor.GodineStaza;
         }
 
+        public ProfesorDTO Clone()
+        {
+            return new ProfesorDTO
+            {
+                ProfId = this.ProfId,
+                Prezime = this.Prezime,
+                Ime = this.Ime,
+                DatumRodjenja = this.DatumRodjenja,
+                adresaId = this.adresaId,
+                ulica = this.ulica,
+                broj = this.broj,
+                grad = this.grad,
+                drzava = this.drzava,
+                telefon = this.telefon,
+                Email = this.Email,
+                brojLicneKarte = this.brojLicneKarte,
+                zvanje = this.zvanje,
+                GodineStaza = this.GodineStaza
+            };
+        }
+
+
         protected virtual void OnPropertyChanged(string name)
         {
             if (PropertyChanged != null)
