@@ -42,7 +42,7 @@ namespace GUI.View
 
             // Učitaj sve predmete koje niko ne predaje
             var sviPredmeti = predmetController.DobaviSvePredmete()
-                .Where(p => p.Profesor == null)
+                .Where(p => p.Profesor == null || p.Profesor.ProfId==-1)
                 .Select(p => new PredmetDTO(p))
                 .ToList();
 

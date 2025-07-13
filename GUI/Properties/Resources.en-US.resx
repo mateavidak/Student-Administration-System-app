@@ -379,7 +379,7 @@
     <value>Total Espb:</value>
   </data>
   <data name="Average Grade:" xml:space="preserve">
-    <value />
+    <value>Average Grade:</value>
   </data>
   <data name="Not Passed" xml:space="preserve">
     <value>Not Passed</value>
