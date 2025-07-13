@@ -11,7 +11,7 @@
 10|ČUČUŠKA|2|KLOKA|Bosna i Hercegovina
 11|IVE ANDRIĆA|25|BUNUŠKI ČIFLUK|Bosna i Hercegovina
 12|DARINKE BOROVI�|40|LJUBINI�|Bosna i Hercegovina
-13|VASE STAJIĆA|8|ADA|Bosna i Hercegovina
+13|VASE STAJIĆA PROMJENA|8|ADA|Bosna i Hercegovina
 14|PARTIZANSKA|40|PIROT|Bosna i Hercegovina
 15|FUTOŠKA|49|KOVAČEVAC|Crna Gora
 16|MIRE ALE�KOVI�|67|VELIKA REMETA|Srbija

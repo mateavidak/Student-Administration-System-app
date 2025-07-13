@@ -36,31 +36,12 @@ namespace GUI.View
         private const string SRB = "sr-RS";
         private const string ENG = "en-US";
 
-        public string Sifra;
-
-        public string Naziv;
-
-        public Semestar SemestarPredmeta;
-        public int GodIzvodjenja;
-        public Profesor profesorPredmeta;
-        public int EspbPredmeta;
-     
-
-
-        public int PredmetId;
-
-
- 
-
-
-     
-
-        //public List<string> Semestri { get; set; } = new List<string> { "Letnji", "Zimski" };
 
         public List<Semestar> Semestri { get; set; } = Enum.GetValues(typeof(Semestar)).Cast<Semestar>().ToList();
 
 
         public PredmetDTO Predmet { get; set; }
+
         private PredmetController predmetController;
         private ProfesorController profesorController;
 
@@ -80,11 +61,9 @@ namespace GUI.View
             DataContext = this;
             app = (App)Application.Current;
 
-            this.Predmet = selectedPredmet;
-            Sifra = this.Predmet.Sifra;
-            Naziv = this.Predmet.Naziv;
-            GodIzvodjenja = this.Predmet.GodIzvodjenja;
-            EspbPredmeta = this.Predmet.Espb;
+            // this.Predmet = selectedPredmet;
+            this.Predmet = selectedPredmet.Clone();
+
             this.predmetController = predmetController;
             this.profesorController = profesorController;
             Predmet = selectedPredmet;

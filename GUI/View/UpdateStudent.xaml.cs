@@ -64,7 +64,6 @@ namespace GUI.View
         {
             InitializeComponent();
             app = (App)Application.Current;
-            this.student = selectedStudent;
             this.Student = selectedStudent.Clone();
 
 
@@ -94,11 +93,10 @@ namespace GUI.View
         {
             if (Student.IsValid)
             {
-                student = Student;
 
-                adresaController.Update(student.ToAdresa());
-                indeksController.Update(student.ToIndeks());
-                studentController.Update(student.ToStudent());
+                adresaController.Update(Student.ToAdresa());
+                indeksController.Update(Student.ToIndeks());
+                studentController.Update(Student.ToStudent());
 
 
 
@@ -118,11 +116,7 @@ namespace GUI.View
             }
         }
 
-        private void Update_Click(object sender, RoutedEventArgs e)
-        {
-            studentController.Update(Student.ToStudent());
-            Close();
-        }
+
 
         private void UcitajPolozeneIspite()
         {
@@ -304,7 +298,7 @@ namespace GUI.View
         private void DodajNepolozeniPredmet_Click(object sender, RoutedEventArgs e)
         {
 
-            var dijalog = new DodavanjePredmetaStudentu(student, studentController, predmetController,studentpredmetController);
+            var dijalog = new DodavanjePredmetaStudentu(Student, studentController, predmetController,studentpredmetController);
 
             dijalog.ShowDialog();
 

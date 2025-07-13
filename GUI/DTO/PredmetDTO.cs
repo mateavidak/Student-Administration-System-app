@@ -125,6 +125,7 @@ namespace GUI.DTO
         private Regex _NameRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž0-9]+");
         private Regex _NameRegex2 = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _Sifra = new Regex("[E][0-9]{1,2}");
+        private Regex _godStudijaRegex = new Regex("^[1-4]$");
 
 
         public string this[string columnName]
@@ -157,8 +158,8 @@ namespace GUI.DTO
                             return "Format nije ispravan. Pokusajte ponovo!";
                         break;
                     case "GodIzvodjenja":
-                        if (GodIzvodjenja < 0)
-                            return GetValidationMessage("Godina izvođenja predmeta mora biti pozitivna vrednost!", "Year of execution must be a positive value!");
+                        if (!_godStudijaRegex.IsMatch(GodIzvodjenja.ToString()))
+                            return GetValidationMessage("Godina izvođenja predmeta mora biti između 1-4!", "Year of execution must be a between 1 and 4 value!");
                         break;
 
                     case "Espb":
@@ -233,14 +234,22 @@ namespace GUI.DTO
             Espb = predmet.Espb;
             Prikaz = sifra + " - " + naziv;
         }
-        /*
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+
+        public PredmetDTO Clone()
         {
-            if (PropertyChanged != null)
+            return new PredmetDTO
             {
-                PropertyChanged?.Inv(this, new PropertyChangedEventArgs(propertyName));
-            }
-        }*/
+                PredmetId = this.PredmetId,
+                Sifra = this.Sifra,
+                Naziv = this.Naziv,
+                Semestar = this.Semestar,
+                GodIzvodjenja = this.GodIzvodjenja,
+                Profesor = this.Profesor,
+                Espb = this.Espb,
+                Prikaz = this.Prikaz
+            };
+        }
+
 
         protected virtual void OnPropertyChanged(string name)
         {
