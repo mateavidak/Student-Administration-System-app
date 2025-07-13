@@ -32,27 +32,6 @@ namespace GUI.View
     public partial class UpdatePredmet : Window, INotifyPropertyChanged
     {
 
-        public string Sifra;
-
-        public string Naziv;
-
-        public Semestar SemestarPredmeta;
-        public int GodIzvodjenja;
-        public Profesor profesorPredmeta;
-        public int EspbPredmeta;
-     
-
-
-        public int PredmetId;
-
-
- 
-
-
-     
-
-        //public List<string> Semestri { get; set; } = new List<string> { "Letnji", "Zimski" };
-
         public List<Semestar> Semestri { get; set; } = Enum.GetValues(typeof(Semestar)).Cast<Semestar>().ToList();
 
 
@@ -75,11 +54,6 @@ namespace GUI.View
             InitializeComponent();
             DataContext = this;
 
-            this.Predmet = selectedPredmet;
-            Sifra = this.Predmet.Sifra;
-            Naziv = this.Predmet.Naziv;
-            GodIzvodjenja = this.Predmet.GodIzvodjenja;
-            EspbPredmeta = this.Predmet.Espb;
             this.predmetController = predmetController;
             this.profesorController = profesorController;
             Predmet = selectedPredmet;
@@ -103,7 +77,7 @@ namespace GUI.View
         private void DodajProfu_Click(object sender, RoutedEventArgs e)
         {
             IzborProfesoraZaPredmet studentiUpdate = new IzborProfesoraZaPredmet(Predmet, profesorController, predmetController);
-            studentiUpdate.Owner = this;  // Set the owner to MainWindow
+            studentiUpdate.Owner = this;  
             studentiUpdate.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             studentiUpdate.ShowDialog();
             if (Predmet.Profesor.Ime != string.Empty)
@@ -138,20 +112,8 @@ namespace GUI.View
             // ZA VALIDACIJU
             if (Predmet.IsValid)
             {
-                predmetController.Add(Predmet.ToPredmet());
-                Close();
-            }
-            else
-            {
-                MessageBox.Show("Došlo je do greške");
-            }
-        }
 
-        
-        private void SaveChanges_Click(object sender, RoutedEventArgs e)
-        {
-            if(Predmet.IsValid) 
-            {
+
                 profesorController.Save();
                 predmetController.Update(Predmet.ToPredmet());
                 Close();
