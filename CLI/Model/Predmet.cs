@@ -106,18 +106,18 @@ namespace CLI.Model
                         Semestar = Semestar.Zimski;
                     GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
 
-                    if (string.IsNullOrEmpty(vrednosti[5]))
-                        Profesor = null;
-                    else
-                    {
-                        if (Profesor == null)
-                        {
-                            Profesor = new Profesor(); // Inicijalizujte objekat Profesor
-                        }
-
-                        Profesor.ProfId = int.Parse(vrednosti[5]);
-                    }
-                    Espb = int.Parse(vrednosti[6]);
+            if (string.IsNullOrEmpty(vrednosti[5]))
+            {
+      
+                Profesor = null;  
+                Profesor = new Profesor() { ProfId = -1 };
+            }
+            else
+            {
+                Profesor = new Profesor();
+                Profesor.ProfId = int.Parse(vrednosti[5]);
+            }
+            Espb = int.Parse(vrednosti[6]);
 
                 }
 

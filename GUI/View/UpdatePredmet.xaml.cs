@@ -68,7 +68,7 @@ namespace GUI.View
             this.profesorController = profesorController;
             if (Predmet.Profesor != null)
             {
-                if (string.IsNullOrEmpty(Predmet.Profesor.Ime))
+                if (string.IsNullOrEmpty(Predmet.Profesor.Ime) && Predmet.Profesor.ProfId >= 0)
                 {
                     Predmet.Profesor = profesorController.GetProfesorById(Predmet.Profesor.ProfId);
                 }
