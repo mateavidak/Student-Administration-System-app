@@ -4,25 +4,26 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="StudentUslovPredmet" Height="450" Width="800">
+        Title="{ns:Loc Course Prerequisite}" Height="450" Width="800">
     <Grid>
         <DockPanel Margin="10,20,10,35">
             <TabControl x:Name="Tab">
-                <TabItem Header="Izaberi drugi predmet">
+                <TabItem Header="{ns:Loc Choose Another Subject}">
                     <StackPanel Margin="20,95,20,10">
 
-                        <Label Content="Prvi predmet" />
+                        <Label Content="{ns:Loc First Subject}" />
                         <TextBox x:Name="PrviPredmetTextBox" IsReadOnly="True"/>
 
-                        <Label Content="Drugi predmet" />
+                        <Label Content="{ns:Loc Second Subject}" />
                         <ComboBox x:Name="DrugiPredmetComboBox" />
 
-                        <Button Content="Potvrdi" Click="Potvrdi_Click" HorizontalAlignment="Center" Margin="0,35,0,0" Width="60" Height="30"/>
+                        <Button Content="{ns:Loc Confirm}" Click="Potvrdi_Click" HorizontalAlignment="Center" Margin="0,35,0,0" Width="60" Height="30"/>
                     </StackPanel>
                 </TabItem>
 
-                <TabItem Header="Studenti koji slusaju oba predmeta">
+                <TabItem Header="{ns:Loc Students Attending Both Courses}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
@@ -39,18 +40,18 @@
                               SelectedItem="{Binding SelectedStudent1, UpdateSourceTrigger=PropertyChanged}"
                               SelectionMode="Single" IsReadOnly="True">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Indeks" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
-                                <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
-                                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
-                                <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
-                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
-                                <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                                <DataGridTextColumn Header="{ns:Loc Current Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </TabItem>
 
-                <TabItem Header="Polozili 1.">
+                <TabItem Header="{ns:Loc Passed the First Course}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
@@ -68,18 +69,18 @@
                               SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
                               SelectionMode="Single" IsReadOnly="True">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Indeks" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
-                                <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
-                                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
-                                <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
-                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
-                                <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                                <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </TabItem>
 
-                <TabItem Header="Polozili 2.">
+                <TabItem Header="{ns:Loc Passed the Second Course}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
@@ -96,12 +97,12 @@
                               SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
                               SelectionMode="Single" IsReadOnly="True">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Indeks" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
-                                <DataGridTextColumn Header="Ime" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
-                                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
-                                <DataGridTextColumn Header="Godina studija" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
-                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status"/>
-                                <DataGridTextColumn Header="Prosek" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                                <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>

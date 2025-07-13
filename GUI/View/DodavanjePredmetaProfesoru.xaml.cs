@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using CLI.Controller;
 using CLI.Model;
 using GUI.DTO;
+using GUI.Localization;
 
 namespace GUI.View
 {
@@ -23,6 +24,9 @@ namespace GUI.View
     /// </summary>
     public partial class DodavanjePredmetaProfesoru : Window
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ObservableCollection<PredmetDTO> DostupniPredmeti { get; set; }
         public ObservableCollection<PredmetDTO> SelektovaniPredmeti { get; set; } = new();
         private readonly ProfesorDTO profesor;
@@ -32,7 +36,7 @@ namespace GUI.View
         {
             InitializeComponent();
 
-
+            app = (App)Application.Current;
             this.profesor = profesorDTO;
             this.predmetController = new PredmetController();
 
@@ -55,7 +59,14 @@ namespace GUI.View
             var selektovani = PredmetiListBox.SelectedItems.Cast<PredmetDTO>().ToList();
             if (selektovani.Count == 0)
             {
-                MessageBox.Show("Morate izabrati barem jedan predmet.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Morate izabrati barem jedan predmet.");
+                }
+                else
+                {
+                    MessageBox.Show("You must select at least one subject.");
+                }
                 return;
             }
 

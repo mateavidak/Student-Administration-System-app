@@ -23,6 +23,10 @@ namespace GUI.View
     /// </summary>
     public partial class ProfesorStudenti : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ObservableCollection<StudentDTO> Studenti { get; set; }
         public ProfesorDTO selectedProfesor;
         private PredmetController predmetController;
@@ -36,10 +40,9 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             this.selectedProfesor = selectedProfesor;
-            //predmetController = new PredmetController();
-            //studentController = new StudentController();
-            //studentPredmetController = new StudentPredmetController();
+
             this.predmetController = predmetController;
             this.studentController = studentController;
             this.studentPredmetController = studentPredmetController;
@@ -91,7 +94,7 @@ namespace GUI.View
 
         private void PretraziDugmeStudent()
         {
-            string tekst = PretragaTextBox.Text.Trim(); // TextBox za pretragu
+            string tekst = PretragaTextBox.Text.Trim(); 
             if (string.IsNullOrWhiteSpace(tekst))
             {
                 StudentiDataGrid.ItemsSource = Studenti;

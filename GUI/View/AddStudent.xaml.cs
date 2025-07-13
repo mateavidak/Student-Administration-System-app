@@ -15,11 +15,16 @@ using System.Windows.Shapes;
 using GUI.DTO;
 using CLI.Controller;
 using CLI.Model;
+using GUI.Localization;
 
 namespace GUI.View
 {
     public partial class AddStudent : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public StudentDTO Student { get; set; }
 
         private StudentController studentController;
@@ -35,6 +40,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             Student = new StudentDTO();
             this.studentController = studentController;
             this.indeksController = indeksController;
@@ -58,7 +64,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Student can not be created. Not all fields are valid.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Student ne može biti kreiran. Nisu sva polja validna.");
+                }
+                else
+                {
+                    MessageBox.Show("Student can not be created. Not all fields are valid.");
+                }
             }
         }
 

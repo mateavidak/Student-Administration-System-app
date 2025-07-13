@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="Dodaj studenta" Height="567" Width="819">
+        Title="{ns:Loc Add Student}" Height="567" Width="819">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
@@ -40,24 +41,24 @@
 
 
         </Grid.RowDefinitions>
-        <Label Grid.Row="0" Grid.Column="0">Ime</Label>
-        <Label Grid.Row="1" Grid.Column="0">Prezime</Label>
-        <Label Grid.Row="2" Grid.Column="0">Datum rodjenja</Label>
-        <Label Grid.Row="3" Grid.Column="0">Kontakt telefona</Label>
-        <Label Grid.Row="4" Grid.Column="0">Email adresa</Label>
-        <Label Grid.Row="5" Grid.Column="0">Trenutna godina studija</Label>
-        <Label Grid.Row="6" Grid.Column="0">Status</Label>
+        <Label Grid.Row="0" Grid.Column="0" Content="{ns:Loc Name}"></Label>
+        <Label Grid.Row="1" Grid.Column="0" Content="{ns:Loc Surname}"></Label>
+        <Label Grid.Row="2" Grid.Column="0" Content="{ns:Loc Date of Birth}"></Label>
+        <Label Grid.Row="3" Grid.Column="0" Content="{ns:Loc Telephone}"></Label>
+        <Label Grid.Row="4" Grid.Column="0" Content="{ns:Loc Email}"></Label>
+        <Label Grid.Row="5" Grid.Column="0" Content="{ns:Loc Current Year of Study}"></Label>
+        <Label Grid.Row="6" Grid.Column="0" Content="{ns:Loc Status}"></Label>
 
 
-        <Label Grid.Row="7" Grid.Column="0">Oznaka smjera</Label>
-        <Label Grid.Row="8" Grid.Column="0">Broj upisa</Label>
-        <Label Grid.Row="9" Grid.Column="0">Godina Upisa</Label>
+        <Label Grid.Row="7" Grid.Column="0" Content="{ns:Loc Major Code}"></Label>
+        <Label Grid.Row="8" Grid.Column="0" Content="{ns:Loc Enrollment Number}"></Label>
+        <Label Grid.Row="9" Grid.Column="0" Content="{ns:Loc Enrollment Year}"></Label>
 
-        <Label Grid.Row="1" Grid.Column="2" Content="&#x9;Adresa:"/>
-        <Label Grid.Row="2" Grid.Column="2" Content="&#x9;&#x9;Ulica"/>
-        <Label Grid.Row="3" Grid.Column="2" Content="&#x9;&#x9;Broj"/>
-        <Label Grid.Row="4" Grid.Column="2" Content="&#x9;&#x9;Grad"/>
-        <Label Grid.Row="5" Grid.Column="2" Content="&#x9;&#x9;Drzava"/>
+        <Label Grid.Row="1" Grid.Column="2" Content="{ns:Loc Address}" Padding="20,0,0,0"/>
+        <Label Grid.Row="2" Grid.Column="2" Content="{ns:Loc Street}" Padding="40,0,0,0"/>
+        <Label Grid.Row="3" Grid.Column="2" Content="{ns:Loc Number}" Padding="40,0,0,0"/>
+        <Label Grid.Row="4" Grid.Column="2" Content="{ns:Loc City}" Padding="40,0,0,0"/>
+        <Label Grid.Row="5" Grid.Column="2" Content="{ns:Loc State}" Padding="40,0,0,0"/>
 
 
 

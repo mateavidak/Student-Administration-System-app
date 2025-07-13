@@ -14,6 +14,7 @@ using System.Windows.Shapes;
 using CLI.Controller;
 using CLI.Model;
 using GUI.DTO;
+using GUI.Localization;
 
 namespace GUI.View
 {
@@ -22,6 +23,11 @@ namespace GUI.View
     /// </summary>
     public partial class ProfesoriZaKatedre : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+
         private List<ProfesorDTO> profesori;
         private KatedraDTO katedra;
 
@@ -32,37 +38,49 @@ namespace GUI.View
         public ProfesoriZaKatedre(List<ProfesorDTO> profesori, KatedraDTO katedra)
         {
             InitializeComponent();
+            app = (App)Application.Current;
             this.profesori = profesori;
             this.katedra = katedra;
             ProfesoriDataGrid.ItemsSource = profesori;
         }
 
-
         private void PostaviSefa_Click(object sender, RoutedEventArgs e)
         {
+            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
+
             if (ProfesoriDataGrid.SelectedItem is not ProfesorDTO selektovan)
             {
-                MessageBox.Show("Molimo selektujte profesora.");
+                if (lang == "sr")
+                    MessageBox.Show("Molimo selektujte profesora.");
+                else
+                    MessageBox.Show("Please select a professor.");
                 return;
             }
 
             if (katedra.SefKatedre == selektovan.ProfId)
             {
-                MessageBox.Show($"Profesor {selektovan.Ime} {selektovan.Prezime} je već šef katedre.");
+                if (lang == "sr")
+                    MessageBox.Show($"Profesor {selektovan.Ime} {selektovan.Prezime} je već šef katedre.");
+                else
+                    MessageBox.Show($"Professor {selektovan.Ime} {selektovan.Prezime} is already the head of the department.");
                 return;
             }
 
-
             if (selektovan.Zvanje != "Redovan" && selektovan.Zvanje != "Vanredan")
             {
-                MessageBox.Show("Profesor mora imati zvanje redovnog ili vanrednog profesora.");
+                if (lang == "sr")
+                    MessageBox.Show("Profesor mora imati zvanje redovnog ili vanrednog profesora.");
+                else
+                    MessageBox.Show("The professor must hold the title of full or associate professor.");
                 return;
             }
 
             if (selektovan.GodineStaza < 5)
-
             {
-                MessageBox.Show("Profesor mora imati najmanje 5 godina radnog staža.");
+                if (lang == "sr")
+                    MessageBox.Show("Profesor mora imati najmanje 5 godina radnog staža.");
+                else
+                    MessageBox.Show("The professor must have at least 5 years of work experience.");
                 return;
             }
 
@@ -70,9 +88,14 @@ namespace GUI.View
             katedra.SefKatedre = selektovan.ProfId;
             katedraController.Update(katedra.ToKatedra());
             katedra.ImePrezimeSefa = selektovan.Ime + " " + selektovan.Prezime;
-            MessageBox.Show($"Profesor {selektovan.Ime} {selektovan.Prezime} postavljen za šefa katedre.");
-            Close();
 
+            if (lang == "sr")
+                MessageBox.Show($"Profesor {selektovan.Ime} {selektovan.Prezime} postavljen za šefa katedre.");
+            else
+                MessageBox.Show($"Professor {selektovan.Ime} {selektovan.Prezime} has been assigned as the head of the department.");
+
+            Close();
         }
+
     }
 }

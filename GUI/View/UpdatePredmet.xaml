@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="UpdatePredmet" Height="450" Width="800">
+        Title="{ns:Loc Update Subject}" Height="450" Width="800">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
@@ -19,7 +20,7 @@
     </Window.Resources>
 
     <TabControl x:Name="TabControl_IzmenaProfesora">
-        <TabItem Header="Informacije" Margin="-2,-4,-2,0">
+        <TabItem Header="{ns:Loc Information}" Margin="-2,-4,-2,0">
 
 
 
@@ -44,62 +45,64 @@
                 </Grid.RowDefinitions>
 
 
-                <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Sifra predmeta"></Label>
-                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"  Content="Naziv predmeta"></Label>
-                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Semestar"></Label>
-                <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Godina izvodjenja"></Label>
-                <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Content="Espb"></Label>
+                <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Subject Code}"></Label>
+                <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"  Content="{ns:Loc Subject Name}"></Label>
+                <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Semester}"></Label>
+                <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Year of Study}"></Label>
+                <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2"  Content="{ns:Loc Espb}"></Label>
 
 
 
-                <TextBox Grid.Row="0" Grid.Column="1"
-                Text="{Binding Path=Predmet.Sifra}"
-                                                             Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                <TextBox Grid.Row="0" Grid.Column="1" Name="SifraTextBox"
+                Text="{Binding Path=Predmet.Sifra, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                         
+                Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                
 
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <TextBox Grid.Row="1" Grid.Column="1"
-                Text="{Binding Path=Predmet.Naziv}"
+                <TextBox Grid.Row="1" Grid.Column="1" Name="NazivTextBox"
+                Text="{Binding Path=Predmet.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <ComboBox Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar}" Margin="6,5,10,20">
+                <ComboBox Name="SemestarComboBox" Height="25" Grid.Row="2" Grid.Column="2" ItemsSource="{Binding Semestri}" SelectedItem="{Binding Predmet.Semestar,  Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}"  Margin="6,5,10,20">
                 </ComboBox>
 
-                <TextBox Grid.Row="3" Grid.Column="1"
-                Text="{Binding Path=Predmet.GodIzvodjenja}"
+                <TextBox Grid.Row="3" Grid.Column="1" Name="GodIzvodjenjaTextBox"
+                Text="{Binding Path=Predmet.GodIzvodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                                                              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Content="Predmetni profesor"></Label>
+                <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Content="{ns:Loc Professor}"></Label>
 
                 <TextBox x:Name="ProfaString" Margin="6,10,10,10" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Height="25" IsReadOnly="True" Grid.Row="5" Grid.Column="1"/>
 
 
 
-                <TextBox Grid.Row="4" Grid.Column="1"
-                Text="{Binding Path=Predmet.Espb}"
+                <TextBox Grid.Row="4" Grid.Column="1" Name="EspbTextBox"
+                Text="{Binding Path=Predmet.Espb, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                                                              Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
 
                 Margin="6,10,10,10">
                 </TextBox>
 
-                <Button Grid.Row="7" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Sacuvaj</Button>
-                <Button Grid.Row="7" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="37,13,0,8" Grid.Column="1">Ponisti</Button>
+                <Button Grid.Row="7" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8" Content="{ns:Loc Save}"></Button>
+                <Button Grid.Row="7" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="37,13,0,8" Grid.Column="1" Content="{ns:Loc Cancel}"></Button>
 
                 
 
-                <Button x:Name="DodajDugme" Content="Dodaj profesora" 
+                <Button x:Name="DodajDugme" Content="{ns:Loc Add Professor}" 
                 HorizontalAlignment="Left" VerticalAlignment="Center"
                 Width="110" Height="35" FontSize="14" Click="DodajProfu_Click"
                 Grid.Row="6" Grid.Column="1" Margin="50,0,0,0"/>
 
-                <Button x:Name="ObrisiDugme" Content="Obrisi profesora" 
+                <Button x:Name="ObrisiDugme" Content="{ns:Loc Remove Professor}" 
                 HorizontalAlignment="Left" VerticalAlignment="Center"
                 Width="103" Height="35" FontSize="12" Click="ObrisiProfu_Click"
                 Grid.Row="6" Grid.Column="1" Margin="197,0,0,0"/>

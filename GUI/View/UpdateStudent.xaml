@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="UpdateStudent" Height="476" Width="674">
+        Title="{ns:Loc Update Student}" Height="476" Width="674">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
@@ -21,7 +22,7 @@
 
     <Grid>
         <TabControl x:Name="TabControl_Student">
-            <TabItem Header="Informacije">
+            <TabItem Header="{ns:Loc Information}">
 
 
                 <Grid Margin="0,0,5,0" Height="421">
@@ -51,138 +52,138 @@
 
 
                     </Grid.RowDefinitions>
-                    <Label Grid.Row="0" Grid.Column="0">Ime</Label>
-                    <Label Grid.Row="1" Grid.Column="0">Prezime</Label>
-                    <Label Grid.Row="2" Grid.Column="0">Datum rodjenja</Label>
-                    <Label Grid.Row="3" Grid.Column="0">Kontakt telefona</Label>
-                    <Label Grid.Row="4" Grid.Column="0">Email adresa</Label>
-                    <Label Grid.Row="5" Grid.Column="0">Trenutna godina studija</Label>
-                    <Label Grid.Row="6" Grid.Column="0">Status</Label>
+                    <Label Grid.Row="0" Grid.Column="0" Content="{ns:Loc Name}"></Label>
+                    <Label Grid.Row="1" Grid.Column="0" Content="{ns:Loc Surname}"></Label>
+                    <Label Grid.Row="2" Grid.Column="0" Content="{ns:Loc Date of Birth}"></Label>
+                    <Label Grid.Row="3" Grid.Column="0" Content="{ns:Loc Telephone}"></Label>
+                    <Label Grid.Row="4" Grid.Column="0" Content="{ns:Loc Email}"></Label>
+                    <Label Grid.Row="5" Grid.Column="0" Content="{ns:Loc Current Year of Study}"></Label>
+                    <Label Grid.Row="6" Grid.Column="0" Content="{ns:Loc Status}"></Label>
 
-                    <Label Grid.Row="7" Grid.Column="0">Oznaka smjera</Label>
-                    <Label Grid.Row="8" Grid.Column="0">Broj upisa</Label>
-                    <Label Grid.Row="9" Grid.Column="0">Godina upisa</Label>
+                    <Label Grid.Row="7" Grid.Column="0" Content="{ns:Loc Major Code}"></Label>
+                    <Label Grid.Row="8" Grid.Column="0" Content="{ns:Loc Enrollment Number}"></Label>
+                    <Label Grid.Row="9" Grid.Column="0" Content="{ns:Loc Enrollment Year}"></Label>
 
-                    <Label Grid.Row="0" Grid.Column="2" Content="&#x9;Adresa:"/>
-                    <Label Grid.Row="1" Grid.Column="2" Content="&#x9;Ulica"/>
-                    <Label Grid.Row="2" Grid.Column="2" Content="&#x9;Broj"/>
-                    <Label Grid.Row="3" Grid.Column="2" Content="&#x9;Grad"/>
-                    <Label Grid.Row="4" Grid.Column="2" Content="&#x9;Drzava"/>
+                    <Label Grid.Row="0" Grid.Column="2" Content="{ns:Loc Address}" Padding="20, 0, 0, 0"/>
+                    <Label Grid.Row="1" Grid.Column="2" Content="{ns:Loc Street}" Padding="50, 0, 0, 0"/>
+                    <Label Grid.Row="2" Grid.Column="2" Content="{ns:Loc Number}" Padding="50, 0, 0, 0"/>
+                    <Label Grid.Row="3" Grid.Column="2" Content="{ns:Loc City}" Padding="50, 0, 0, 0"/>
+                    <Label Grid.Row="4" Grid.Column="2" Content="{ns:Loc State}" Padding="50, 0, 0, 0"/>
 
 
 
                     <TextBox Grid.Row="0" Grid.Column="1"
-                 Text="{Binding Path=Student.Ime}"
+                 Text="{Binding Path=Student.Ime, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20" Name="txtIme">
                     </TextBox>
                     <TextBox Grid.Row="1" Grid.Column="1"
-                 Text="{Binding Path=Student.Prezime}"
+                 Text="{Binding Path=Student.Prezime, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20" Name="txtPrezime">
                     </TextBox>
                     <TextBox Grid.Row="2" Grid.Column="1"
-                    Text="{Binding Path=Student.DatumRodjenja}"
+                    Text="{Binding Path=Student.DatumRodjenja, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtDatum">
                     </TextBox>
 
                     <TextBox Grid.Row="3" Grid.Column="1"
-                    Text="{Binding Path=Student.KontaktTelefon}"
+                    Text="{Binding Path=Student.KontaktTelefon, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtTelefon">
                     </TextBox>
                     <TextBox Grid.Row="4" Grid.Column="1"
-                    Text="{Binding Path=Student.EmailAdresa}"
+                    Text="{Binding Path=Student.EmailAdresa, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtEmail">
                     </TextBox>
 
                     <TextBox Grid.Row="5" Grid.Column="1"
-                    Text="{Binding Path=Student.TrenutnaGodinaStudija}"
+                    Text="{Binding Path=Student.TrenutnaGodinaStudija, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtGodinaStudija">
                     </TextBox>
-    
-                    <ComboBox Grid.Row="6" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Status, Mode=TwoWay}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20" Name="StatusComboBox" >
+
+                    <ComboBox Grid.Row="6" Grid.Column="1" ItemsSource="{Binding Statusi}" SelectedItem="{Binding Student.Status, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}" Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="0,0,0,20" Name="StatusComboBox" >
                     </ComboBox>
 
                     <TextBox Grid.Row="7" Grid.Column="1"
-                    Text="{Binding Path=Student.OznakaSmjera}"
+                    Text="{Binding Path=Student.OznakaSmjera, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtOznakaSmera">
                     </TextBox>
 
                     <TextBox Grid.Row="8" Grid.Column="1"
-                    Text="{Binding Path=Student.BrojUpisa}"
+                    Text="{Binding Path=Student.BrojUpisa, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtBrojUpisa">
                     </TextBox>
 
                     <TextBox Grid.Row="9" Grid.Column="1"
-                    Text="{Binding Path=Student.GodinaUpisa}"
+                    Text="{Binding Path=Student.GodinaUpisa, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtGodinaUpisa">
                     </TextBox>
 
                     <TextBox Grid.Row="1" Grid.Column="4"
-                    Text="{Binding Student.Ulica}"
+                    Text="{Binding Student.Ulica, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtUlica">
                     </TextBox>
 
                     <TextBox Grid.Row="2" Grid.Column="4"
-                    Text="{Binding Student.Broj}"
+                    Text="{Binding Student.Broj, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtBroj">
                     </TextBox>
 
                     <TextBox Grid.Row="3" Grid.Column="4"
-                    Text="{Binding Student.Grad}"
+                    Text="{Binding Student.Grad, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtGrad">
                     </TextBox>
 
                     <TextBox Grid.Row="4" Grid.Column="4"
-                    Text="{Binding Student.Drzava}"
+                    Text="{Binding Student.Drzava, UpdateSourceTrigger=PropertyChanged,ValidatesOnDataErrors=True}"
                     Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                     Margin="0 0 0 20" Name="txtDrzava">
                     </TextBox>
 
 
-                    <Button Grid.Row="10" VerticalAlignment="Top" HorizontalAlignment="Center" Click="SaveChanges_Click" Margin="0,5,0,0">Azuriraj</Button>
-                    <Button Grid.Row="10" Grid.Column="3" VerticalAlignment="Top" HorizontalAlignment="Left" Click="Cancel_Click" Margin="64,5,0,0" >Ponisti</Button>
+                    <Button Grid.Row="10" VerticalAlignment="Top" HorizontalAlignment="Center" Click="SaveChanges_Click" Margin="0,5,0,0" Content="{ns:Loc Save}"></Button>
+                    <Button Grid.Row="10" Grid.Column="3" VerticalAlignment="Top" HorizontalAlignment="Left" Click="Cancel_Click" Margin="64,5,0,0" Content="{ns:Loc Cancel}"></Button>
                 </Grid>
             </TabItem>
-            <TabItem Header="Polozeni">
+            <TabItem Header="{ns:Loc Passed}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="auto"/>
                         <RowDefinition Height="auto"/>
                         <RowDefinition Height="auto"/>
                     </Grid.RowDefinitions>
-                    <Button x:Name="PonistiOcjenu" Content="Poništi ocjenu" Width="120" Height="25" HorizontalAlignment="Left" Margin="5,10,0,10" Click="PonistiOcjenu_Click"  Background="Blue" Foreground="White" />
+                    <Button x:Name="PonistiOcjenu" Content="{ns:Loc Revoke Grade}" Width="120" Height="25" HorizontalAlignment="Left" Margin="5,10,0,10" Click="PonistiOcjenu_Click"  Background="Blue" Foreground="White" />
 
                         <DataGrid x:Name="PolozeniDataGrid" AutoGenerateColumns="False" Height="200" Margin="5" IsReadOnly="True" SelectionMode="Single" Grid.Row="1">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding Sifra}" Width="*" />
-                                <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding Naziv}" Width="2*" />
-                                <DataGridTextColumn Header="ESPB" Binding="{Binding BrojEspb}" Width="*" />
-                                <DataGridTextColumn Header="Ocjena" Binding="{Binding Ocjene}" Width="*" />
-                                <DataGridTextColumn Header="Datum" Binding="{Binding DatumPolaganja}" Width="*" />
+                                <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" Width="*" />
+                                <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding Naziv}" Width="2*" />
+                                <DataGridTextColumn Header="{ns:Loc Espb}" Binding="{Binding BrojEspb}" Width="*" />
+                                <DataGridTextColumn Header="{ns:Loc Grade}" Binding="{Binding Ocjene}" Width="*" />
+                                <DataGridTextColumn Header="{ns:Loc Date}" Binding="{Binding DatumPolaganja}" Width="*" />
                             </DataGrid.Columns>
                         </DataGrid>
 
                         <StackPanel Orientation="Horizontal" Margin="5" Grid.Row="2">
-                            <TextBlock Text="Prosječna ocena: "  />
+                            <TextBlock Text="{ns:Loc Average Grade:}"  />
                             <TextBlock x:Name="ProsjekTextBlock" Margin="5,0" />
-                            <TextBlock Text="Ukupno ESPB: "  Margin="20,0,0,0"  />
+                            <TextBlock Text="{ns:Loc Total Espb:}"  Margin="20,0,0,0"  />
                             <TextBlock x:Name="EspbTextBlock" Margin="5,0" />
                         </StackPanel>
                 </Grid>
             </TabItem>
 
-            <TabItem Header="Nepolozeni">
+            <TabItem Header="{ns:Loc Not Passed}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -191,19 +192,19 @@
 
                             
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
-                        <Button Content="Dodaj" Width="80" Margin="5" Click="DodajNepolozeniPredmet_Click" Background="Blue" Foreground="White"/>
-                        <Button Content="Ukloni" Width="80" Margin="5" Click="UkloniNepolozeniPredmet_Click" Background="Blue" Foreground="White"/>
-                        <Button Content="Polaganje" Width="80" Margin="5" Click="PolaganjeNepolozenogPredmeta_Click" Background="Blue" Foreground="White"/>
+                        <Button Content="{ns:Loc Add}" Width="80" Margin="5" Click="DodajNepolozeniPredmet_Click" Background="Blue" Foreground="White"/>
+                        <Button Content="{ns:Loc Remove}" Width="80" Margin="5" Click="UkloniNepolozeniPredmet_Click" Background="Blue" Foreground="White"/>
+                        <Button Content="{ns:Loc Take an Exam}" Width="80" Margin="5" Click="PolaganjeNepolozenogPredmeta_Click" Background="Blue" Foreground="White"/>
                     </StackPanel>
 
 
                     <DataGrid Grid.Row="1" x:Name="DataGridNepolozeni" AutoGenerateColumns="False" CanUserAddRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Šifra predmeta" Binding="{Binding Sifra}" Width="*"/>
-                            <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding Naziv}" Width="*"/>
-                            <DataGridTextColumn Header="ESPB" Binding="{Binding ESPB}" Width="*"/>
-                            <DataGridTextColumn Header="Godina studija" Binding="{Binding Godina}" Width="*"/>
-                            <DataGridTextColumn Header="Semestar" Binding="{Binding Semestar}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding Naziv}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Espb}" Binding="{Binding ESPB}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding Godina}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Semester}" Binding="{Binding Semestar}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

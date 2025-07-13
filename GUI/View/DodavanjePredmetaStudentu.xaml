@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="DodavanjePredmetaStudentu" Height="450" Width="800">
+        Title="{ns:Loc AddSubjectToStudent}" Height="450" Width="800">
     <Grid>
         <StackPanel Margin="10">
             <ListBox x:Name="PredmetiListBox" Height="338" 
@@ -15,8 +16,8 @@
                  Margin="0,0,0,10" ></ListBox>
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" >
-                <Button Content="Dodaj" Width="80" Margin="10,0" Click="Dodaj_Click"/>
-                <Button Content="Odustani" Width="80" Margin="10,0" Click="Odustani_Click"/>
+                <Button Content="{ns:Loc Add}" Width="80" Margin="10,0" Click="Dodaj_Click"/>
+                <Button Content="{ns:Loc Cancel}" Width="80" Margin="10,0" Click="Odustani_Click"/>
             </StackPanel>
         </StackPanel>
     </Grid>

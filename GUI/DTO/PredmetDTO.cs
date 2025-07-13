@@ -8,59 +8,20 @@ using CLI.Model;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Reflection;
+using GUI.Localization;
 
 namespace GUI.DTO
 {
     public class PredmetDTO : INotifyPropertyChanged, IDataErrorInfo
     {
-
-        /*
-        public string ProfIdString
-             { get
-            {
-                return $"{Profesor.ProfId}";
-            }
-            
-            set
-            {
-                Profesor.ProfId = int.Parse(value);
-            }
-        }  */
-
-       /* public string ProfesorString
+        private string GetValidationMessage(string keySr, string keyEn)
         {
-            get
-            {
-                return $"{Profesor.ProfId},{Profesor.Prezime}, {Profesor.Ime}, {Profesor.DatumRodjenja}, {Profesor.Adresa.Ulica}, {Profesor.Adresa.Broj}, {Profesor.Adresa.Grad}, {Profesor.Adresa.Drzava}, {Profesor.Telefon}, {Profesor.Email}, {Profesor.BrojLicneKarte}, {Profesor.Zvanje}, {Profesor.GodineStaza} ";
+            if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                return keySr;
+            else
+                return keyEn;
+        }
 
-            }
-            set
-            {
-                var parts = value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                if (parts.Length >= 11)
-                {
-                    Profesor.ProfId = int.Parse(parts[0].Trim());
-                    Profesor.Prezime = parts[1].Trim();
-                    Profesor.Ime = parts[2].Trim();
-                    Profesor.DatumRodjenja = DateOnly.Parse(parts[3].Trim());
-                    Profesor.Adresa.Ulica = parts[4].Trim();
-                    Profesor.Adresa.Broj = parts[5].Trim();
-                    Profesor.Adresa.Grad = parts[6].Trim();
-                    Profesor.Adresa.Drzava = parts[7].Trim();
-                    Profesor.Telefon = parts[8].Trim();
-                    Profesor.Email = parts[9].Trim();
-                    Profesor.BrojLicneKarte = parts[10].Trim();
-                    Profesor.Zvanje = parts[11].Trim();
-                    Profesor.GodineStaza = int.Parse(parts[12].Trim());
-                }*/
-              /*  if (parts.Length >= 2) 
-                {
-                    Profesor.Prezime = parts[0].Trim();
-                    Profesor.Ime = parts[1].Trim();
-                    OnPropertyChanged("ProfesorString");
-                }*/
-           // }
-        //}        
         public int PredmetId { get; set; }
 
         private string sifra;
@@ -164,86 +125,55 @@ namespace GUI.DTO
         private Regex _NameRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž0-9]+");
         private Regex _NameRegex2 = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _Sifra = new Regex("[E][0-9]{1,2}");
-        
+        private Regex _godStudijaRegex = new Regex("^[1-4]$");
 
-    
 
         public string this[string columnName]
         {
             get
             {
-                if (columnName == "Sifra")
+                switch (columnName)
                 {
-                    if (string.IsNullOrEmpty(Sifra))
-                        return "Sifra predmeta je obavezna!";
+                    case "Sifra":
+                        if (string.IsNullOrEmpty(Sifra))
+                            return GetValidationMessage("Šifra predmeta je obavezna!", "Subject code is required!");
 
-                    Match match2 = _Sifra.Match(Sifra);
-                    if (!match2.Success)
-                        return "Sifra je formata npr E23 ili E2!";
+                        if (!_Sifra.IsMatch(Sifra))
+                            return GetValidationMessage("Šifra je formata npr E23 ili E2!", "Code format example: E23 or E2!");
+                        break;
 
+                    case "Naziv":
+                        if (string.IsNullOrEmpty(Naziv))
+                            return GetValidationMessage("Ime predmeta je obavezno!", "Subject name is required!");
 
-                }
-                else if (columnName == "Naziv")
-                {
-                    if (string.IsNullOrEmpty(Naziv))
-                        return "Ime predmeta je obavezno!";
+                        if (!_NameRegex2.IsMatch(Naziv))
+                            return GetValidationMessage("Format nije ispravan. Pokušajte ponovo!", "Format not correct. Please try again!");
+                        break;
 
-                    Match match2 = _NameRegex2.Match(Naziv);
-                    if (!match2.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
+                    case "Semestar":
+                        if (string.IsNullOrEmpty(Semestar.ToString()))
+                            return GetValidationMessage("Semestar ne sme biti prazan", "Semestar cannot be empty");
 
-                }
-                else if (columnName == "Semestar")
-                {
-                    if (string.IsNullOrEmpty(Semestar.ToString()))
-                        return "Semseter je obavezan!";
-                    Match match2 = _NameRegex.Match(Semestar.ToString());
+                        if (!_NameRegex2.IsMatch(Semestar.ToString()))
+                            return "Format nije ispravan. Pokusajte ponovo!";
+                        break;
+                    case "GodIzvodjenja":
+                        if (!_godStudijaRegex.IsMatch(GodIzvodjenja.ToString()))
+                            return GetValidationMessage("Godina izvođenja predmeta mora biti između 1-4!", "Year of execution must be a between 1 and 4 value!");
+                        break;
 
-                    if (!match2.Success)
-                        return "Format nije ispravan. Pokusajte ponovo!";
-
-
-                }
-                else if (columnName == "GodIzvodjenja")
-                {
-                    if (GodIzvodjenja < 0)
-
-                        return "Godina izvodjenja predmeta mora biti pozitivna vrednost! ";
-
-
-                }
-                else if (columnName == "Espb")
-                {
-                    if (Espb < 0)
-                        return "ESPB mora biti pozitivna vrednost";
+                    case "Espb":
+                        if (Espb < 0)
+                            return GetValidationMessage("ESPB mora biti pozitivna vrednost", "ESPB must be a positive value");
+                        break;
                 }
 
                 return null;
             }
-
-            
         }
 
-               /* else if (columnName == "Predmetni profesor")
-                {
 
-                    if (string.IsNullOrEmpty(ProfesorString))
-                        return "Profesor je obavezan!";
 
-                    var parts = ProfesorString.Split(' ');
-                    if (parts.Length != 2 || string.IsNullOrEmpty(parts[0]) || string.IsNullOrEmpty(parts[1]))
-                        return "Ime i Prezime profesora su obavezni!";
-                }*//*
-                else if (columnName == "ESPB")
-                {
-                    if (Espb < 0)
-                        return "ESPB mora biti pozitivna vrednost";
-                }
-
-                return null;
-            }
-
-        }*/
 
 
         private readonly string[] _validatedProperties = { "Sifra", "Naziv", "Semsetar", "GodIzvodjenja", "Espb" };
@@ -304,14 +234,22 @@ namespace GUI.DTO
             Espb = predmet.Espb;
             Prikaz = sifra + " - " + naziv;
         }
-        /*
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+
+        public PredmetDTO Clone()
         {
-            if (PropertyChanged != null)
+            return new PredmetDTO
             {
-                PropertyChanged?.Inv(this, new PropertyChangedEventArgs(propertyName));
-            }
-        }*/
+                PredmetId = this.PredmetId,
+                Sifra = this.Sifra,
+                Naziv = this.Naziv,
+                Semestar = this.Semestar,
+                GodIzvodjenja = this.GodIzvodjenja,
+                Profesor = this.Profesor,
+                Espb = this.Espb,
+                Prikaz = this.Prikaz
+            };
+        }
+
 
         protected virtual void OnPropertyChanged(string name)
         {

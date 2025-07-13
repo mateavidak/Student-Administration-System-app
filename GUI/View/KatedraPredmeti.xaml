@@ -1,7 +1,8 @@
 ﻿<Window x:Class="GUI.View.KatedraPredmeti"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Predmeti po katedri" Height="400" Width="650">
+        xmlns:ns="clr-namespace:GUI.Localization"
+        Title="{ns:Loc Subjects by Department}" Height="400" Width="650">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -28,10 +29,10 @@
                   AutoGenerateColumns="False"
                   Grid.Row="1">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Naziv predmeta" Binding="{Binding NazivPredmeta}" Width="*"/>
-                <DataGridTextColumn Header="Profesor (prezime)" Binding="{Binding ProfesorPrezime}" Width="*"/>
-                <DataGridTextColumn Header="Profesor (ime)" Binding="{Binding ProfesorIme}" Width="*"/>
-                <DataGridTextColumn Header="Katedra" Binding="{Binding KatedraNaziv}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding NazivPredmeta}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Professor (Surname)}" Binding="{Binding ProfesorPrezime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Professor (Name)}" Binding="{Binding ProfesorIme}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Department}" Binding="{Binding KatedraNaziv}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

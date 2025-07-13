@@ -1,6 +1,7 @@
 ﻿using CLI.Controller;
 using CLI.Model;
 using GUI.DTO;
+using GUI.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,14 +21,18 @@ namespace GUI.View
    
     public partial class AddPredmet : Window
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public PredmetDTO Predmet { get; set; }
         private PredmetController predmetController;
-        public List<string> Semestar { get; set; } = new List<string> { "Letnji", "Zimski" };
+        public static IEnumerable<Semestar> Semestri => Enum.GetValues(typeof(Semestar)).Cast<Semestar>();
 
         public AddPredmet(PredmetController predmetController)
         {
            InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             Predmet = new PredmetDTO();
             this.predmetController = predmetController;
 
@@ -45,7 +50,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Subject can not be created. Not all fields are valid.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Predmet ne može biti kreiran. Nisu sva polja validna.");
+                }
+                else
+                {
+                    MessageBox.Show("Subject can not be created. Not all fields are valid.");
+                }
             }
         }
 

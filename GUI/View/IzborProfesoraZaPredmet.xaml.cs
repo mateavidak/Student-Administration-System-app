@@ -27,6 +27,10 @@ namespace GUI.View
     public partial class IzborProfesoraZaPredmet : Window
     {
 
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+
         private PredmetController predmetController;
         private ProfesorController profesorController;
         private PredmetDTO predmet;
@@ -40,6 +44,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             this.predmetController = predmetController;
             this.profesorController = profesorController;
 
@@ -53,24 +58,8 @@ namespace GUI.View
             }
             listaprofa.ItemsSource = list;
 
-           // Update();
         }
-        /*
-        public void Update()
-        {
 
-            predmetController.Update(predmet.ToPredmet());
-
-            foreach (Profesor profesor in profesorController.GetAllProfesori())
-            {
-                Adresa adresa = adresaController.getAddressById(profesor.Adresa.AdresaId);
-                Profesori.Add(new ProfesorDTO(profesor, adresa));
-            }
-
-
-
-
-        }*/
 
         private void DodajProfesora(object sender, RoutedEventArgs e)
         {
@@ -81,7 +70,6 @@ namespace GUI.View
                 predmet.Profesor = listpredmeti.Find(prof => prof.Ime == ProfesorKojiPredaje[0] && prof.Prezime == ProfesorKojiPredaje[1]);
                 
                 predmet.Profesor.PredmetiPredaje.Add(predmet.ToPredmet());
-               // predmetController.Update(predmet.ToPredmet());
                 this.Close();
             }
         }

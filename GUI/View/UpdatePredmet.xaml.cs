@@ -22,6 +22,7 @@ using CLI.DAO;
 using GUI.View;
 using System.Diagnostics;
 using System.Collections.ObjectModel;
+using GUI.Localization;
 
 
 namespace GUI.View
@@ -31,11 +32,16 @@ namespace GUI.View
     /// </summary>
     public partial class UpdatePredmet : Window, INotifyPropertyChanged
     {
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+
 
         public List<Semestar> Semestri { get; set; } = Enum.GetValues(typeof(Semestar)).Cast<Semestar>().ToList();
 
 
         public PredmetDTO Predmet { get; set; }
+
         private PredmetController predmetController;
         private ProfesorController profesorController;
 
@@ -53,6 +59,10 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
+
+            // this.Predmet = selectedPredmet;
+            this.Predmet = selectedPredmet.Clone();
 
             this.predmetController = predmetController;
             this.profesorController = profesorController;
@@ -90,29 +100,40 @@ namespace GUI.View
 
         private void ObrisiProfu_Click(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show("Da li ste sigurni da zelite da uklonite profesora sa predmeta", "Brisanje profesora sa predmeta", MessageBoxButton.YesNo);
+            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
+
+            string msg = (lang == "sr")
+                ? "Da li ste sigurni da želite da uklonite profesora sa predmeta?"
+                : "Are you sure you want to remove the professor from the subject?";
+
+            string title = (lang == "sr")
+                ? "Brisanje profesora sa predmeta"
+                : "Removing professor from subject";
+
+            MessageBoxResult result = MessageBox.Show(msg, title, MessageBoxButton.YesNo);
+
             if (result == MessageBoxResult.Yes)
             {
-                //Predmet.Profesor = null;
                 Predmet.Profesor.PredmetiPredaje.RemoveAll(p => p.PredmetId == Predmet.PredmetId);
                 Predmet.Profesor = new Profesor();
                 predmetController.Update(Predmet.ToPredmet());
                 ProfaString.Text = "";
                 ObrisiDugme.IsEnabled = false;
                 DodajDugme.IsEnabled = true;
-     
             }
         }
-
-        private void Add_Click(object sender, RoutedEventArgs e)
+        private void SaveChanges_Click(object sender, RoutedEventArgs e)
         {
+            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
 
-            predmetController.Add(Predmet.ToPredmet());
-            Close();
-            // ZA VALIDACIJU
             if (Predmet.IsValid)
             {
+                SifraTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                NazivTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                GodIzvodjenjaTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+                EspbTextBox.GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
 
+                SemestarComboBox.GetBindingExpression(ComboBox.SelectedItemProperty)?.UpdateSource();
 
                 profesorController.Save();
                 predmetController.Update(Predmet.ToPredmet());
@@ -120,9 +141,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Došlo je do greške");
+                string msg = (lang == "sr")
+                    ? "Došlo je do greške"
+                    : "An error has occurred";
+
+                MessageBox.Show(msg);
             }
         }
+
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {

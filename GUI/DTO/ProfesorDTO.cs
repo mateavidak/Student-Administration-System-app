@@ -12,6 +12,7 @@ using System.IO;
 using System.Net;
 using System.Xml.Linq;
 using CLI.DAO;
+using GUI.Localization;
 
 namespace GUI.DTO
 {
@@ -254,6 +255,13 @@ namespace GUI.DTO
             }
         }
 
+        private string GetValidationMessage(string keySr, string keyEn)
+        {
+            if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                return keySr;
+            else
+                return keyEn;
+        }
 
 
         public string Error => null;
@@ -270,124 +278,99 @@ namespace GUI.DTO
         private Regex _EmailRegex = new Regex("[a-zA-Z]+[.][a-zA-Z]+[@][a-zA-Z]+[.][a-zA-Z]+");
 
         private Regex _ZvanjeRegex = new Regex("Redovan|Vanredan");
-
         public string this[string columnName]
         {
             get
             {
-                if (columnName == "Prezime")
+                switch (columnName)
                 {
-                    if (string.IsNullOrEmpty(Prezime))
-                        return "Surname is required";
+                    case "Prezime":
+                        if (string.IsNullOrEmpty(Prezime))
+                            return GetValidationMessage("Prezime je obavezno", "Surname is required");
 
-                    Match match = _ImeRegex.Match(Prezime);
-                    if (!match.Success)
-                        return "Format not good. Try again";
+                        if (!_ImeRegex.IsMatch(Prezime))
+                            return GetValidationMessage("Format prezimena nije dobar. Pokušajte ponovo", "Surname format not good. Try again");
+                        break;
 
+                    case "Ime":
+                        if (string.IsNullOrEmpty(Ime))
+                            return GetValidationMessage("Ime je obavezno", "Name is required");
+
+                        if (!_ImeRegex.IsMatch(Ime))
+                            return GetValidationMessage("Format imena nije dobar. Pokušajte ponovo", "Name format not good. Try again");
+                        break;
+
+                    case "Ulica":
+                        if (string.IsNullOrEmpty(Ulica))
+                            return GetValidationMessage("Ulica je obavezna", "Street is required");
+
+                        if (!_AdresaRegex.IsMatch(Ulica))
+                            return GetValidationMessage("Format ulice nije dobar. Pokušajte ponovo", "Street format not good. Try again");
+                        break;
+
+                    case "Broj":
+                        if (string.IsNullOrEmpty(Broj))
+                            return GetValidationMessage("Broj je obavezan", "Number is required");
+
+                        if (!_BrojRegex.IsMatch(Broj))
+                            return GetValidationMessage("Format broja nije dobar. Pokušajte ponovo", "Number format not good. Try again");
+                        break;
+
+                    case "Grad":
+                        if (string.IsNullOrEmpty(Grad))
+                            return GetValidationMessage("Grad je obavezan", "City is required");
+
+                        if (!_AdresaRegex.IsMatch(Grad))
+                            return GetValidationMessage("Format grada nije dobar. Pokušajte ponovo", "City format not good. Try again");
+                        break;
+
+                    case "Drzava":
+                        if (string.IsNullOrEmpty(Drzava))
+                            return GetValidationMessage("Država je obavezna", "Country is required");
+
+                        if (!_AdresaRegex.IsMatch(Drzava))
+                            return GetValidationMessage("Format države nije dobar. Pokušajte ponovo", "Country format not good. Try again");
+                        break;
+
+                    case "Telefon":
+                        if (string.IsNullOrEmpty(Telefon))
+                            return GetValidationMessage("Telefon je obavezan", "Telephone is required");
+
+                        if (!_TelefonRegex.IsMatch(Telefon))
+                            return GetValidationMessage("Format telefona nije dobar. Pokušajte ponovo", "Telephone format not good. Try again");
+                        break;
+
+                    case "Email":
+                        if (string.IsNullOrEmpty(Email))
+                            return GetValidationMessage("Email je obavezan", "Email is required");
+
+                        if (!_EmailRegex.IsMatch(Email))
+                            return GetValidationMessage("Format email adrese nije dobar. Pokušajte ponovo", "Email format not good. Try again");
+                        break;
+
+                    case "BrojLicneKarte":
+                        if (string.IsNullOrEmpty(BrojLicneKarte))
+                            return GetValidationMessage("Broj lične karte je obavezan", "ID number is required");
+
+                        if (!_BrojRegex.IsMatch(BrojLicneKarte))
+                            return GetValidationMessage("Format broja lične karte nije dobar. Pokušajte ponovo", "ID number format not good. Try again");
+                        break;
+
+                    case "Zvanje":
+                        if (string.IsNullOrEmpty(Zvanje))
+                            return GetValidationMessage("Zvanje je obavezno", "Title is required");
+
+                        if (!_ZvanjeRegex.IsMatch(Zvanje))
+                            return GetValidationMessage("Format zvanja nije dobar. Pokušajte ponovo", "Title format not good. Try again");
+                        break;
+
+                    case "GodineStaza":
+                        if (GodineStaza < 0)
+                            return GetValidationMessage("Godine staža moraju biti nenegativne", "Work years must be non-negative");
+                        break;
                 }
-                else if (columnName == "Ime")
-                {
-                    if (string.IsNullOrEmpty(Ime))
-                        return "Name is required";
-
-                    Match match = _ImeRegex.Match(Ime);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-
-
-                }
-                else if (columnName == "Ulica")
-                {
-                    if (string.IsNullOrEmpty(Ulica))
-                        return "Ulica is required";
-
-                    Match match = _AdresaRegex.Match(Ulica);
-                    if (!match.Success)
-                        return "Format not good. Try again.";
-
-                }
-                else if (columnName == "Broj")
-                {
-                    if (string.IsNullOrEmpty(Broj))
-                        return "Broj is required";
-
-                    Match match = _BrojRegex.Match(Broj);
-                    if (!match.Success)
-                        return "Format not good. Try again.";
-
-                }
-                else if (columnName == "Grad")
-                {
-                    if (string.IsNullOrEmpty(Grad))
-                        return "Grad is required";
-
-                    Match match = _AdresaRegex.Match(Grad);
-                    if (!match.Success)
-                        return "Format not good. Try again.";
-
-                }
-                else if (columnName == "Drzava")
-                {
-                    if (string.IsNullOrEmpty(Drzava))
-                        return "Drzava is required";
-
-                    Match match = _AdresaRegex.Match(Drzava);
-                    if (!match.Success)
-                        return "Format not good. Try again.";
-
-                }
-
-                else if (columnName == "Telefon")
-                {
-
-                    if (string.IsNullOrEmpty(Telefon))
-                        return "Telephone is required";
-
-                    Match match = _TelefonRegex.Match(Telefon);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-
-
-                }
-                
-                else if (columnName == "Email")
-                {
-                    if (string.IsNullOrEmpty(Email))
-                        return "Email is required";
-                    Match match = _EmailRegex.Match(Email);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-                }
-
-                else if (columnName == "BrojLicneKarte")
-                {
-                    if (string.IsNullOrEmpty(BrojLicneKarte))
-                        return "ID number is required";
-                    Match match = _BrojRegex.Match(BrojLicneKarte);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-                }
-                else if (columnName == "Zvanje")
-                {
-                    if (string.IsNullOrEmpty(Zvanje))
-                        return "Zvanje is required";
-                    Match match = _ZvanjeRegex.Match(Zvanje);
-                    if (!match.Success)
-                        return "Format not good. Try again";
-                }
-
-                else if (columnName == "GodineStaza")
-                {
-
-                    if (GodineStaza < 0)
-                        return "Work years must be non-negative ";
-
-
-                }
-
                 return null;
             }
-
         }
 
 
@@ -450,6 +433,28 @@ namespace GUI.DTO
             zvanje = profesor.Zvanje;
             GodineStaza = profesor.GodineStaza;
         }
+
+        public ProfesorDTO Clone()
+        {
+            return new ProfesorDTO
+            {
+                ProfId = this.ProfId,
+                Prezime = this.Prezime,
+                Ime = this.Ime,
+                DatumRodjenja = this.DatumRodjenja,
+                adresaId = this.adresaId,
+                ulica = this.ulica,
+                broj = this.broj,
+                grad = this.grad,
+                drzava = this.drzava,
+                telefon = this.telefon,
+                Email = this.Email,
+                brojLicneKarte = this.brojLicneKarte,
+                zvanje = this.zvanje,
+                GodineStaza = this.GodineStaza
+            };
+        }
+
 
         protected virtual void OnPropertyChanged(string name)
         {

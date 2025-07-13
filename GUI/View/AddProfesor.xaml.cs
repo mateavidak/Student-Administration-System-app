@@ -16,11 +16,16 @@ using GUI.DTO;
 using CLI.Controller;
 using CLI.Model;
 using System.Net;
+using GUI.Localization;
 
 namespace GUI.View
 {
     public partial class AddProfesor : Window
     {
+
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
         public ProfesorDTO Profesor { get; set; }
 
         private ProfesorController profesorController;
@@ -31,6 +36,7 @@ namespace GUI.View
         {
             InitializeComponent();
             DataContext = this;
+            app = (App)Application.Current;
             Profesor = new ProfesorDTO();
             this.adresaController = adresaController;
             this.profesorController = profesorController;
@@ -51,7 +57,14 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Profesor can not be created. Not all fields are valid.");
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Profesor ne može biti kreiran. Nisu sva polja validna.");
+                }
+                else
+                {
+                    MessageBox.Show("Professor can not be created. Not all fields are valid.");
+                }
             }
         }
       

@@ -13,6 +13,7 @@ using GUI.DTO;
 using CLI.DAO;
 using System.Diagnostics.Contracts;
 using CLI.Controller;
+using GUI.Localization;
 
 namespace GUI.DTO
 {
@@ -417,8 +418,15 @@ namespace GUI.DTO
         }
 
 
+        private string GetValidationMessage(string keySr, string keyEn)
+        {
+            if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                return keySr;
+            else
+                return keyEn;
+        }
 
-        
+
         private Regex _imeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _adresaRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
         private Regex _prezimeRegex = new Regex("[A-Za-zČčĆćŠšĐđŽž]+");
@@ -432,254 +440,137 @@ namespace GUI.DTO
         private Regex _godStudijaRegex=new Regex("^[1-4]$");
 
         public string Error => null;
-        
+
         public string this[string columnName]
         {
             get
             {
-                
                 if (columnName == "Ime")
                 {
-
                     if (string.IsNullOrEmpty(Ime))
-                    {
-
-                        return "Ime ne sme biti prazno";
-
-                    }
+                        return GetValidationMessage("Ime ne sme biti prazno", "Name cannot be empty");
 
                     Match match = _imeRegex.Match(Ime);
                     if (!match.Success)
-                    {
-
-                        return "Format nije dobar. Pokusaj ponovo.";
-
-                    }
-
-
+                        return GetValidationMessage("Format nije dobar. Pokušaj ponovo.", "Invalid format. Please try again.");
                 }
-
                 else if (columnName == "Prezime")
                 {
                     if (string.IsNullOrEmpty(Prezime))
-                    {
+                        return GetValidationMessage("Prezime ne sme biti prazno", "Surname cannot be empty");
 
-                        return "Prezime ne sme biti prazno";
-
-                    }
                     Match match = _prezimeRegex.Match(Prezime);
                     if (!match.Success)
-                    {
-
-                        return "Format nije dobar. Pokusaj ponovo.";
-
-                    }
+                        return GetValidationMessage("Format nije dobar. Pokušaj ponovo.", "Invalid format. Please try again.");
                 }
-
                 else if (columnName == "Ulica")
                 {
                     if (string.IsNullOrEmpty(Ulica))
-                    {
-
-                        return "Ulica ne sme biti prazna";
-
-                    }
+                        return GetValidationMessage("Ulica ne sme biti prazna", "Street cannot be empty");
 
                     Match match = _adresaRegex.Match(Ulica);
                     if (!match.Success)
-                    {
-
-                        return "Format nije dobar. Pokusaj ponovo.";
-
-                    }
+                        return GetValidationMessage("Format nije dobar. Pokušaj ponovo.", "Invalid format. Please try again.");
                 }
                 else if (columnName == "Broj")
                 {
                     if (string.IsNullOrEmpty(Broj))
-                    {
+                        return GetValidationMessage("Broj ne sme biti prazno", "Number cannot be empty");
 
-                        return "Broj ne sme biti prazno";
-
-                    }
                     Match match = _BrojRegex.Match(Broj);
                     if (!match.Success)
-                    {
-
-                        return "Format nije dobar. Pokusaj ponovo.";
-
-                    }
+                        return GetValidationMessage("Format nije dobar. Pokušaj ponovo.", "Invalid format. Please try again.");
                 }
                 else if (columnName == "Grad")
                 {
                     if (string.IsNullOrEmpty(Grad))
-                    {
-
-                        return "Grad ne sme biti prazan";
-
-                    }
+                        return GetValidationMessage("Grad ne sme biti prazan", "City cannot be empty");
 
                     Match match = _adresaRegex.Match(Grad);
                     if (!match.Success)
-                    {
-
-                        return "Format nije dobar. Pokusaj ponovo";
-
-                    }
-
+                        return GetValidationMessage("Format nije dobar. Pokušaj ponovo.", "Invalid format. Please try again.");
                 }
                 else if (columnName == "Drzava")
                 {
                     if (string.IsNullOrEmpty(Drzava))
-                    {
-
-                        return "Drzava ne sme biti prazno";
-
-                    }
+                        return GetValidationMessage("Država ne sme biti prazna", "Country cannot be empty");
 
                     Match match = _adresaRegex.Match(Drzava);
                     if (!match.Success)
-                    {
-
-                        return "Format nije dobar. Pokusaj ponovo. ";
-
-                    }
-
+                        return GetValidationMessage("Format nije dobar. Pokušaj ponovo.", "Invalid format. Please try again.");
                 }
                 else if (columnName == "KontaktTelefon")
                 {
                     if (string.IsNullOrEmpty(kontaktTelefon))
-                    {
-
-                        return "Broj telefona ne sme biti prazan";
-
-                    }
+                        return GetValidationMessage("Broj telefona ne sme biti prazan", "Phone number cannot be empty");
 
                     Match match = _kontaktTelefonRegex.Match(kontaktTelefon);
                     if (!match.Success)
-                    {
-
-                        return "Broj zapocinje + , naprimjer : +38766...";
-
-
-                    }
-
+                        return GetValidationMessage("Broj počinje sa +, na primer: +38766...", "Phone number must start with +, e.g.: +38766...");
                 }
                 else if (columnName == "EmailAdresa")
                 {
                     if (string.IsNullOrEmpty(EmailAdresa))
-                    {
-
-                        return "Email ne sme biti prazno";
-
-                    }
-
+                        return GetValidationMessage("Email ne sme biti prazan", "Email cannot be empty");
 
                     Match match = _emailRegex.Match(EmailAdresa);
                     if (!match.Success)
-                    {
-
-                        return "Email je napisan kao prezime.smjer.brojupisa.godinaupisa@uns.ac.rs";
-
-                    }
-
+                        return GetValidationMessage("Email je u formatu prezime.smjer.brojupisa.godinaupisa@uns.ac.rs",
+                                                    "Email must be in format surname.department.registrationnumber.year@uns.ac.rs");
                 }
                 else if (columnName == "Id")
                 {
-
                     Match match = _idRegex.Match(Id.ToString());
                     if (!match.Success)
-                        return "Id must be in format of nine numbers ";
+                        return GetValidationMessage("Id mora biti u formatu devet cifara", "Id must be in format of nine digits");
                 }
-
                 else if (columnName == "GodinaUpisa")
                 {
                     if (GodinaUpisa == 0)
-                    {
-
-                        return "Godina upisa ne sme biti prazno";
-                    }
-
+                        return GetValidationMessage("Godina upisa ne sme biti prazna", "Year of enrollment cannot be empty");
 
                     Match match = _idRegex.Match(GodinaUpisa.ToString());
                     if (!match.Success)
-                    {
-
-                        return "Godina mora biti u formatu broja";
-
-                    }
+                        return GetValidationMessage("Godina mora biti broj", "Year must be a number");
                 }
                 else if (columnName == "Status")
                 {
                     if (string.IsNullOrEmpty(Status.ToString()))
-                    {
-                        
-                            return "Status ne sme biti prazan";
-                       
-                    }
+                        return GetValidationMessage("Status ne sme biti prazan", "Status cannot be empty");
 
                     Match match = _StatusRegex.Match(Status.ToString());
                     if (!match.Success)
-                        return "Status must be 'B' or 'S'";
-                
-
-            }
-
+                        return GetValidationMessage("Status mora biti 'B' ili 'S'", "Status must be 'B' or 'S'");
+                }
                 else if (columnName == "OznakaSmjera")
                 {
                     if (string.IsNullOrEmpty(OznakaSmjera))
-                    {
-
-                        return "Oznaka smera je obavezna";
-
-                    }
-
+                        return GetValidationMessage("Oznaka smera je obavezna", "Department code is required");
 
                     Match match = _oznakaSmjeraRegex.Match(OznakaSmjera);
                     if (!match.Success)
-                    {
-
-                        return "Smer je u formatu 2 velika slova";
-
-                    }
+                        return GetValidationMessage("Smer je u formatu dva velika slova", "Department code must be two uppercase letters");
                 }
                 else if (columnName == "BrojUpisa")
-                {/*
-                    if (BrojUpisa == 0)
-                    {
-
-                        return "BrojUpisa ne sme biti prazno";
-                    }*/
-
-
+                {
                     Match match = _idRegex.Match(BrojUpisa.ToString());
                     if (!match.Success)
-                    {
-
-                        return "Broj upisa mora biti u formatu broja";
-
-                    }
+                        return GetValidationMessage("Broj upisa mora biti broj", "Registration number must be a number");
                 }
                 else if (columnName == "TrenutnaGodinaStudija")
                 {
                     if (TrenutnaGodinaStudija == 0)
-                    {
-
-                        return "Godina studija ne sme biti prazno";
-                    }
-
+                        return GetValidationMessage("Godina studija ne sme biti prazna", "Year of study cannot be empty");
 
                     Match match = _godStudijaRegex.Match(TrenutnaGodinaStudija.ToString());
                     if (!match.Success)
-                    {
-
-                        return "Godina mora biti u formatu broja[1-4]";
-
-                    }
+                        return GetValidationMessage("Godina mora biti broj od 1 do 4", "Year of study must be a number from 1 to 4");
                 }
 
                 return null;
             }
         }
+
 
         private readonly string[] _validatedProperties = {"Id","Ime", "Prezime","DatumRodjenja", "Ulica", "Broj", "Grad", "Drzava",
                                                            "KontaktTelefon", "EmailAdresa", "Id", "ProsjecnaOcjena",  "GodinaUpisa", "Status",
@@ -716,7 +607,33 @@ namespace GUI.DTO
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
-       
+        public StudentDTO Clone()
+        {
+            return new StudentDTO
+            {
+                Id = this.Id,
+                Ime = this.Ime,
+                Prezime = this.Prezime,
+                EmailAdresa = this.EmailAdresa,
+                DatumRodjenja = this.DatumRodjenja,
+                KontaktTelefon = this.KontaktTelefon,
+                TrenutnaGodinaStudija = this.TrenutnaGodinaStudija,
+                AdresaId = this.AdresaId,
+                Ulica = this.Ulica,
+                Broj = this.Broj,
+                Grad = this.Grad,
+                Drzava = this.Drzava,
+                IndeksId = this.IndeksId,
+                OznakaSmjera = this.OznakaSmjera,
+                BrojUpisa = this.BrojUpisa,
+                GodinaUpisa = this.GodinaUpisa,
+                Status = this.Status,
+                ProsjecnaOcjena = this.ProsjecnaOcjena,
+                SpisakPolozenihIspita = new List<OceneNaIspituDTO>(this.SpisakPolozenihIspita),
+                SpisakNepolozenihIspita = new List<PredmetDTO>(this.SpisakNepolozenihIspita)
+            };
+        }
+
         public StudentDTO(Student student,Indeks indeks,Adresa adresa)
         {
             Id = student.StudentId;
