@@ -70,6 +70,7 @@ namespace GUI.View
                 predmet.Profesor = listpredmeti.Find(prof => prof.Ime == ProfesorKojiPredaje[0] && prof.Prezime == ProfesorKojiPredaje[1]);
                 
                 predmet.Profesor.PredmetiPredaje.Add(predmet.ToPredmet());
+                predmetController.Update(predmet.ToPredmet());
                 this.Close();
             }
         }

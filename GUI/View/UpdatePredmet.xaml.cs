@@ -66,13 +66,25 @@ namespace GUI.View
 
             this.predmetController = predmetController;
             this.profesorController = profesorController;
-            Predmet = selectedPredmet;
-            predmetController = new PredmetController();
-            if (selectedPredmet.Profesor != null)
+            if (Predmet.Profesor != null)
             {
-                ProfaString.Text = selectedPredmet.Profesor.Ime + " " + selectedPredmet.Profesor.Prezime;
-                DodajDugme.IsEnabled = false;
-                ObrisiDugme.IsEnabled = true;
+                if (string.IsNullOrEmpty(Predmet.Profesor.Ime))
+                {
+                    Predmet.Profesor = profesorController.GetProfesorById(Predmet.Profesor.ProfId);
+                }
+
+                if (!string.IsNullOrEmpty(Predmet.Profesor.Ime) && !string.IsNullOrEmpty(Predmet.Profesor.Prezime))
+                {
+                    ProfaString.Text = Predmet.Profesor.Ime + " " + Predmet.Profesor.Prezime;
+                    DodajDugme.IsEnabled = false;
+                    ObrisiDugme.IsEnabled = true;
+                }
+                else
+                {
+                    ProfaString.Text = "";
+                    DodajDugme.IsEnabled = true;
+                    ObrisiDugme.IsEnabled = false;
+                }
             }
             else
             {
@@ -90,8 +102,9 @@ namespace GUI.View
             studentiUpdate.Owner = this;  
             studentiUpdate.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             studentiUpdate.ShowDialog();
-            if (Predmet.Profesor.Ime != string.Empty)
+            if (Predmet.Profesor!=null)
             {
+                
                 ProfaString.Text = Predmet.Profesor.Ime + " " + Predmet.Profesor.Prezime;
                 DodajDugme.IsEnabled = false;
                 ObrisiDugme.IsEnabled = true;
@@ -115,7 +128,7 @@ namespace GUI.View
             if (result == MessageBoxResult.Yes)
             {
                 Predmet.Profesor.PredmetiPredaje.RemoveAll(p => p.PredmetId == Predmet.PredmetId);
-                Predmet.Profesor = new Profesor();
+                Predmet.Profesor = null;
                 predmetController.Update(Predmet.ToPredmet());
                 ProfaString.Text = "";
                 ObrisiDugme.IsEnabled = false;

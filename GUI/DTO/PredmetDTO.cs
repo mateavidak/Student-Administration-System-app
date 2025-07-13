@@ -192,6 +192,30 @@ namespace GUI.DTO
             }
         }
 
+
+
+
+
+
+        public String profesorString;
+
+        public String ProfesorString
+        {
+            get
+            {
+                return Profesor.Ime + " " + Profesor.Prezime;
+            }
+            set
+            {
+                if (value != prikaz)
+                {
+                    profesorString = value;
+                    OnPropertyChanged("ProfesorString");
+                }
+            }
+        }
+
+
         public String prikaz;
 
         public String Prikaz
@@ -214,6 +238,7 @@ namespace GUI.DTO
             
             return new Predmet(PredmetId, Sifra, Naziv, Semestar, GodIzvodjenja, Profesor, Espb);
         }
+        public int? ProfesorId { get; set; }
 
 
         public PredmetDTO() {
@@ -233,6 +258,16 @@ namespace GUI.DTO
             Profesor = predmet.Profesor;
             Espb = predmet.Espb;
             Prikaz = sifra + " - " + naziv;
+            if (predmet.Profesor != null)
+            {
+                Profesor = predmet.Profesor;
+                ProfesorId = predmet.Profesor.ProfId;
+            }
+            else
+            {
+                Profesor = new Profesor();
+                ProfesorId = null;
+            }
         }
 
         public PredmetDTO Clone()

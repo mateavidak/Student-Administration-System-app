@@ -81,7 +81,8 @@
 
                 <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2"  Content="{ns:Loc Professor}"></Label>
 
-                <TextBox x:Name="ProfaString" Margin="6,10,10,10" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Height="25" IsReadOnly="True" Grid.Row="5" Grid.Column="1"/>
+                <TextBox x:Name="ProfaString" Margin="6,10,10,10" TextWrapping="Wrap"          Text="{Binding Predmet.ProfesorString}" 
+ VerticalAlignment="Top" Height="25" IsReadOnly="True" Grid.Row="5" Grid.Column="1"/>
 
 
 
