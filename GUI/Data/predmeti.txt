@@ -13,7 +13,7 @@
 12|E8|Ma�insko u�enje|Zimski|3|4|10
 13|E19|Soft kompjuting|Letnji|1|13|10
 14|E24|Specifikacija i modeliranje softvera|Zimski|2|4|6
-15|E22|ddInformaciona bezbednost|Letnji|4|9|5
+15|E22|ddInformaciona bezbednost|Letnji|4||5
 16|E9|Serverske web tehnologije|Zimski|4|13|4
 17|E37|Objektno orijentisano programiranje 1|Zimski|2|4|7
 18|E5|Servisno orijentisane arhitekture|Letnji|2|13|7
