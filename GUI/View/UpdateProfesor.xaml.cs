@@ -146,6 +146,7 @@ namespace GUI.View
                 {
                     predmet.Profesor = null;
                     predmetController.Update(predmet.ToPredmet());
+                    Profesor.PredmetiPredaje.Remove(predmet);
                 }
                 UcitajPredmete();
             }
