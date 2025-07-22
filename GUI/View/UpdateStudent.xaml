@@ -202,8 +202,8 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" Width="*"/>
                             <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding Naziv}" Width="*"/>
-                            <DataGridTextColumn Header="{ns:Loc Espb}" Binding="{Binding ESPB}" Width="*"/>
-                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding Godina}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Espb}" Binding="{Binding Espb}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding GodIzvodjenja}" Width="*"/>
                             <DataGridTextColumn Header="{ns:Loc Semester}" Binding="{Binding Semestar}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
