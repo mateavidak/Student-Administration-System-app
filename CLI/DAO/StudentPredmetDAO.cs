@@ -73,7 +73,7 @@ namespace CLI.DAO
         private StudentPredmet? GetStudentPredmetById(int id)
         {
             //return _studentPredmeti.Find(sp => sp.IdStudenta == id);
-            return _studentPredmeti.Find(sp => sp.Id == id); // <- ispravno
+            return _studentPredmeti.Find(sp => sp.Id == id); 
 
         }
 
