@@ -144,7 +144,7 @@ namespace GUI.View
             {
                 foreach (var predmet in selektovani)
                 {
-                    predmet.Profesor = null;
+                    predmet.Profesor = new Profesor() { ProfId = -1 };
                     predmetController.Update(predmet.ToPredmet());
                     Profesor.PredmetiPredaje.Remove(predmet);
                 }
