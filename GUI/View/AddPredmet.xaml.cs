@@ -44,7 +44,7 @@ namespace GUI.View
             if (Predmet.IsValid)
             {
 
-                Predmet.Profesor = null;
+                Predmet.Profesor =new Profesor() { ProfId = -1 };
                 predmetController.Add(Predmet.ToPredmet());
                 Close();
             }
