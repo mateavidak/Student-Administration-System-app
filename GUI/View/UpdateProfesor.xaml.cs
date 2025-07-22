@@ -114,43 +114,49 @@ namespace GUI.View
                 UcitajPredmete();
             }
         }
-
         private void UkloniPredmet_Click(object sender, RoutedEventArgs e)
         {
-            var lang = TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName;
-
-            var selektovani = PredmetiProfesoraDataGrid.SelectedItems
-                .Cast<PredmetDTO>()
-                .ToList();
-
-            if (selektovani.Count == 0)
+            if (PredmetiProfesoraDataGrid.SelectedItem is PredmetDTO selected)
             {
-                string msg = (lang == "sr")
-                    ? "Izaberite barem jedan predmet koji želite ukloniti."
-                    : "Please select at least one subject to remove.";
-                MessageBox.Show(msg);
-                return;
-            }
+                string pitanje, naslov;
 
-            string confirmMsg = (lang == "sr")
-                ? "Da li ste sigurni da želite da uklonite profesora sa selektovanih predmeta?"
-                : "Are you sure you want to remove the professor from the selected subjects?";
-
-            string title = (lang == "sr") ? "Potvrda" : "Confirmation";
-
-            var rezultat = MessageBox.Show(confirmMsg, title, MessageBoxButton.YesNo);
-
-            if (rezultat == MessageBoxResult.Yes)
-            {
-                foreach (var predmet in selektovani)
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
                 {
-                    predmet.Profesor = new Profesor() { ProfId = -1 };
-                    predmetController.Update(predmet.ToPredmet());
-                    Profesor.PredmetiPredaje.Remove(predmet);
+                    pitanje = "Da li ste sigurni da želite da uklonite profesora sa predmeta?";
+                    naslov = "Uklanjanje profesora sa predmeta";
                 }
-                UcitajPredmete();
+                else
+                {
+                    pitanje = "Are you sure you want to remove the professor from the subject?";
+                    naslov = "Remove Professor from Subject";
+                }
+
+                var rezultat = MessageBox.Show(pitanje, naslov, MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                if (rezultat == MessageBoxResult.Yes)
+                {
+                    selected.Profesor = new Profesor() { ProfId = -1 };
+                    predmetController.Update(selected.ToPredmet());
+
+                    predmetiProfesora.Remove(selected);
+
+                    PredmetiProfesoraDataGrid.ItemsSource = null;
+                    PredmetiProfesoraDataGrid.ItemsSource = predmetiProfesora;
+                }
+            }
+            else
+            {
+                if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
+                {
+                    MessageBox.Show("Izaberite predmet koji želite ukloniti.");
+                }
+                else
+                {
+                    MessageBox.Show("Please select a subject to remove.");
+                }
             }
         }
+
 
 
 

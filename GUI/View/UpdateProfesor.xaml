@@ -143,7 +143,7 @@
                         <Button Content="{ns:Loc Remove Subject}" Width="120" Click="UkloniPredmet_Click"/>
                     </StackPanel>
 
-                    <DataGrid x:Name="PredmetiProfesoraDataGrid"  AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid x:Name="PredmetiProfesoraDataGrid"  AutoGenerateColumns="False" IsReadOnly="True"  SelectionMode="Single">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" Width="80"/>
                             <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding Naziv}" Width="200"/>

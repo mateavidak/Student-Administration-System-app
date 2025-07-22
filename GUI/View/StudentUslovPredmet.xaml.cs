@@ -209,7 +209,7 @@ namespace GUI.View
                 }
                 else if (!passedFirst && passedSecond && AttendingFirst)
                 {
-                    PoloziliPrvi.Add(new StudentDTO(student1, student1.Indeks, student1.Adresa));
+                    PoloziliDrugi.Add(new StudentDTO(student1, student1.Indeks, student1.Adresa));
                 }
             }
 
