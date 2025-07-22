@@ -1,5 +1,5 @@
 0|E43|Tehnologije i alati u ma�inskom u�enju|Letnji|4|-1|8
-1|E79|Napredni algoritmi i strukture podataka|Zimski|4||6
+1|E79|Napredni algoritmi i strukture podataka|Zimski|4|-1|6
 2|E76|Testiranje softvera|Letnji|1|4|9
 3|E94|Specifikacija i modeliranje softvera|Letnji|3|-1|4
 4|E12|Uvod u informacione tehnologije u geomatici|Letnji|3|-1|8

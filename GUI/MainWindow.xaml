@@ -33,14 +33,14 @@
                         <Image Source=" Images/save.png" Width="16" Height="16" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{ns:Loc Open}" InputGestureText="Ctrl + O">
+                <MenuItem Header="{ns:Loc Open}" >
                     <MenuItem.Icon>
                         <Image Source=" Images/open.png" Width="16" Height="16" />
                     </MenuItem.Icon>
-                    <MenuItem Header="{ns:Loc Students}" Click="Studenti_Open"></MenuItem>
-                    <MenuItem Header="{ns:Loc Professors}" Click="Profesori_Open"></MenuItem>
-                    <MenuItem Header="{ns:Loc Subjects}" Click="Predmeti_Open"></MenuItem>
-                    <MenuItem Header="{ns:Loc Departments}" Click="Katedre_Open"></MenuItem>
+                    <MenuItem Header="{ns:Loc Students}" Click="Studenti_Open" InputGestureText="Ctrl + M" ></MenuItem>
+                    <MenuItem Header="{ns:Loc Professors}" Click="Profesori_Open" InputGestureText="Ctrl + P"></MenuItem>
+                    <MenuItem Header="{ns:Loc Subjects}" Click="Predmeti_Open" InputGestureText="Ctrl + J"></MenuItem>
+                    <MenuItem Header="{ns:Loc Departments}" Click="Katedre_Open" InputGestureText="Ctrl + K" ></MenuItem>
                 </MenuItem>
                 <MenuItem Header="{ns:Loc Close}" Click="Close_Click" InputGestureText="Ctrl + W">
                     <MenuItem.Icon>
@@ -69,7 +69,7 @@
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="{ns:Loc Localization}">
-                <MenuItem Header="{ns:Loc Serbian}" Click="MenuItem_Click_Serbian" InputGestureText="Ctrl + R"></MenuItem>
+                <MenuItem Header="{ns:Loc Serbian}" Click="MenuItem_Click_Serbian" InputGestureText="Ctrl + Q"></MenuItem>
                 <MenuItem Header="{ns:Loc English}" Click="MenuItem_Click_English" InputGestureText="Ctrl + E"></MenuItem>
             </MenuItem>
         </Menu>
