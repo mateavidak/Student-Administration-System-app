@@ -255,6 +255,9 @@ namespace GUI.DTO
             }
         }
 
+        public List<PredmetDTO> PredmetiPredaje { get; set; } = new();
+
+
         private string GetValidationMessage(string keySr, string keyEn)
         {
             if (TranslationSource.Instance.CurrentCulture?.TwoLetterISOLanguageName == "sr")
@@ -399,6 +402,7 @@ namespace GUI.DTO
         public Profesor ToProfesor()
         {
             Adresa adresa = new Adresa( adresaId, ulica, broj, grad, drzava);
+
             return new Profesor(ProfId, prezime, ime, datumRodjenja, adresa, telefon, email, brojLicneKarte, zvanje, godineStaza, KatedraID); 
         }
 
@@ -432,6 +436,8 @@ namespace GUI.DTO
             brojLicneKarte = profesor.BrojLicneKarte;
             zvanje = profesor.Zvanje;
             GodineStaza = profesor.GodineStaza;
+            PredmetiPredaje = profesor.PredmetiPredaje?
+                .Select(p => new PredmetDTO(p)).ToList() ?? new List<PredmetDTO>();
         }
 
         public ProfesorDTO Clone()
@@ -451,7 +457,9 @@ namespace GUI.DTO
                 Email = this.Email,
                 brojLicneKarte = this.brojLicneKarte,
                 zvanje = this.zvanje,
-                GodineStaza = this.GodineStaza
+                GodineStaza = this.GodineStaza,
+                PredmetiPredaje = new List<PredmetDTO>(this.PredmetiPredaje)
+
             };
         }
 

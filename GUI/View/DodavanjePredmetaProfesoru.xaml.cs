@@ -74,6 +74,7 @@ namespace GUI.View
             {
                 predmet.Profesor = profesor.ToProfesor(); // dodaje profesora
                 predmetController.Update(predmet.ToPredmet());
+                profesor.PredmetiPredaje.Add(predmet);
             }
 
             this.DialogResult = true;
