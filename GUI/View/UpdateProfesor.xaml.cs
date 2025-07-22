@@ -89,7 +89,7 @@ namespace GUI.View
 
         private void UcitajPredmete()
         {
-            var sviPredmeti = new PredmetController()
+            var sviPredmeti = predmetController
                 .DobaviSvePredmete()
                 .Select(p => new PredmetDTO(p)) // DTO konverzija
                 .ToList();
@@ -104,7 +104,7 @@ namespace GUI.View
 
         private void DodajPredmet_Click(object sender, RoutedEventArgs e)
         {
-            var dijalog = new DodavanjePredmetaProfesoru(Profesor)
+            var dijalog = new DodavanjePredmetaProfesoru(Profesor,predmetController)
             {
                 Owner = this
             };
@@ -156,6 +156,7 @@ namespace GUI.View
                 }
             }
         }
+
 
 
 

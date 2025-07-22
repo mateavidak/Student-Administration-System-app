@@ -32,13 +32,13 @@ namespace GUI.View
         private readonly ProfesorDTO profesor;
         private readonly PredmetController predmetController;
 
-        public DodavanjePredmetaProfesoru(ProfesorDTO profesorDTO)
+        public DodavanjePredmetaProfesoru(ProfesorDTO profesorDTO, PredmetController predmetController)
         {
             InitializeComponent();
 
             app = (App)Application.Current;
             this.profesor = profesorDTO;
-            this.predmetController = new PredmetController();
+            this.predmetController = predmetController;
 
             // Učitaj sve predmete koje niko ne predaje
             var sviPredmeti = predmetController.DobaviSvePredmete()
