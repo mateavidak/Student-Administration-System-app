@@ -42,7 +42,7 @@ namespace CLI.Model
                 StudentKojiJePolozioIspit.ToString(),
                 PredmetId.ToString(),
                 ((int)Ocjene).ToString(),
-                DatumPolaganjaIspita.ToString("d/M/yy", CultureInfo.InvariantCulture),
+                DatumPolaganjaIspita.ToString("dd/M/yy", CultureInfo.InvariantCulture),
             };
             return csvValues;
         }
@@ -72,7 +72,7 @@ namespace CLI.Model
             {
                 Ocjene = Ocjene.deset;
             }
-            DatumPolaganjaIspita= DateOnly.ParseExact(values[4], "d/M/yy", CultureInfo.InvariantCulture);
+            DatumPolaganjaIspita= DateOnly.ParseExact(values[4], "dd/M/yy", CultureInfo.InvariantCulture);
         }
 
         public override string ToString()
