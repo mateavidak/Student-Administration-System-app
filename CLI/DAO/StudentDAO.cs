@@ -108,6 +108,23 @@ namespace CLI.DAO
                 }
             }
 
+            OcenaNaIspituDAO ocenaDAO = new OcenaNaIspituDAO();
+            var sveOcene = ocenaDAO.GetAllOcjenaNaIspitu();
+            var oceneZaBrisanje = sveOcene.Where(o => o.StudentKojiJePolozioIspit == student.StudentId).ToList();
+
+            foreach (var ocena in oceneZaBrisanje)
+            {
+                ocenaDAO.RemoveOcjena(ocena.OcjenaId);
+            }
+
+            StudentPredmetDAO spDAO = new StudentPredmetDAO();
+            var sveVeze = spDAO.GetAllStudentPredmeti();
+            var vezeZaBrisanje = sveVeze.Where(v => v.IdStudenta == student.StudentId).ToList();
+
+            foreach (var veza in vezeZaBrisanje)
+            {
+                spDAO.RemoveStudentPredmet(veza.Id);
+            }
             _studenti.Remove(student);
             _storage.Save(_studenti);
             StudentSubject.NotifyObservers();
