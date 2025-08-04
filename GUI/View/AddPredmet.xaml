@@ -39,8 +39,8 @@
         <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Year of Study}"></Label>
         <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="{ns:Loc Espb}"></Label>
 
-        <Button Grid.Row="5" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8">Dodaj</Button>
-        <Button Grid.Row="5" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0">Ponisti</Button>
+        <Button Grid.Row="5" HorizontalAlignment="Center" Click="Add_Click" RenderTransformOrigin="4.239,0.716" Margin="0,13,0,8" Content="{ns:Loc Add}"></Button>
+        <Button Grid.Row="5" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Center" Click="Cancel_Click" Margin="0,13,0,0" Content="{ns:Loc Cancel}"></Button>
 
     
         <TextBox Grid.Row="0" Grid.Column="1"
