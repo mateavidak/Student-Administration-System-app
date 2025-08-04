@@ -388,7 +388,7 @@ namespace GUI.View
                 var sviZapisi = studentpredmetController.DobaviSveStudentPredmete(); 
                 var zapis = sviZapisi.FirstOrDefault(sp => sp.IdStudenta == Student.Id && sp.IdPredmeta == selektovaniPredmet.PredmetId);
 
-                studentPredmetController.Delete(zapis.Id);
+                studentpredmetController.Delete(zapis.Id);
 
                 NepolozeniPredmeti.Remove(selektovaniPredmet);
 
