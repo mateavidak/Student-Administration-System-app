@@ -89,7 +89,17 @@ namespace CLI.DAO
                     adresaDAO.RemoveAdresa(profesor.Adresa.AdresaId);
                 }
             }
+            PredmetDAO predmetDAO = new PredmetDAO();
+            var sviPredmeti = predmetDAO.DobaviSvePredmete();
 
+            foreach (var predmet in sviPredmeti)
+            {
+                if (predmet.Profesor != null && predmet.Profesor.ProfId == profesor.ProfId)
+                {
+                    predmet.Profesor = new Profesor() { ProfId = -1 };
+                    predmetDAO.UpdatePredmet(predmet);
+                }
+            }
             _profesori.Remove(profesor);
             _storage.Save(_profesori);
             ProfesorSubject.NotifyObservers();

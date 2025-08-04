@@ -73,7 +73,7 @@ namespace GUI.View
                     Predmet.Profesor = profesorController.GetProfesorById(Predmet.Profesor.ProfId);
                 }
 
-                if (!string.IsNullOrEmpty(Predmet.Profesor.Ime) && !string.IsNullOrEmpty(Predmet.Profesor.Prezime))
+                if (Predmet.Profesor != null && !string.IsNullOrEmpty(Predmet.Profesor.Ime) && !string.IsNullOrEmpty(Predmet.Profesor.Prezime))
                 {
                     ProfaString.Text = Predmet.Profesor.Ime + " " + Predmet.Profesor.Prezime;
                     DodajDugme.IsEnabled = false;
