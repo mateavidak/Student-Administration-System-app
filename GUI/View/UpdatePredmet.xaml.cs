@@ -128,7 +128,7 @@ namespace GUI.View
             if (result == MessageBoxResult.Yes)
             {
                 Predmet.Profesor.PredmetiPredaje.RemoveAll(p => p.PredmetId == Predmet.PredmetId);
-                Predmet.Profesor = null;
+                Predmet.Profesor = new Profesor() { ProfId = -1 };
                 predmetController.Update(Predmet.ToPredmet());
                 ProfaString.Text = "";
                 ObrisiDugme.IsEnabled = false;
