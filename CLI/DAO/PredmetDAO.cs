@@ -70,6 +70,15 @@ namespace CLI.DAO
             Predmet? predmeti = GetPredmetById(Id);
 
             if (predmeti is null) return null;
+
+            StudentPredmetDAO spDAO = new StudentPredmetDAO();
+            var sveVeze = spDAO.GetAllStudentPredmeti();
+            var vezeZaBrisanje = sveVeze.Where(v => v.IdPredmeta == predmeti.PredmetId).ToList();
+
+            foreach (var veza in vezeZaBrisanje)
+            {
+                spDAO.RemoveStudentPredmet(veza.Id);
+            }
             _predmeti.Remove(predmeti);
             _storage.Save(_predmeti);
             PredmetSubject.NotifyObservers();
