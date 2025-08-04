@@ -516,7 +516,7 @@ namespace GUI.DTO
                     Match match = _emailRegex.Match(EmailAdresa);
                     if (!match.Success)
                         return GetValidationMessage("Email je u formatu prezime.smjer.brojupisa.godinaupisa@uns.ac.rs",
-                                                    "Email must be in format surname.department.registrationnumber.year@uns.ac.rs");
+                                                    "Email must be in format surname.department.regnumber.year@uns.ac.rs");
                 }
                 else if (columnName == "Id")
                 {
