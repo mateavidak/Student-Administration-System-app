@@ -1,0 +1,158 @@
+﻿<Window x:Class="GUI.View.UpdateProfesor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        mc:Ignorable="d"
+        Title="{ns:Loc Update Professor}" Height="450" Width="800">
+
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder x:Name="textBox"/>
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red"/>
+            </StackPanel>
+        </ControlTemplate>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="215*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="0*"/>
+        </Grid.RowDefinitions>
+        <TabControl x:Name="TabControl_IzmenaProfesora" Grid.RowSpan="2">
+            <TabItem Header="{ns:Loc Information}">
+
+                <Grid Height="382" Margin="10,0,0,0">
+
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="13*"></ColumnDefinition>
+                        <ColumnDefinition Width="6*"/>
+
+                        <ColumnDefinition Width="19*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+
+                    </Grid.RowDefinitions>
+
+
+                    <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"  Content="{ns:Loc Name}" Margin="0,0,0,2" Grid.RowSpan="2"></Label>
+                    <Label Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Surname}" Margin="0,29,0,5" Grid.RowSpan="2"/>
+                    <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Date of Birth}"></Label>
+                    <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Street}" Margin="0,4,0,1"/>
+                    <Label Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Number}" Margin="0,1,0,28" Grid.RowSpan="2"/>
+                    <Label Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc City}" Margin="0,1,0,3"/>
+                    <Label Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc State}" Margin="0,2,4,4"/>
+                    <Label Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Telephone}" Margin="0,3,0,0"/>
+                    <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Email}" Margin="0,4,0,0"/>
+                    <Label Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc IdCard}" Margin="0,31,0,5" Grid.RowSpan="2"></Label>
+                    <Label Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Title}"></Label>
+                    <Label Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="3" Content="{ns:Loc Years of Experience}" Margin="0,3,0,31" Grid.RowSpan="2"/>
+
+                    <TextBox Grid.Row="0" Grid.Column="1" Name="ImeTextBox"
+                    Text="{Binding Profesor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,0,268,10" Grid.ColumnSpan="2">
+                    </TextBox>
+
+                    <TextBox Grid.Row="1" Grid.Column="1" Name="PrezimeTextBox"
+                    Text="{Binding Profesor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,1,269,10" Grid.ColumnSpan="2">
+                    </TextBox>
+
+                    <TextBox Grid.Row="1" Grid.Column="1" Name="DatumTextBox"
+                    Text="{Binding Profesor.DatumRodjenja,UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,29,270,10" Grid.ColumnSpan="2" Grid.RowSpan="2"/>
+
+                    <TextBox Grid.Row="2" Grid.Column="1" Name="UlicaTextBox"
+                    Text="{Binding Profesor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,29,270,10" Grid.ColumnSpan="2" Grid.RowSpan="2"/>
+
+                    <TextBox Grid.Row="3" Name="BrojTextBox"
+                    Text="{Binding Profesor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,29,268,10" Grid.ColumnSpan="2" Grid.Column="1" Grid.RowSpan="2"/>
+
+                    <TextBox Grid.Row="5" Grid.Column="1" Name="GradTextBox"
+                    Text="{Binding Profesor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,1,268,10" Grid.ColumnSpan="2">
+                    </TextBox>
+
+                    <TextBox Grid.Row="5" Grid.Column="1" Name="DrzavaTextBox"
+                    Text="{Binding Profesor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,29,269,10" Grid.ColumnSpan="2" Grid.RowSpan="2">
+                    </TextBox>
+
+                    <TextBox Grid.Row="7" Grid.Column="1" Name="TelefonTextBox"
+                    Text="{Binding Profesor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,0,268,10" Grid.ColumnSpan="2"/>
+
+                    <TextBox Grid.Row="8" Grid.Column="1" Name="EmailTextBox"
+                     Text="{Binding Profesor.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                       Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                        Margin="6,1,269,10" Grid.ColumnSpan="2">
+                    </TextBox>
+
+                    <TextBox Grid.Row="8" Grid.Column="1" Name="LicnaTextBox"
+                       Text="{Binding Profesor.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                        Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                         Margin="6,28,268,10" Grid.ColumnSpan="2" Grid.RowSpan="2">
+                    </TextBox>
+
+                    <ComboBox Name="ZvanjeComboBox" Grid.Row="10" Grid.Column="1" ItemsSource="{Binding Zvanje}" SelectedItem="{Binding Profesor.Zvanje, UpdateSourceTrigger=PropertyChanged}"  Validation.ErrorTemplate="{StaticResource ValidationTemplate}" Margin="6,0,270,2" Grid.ColumnSpan="2">
+                    </ComboBox>
+
+                    <TextBox Grid.Row="11" Grid.Column="1" Name="GodStazaTextBox"
+                    Text="{Binding Profesor.GodineStaza, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                    Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                    Margin="6,7,269,3" Grid.ColumnSpan="2">
+                    </TextBox>
+
+                    <Button Grid.Row="12" HorizontalAlignment="Center" Click="SaveChanges_Click" RenderTransformOrigin="4.239,0.716" Margin="0,2,0,2" Content="{ns:Loc Save}"></Button>
+                    <Button Grid.Row="12" HorizontalAlignment="Left" Click="Cancel_Click" RenderTransformOrigin="4.239,0.716" Margin="34,2,0,3" Grid.Column="1" Content="{ns:Loc Cancel}"></Button>
+
+                </Grid>
+            </TabItem>
+            <TabItem Header="{ns:Loc Subjects}">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
+                        <Button Content="{ns:Loc Add Subject}" Width="120" Margin="0,0,10,0" Click="DodajPredmet_Click"/>
+                        <Button Content="{ns:Loc Remove Subject}" Width="120" Click="UkloniPredmet_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="PredmetiProfesoraDataGrid"  AutoGenerateColumns="False" IsReadOnly="True"  SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" Width="80"/>
+                            <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding Naziv}" Width="200"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding GodIzvodjenja}" Width="100"/>
+                            <DataGridTextColumn Header="{ns:Loc Semester}" Binding="{Binding Semestar}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

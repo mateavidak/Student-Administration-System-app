@@ -14,7 +14,7 @@ namespace CLI.Model
         public int AdresaId {  get; set; }
         public string Ulica {  get; set; }
 
-        public int Broj {  get; set; }
+        public string Broj {  get; set; }
 
         public string Grad {  get; set; }
 
@@ -24,7 +24,7 @@ namespace CLI.Model
            
         }
 
-        public Adresa(int adresaId, string ulica, int broj, string grad, string drzava)
+        public Adresa(int adresaId, string ulica, string broj, string grad, string drzava)
         {
             this.AdresaId = adresaId;
             this.Ulica = ulica;
@@ -33,7 +33,7 @@ namespace CLI.Model
             this.Drzava = drzava;
         }
 
-        public Adresa(string ulica, int broj, string grad, string drzava)
+        public Adresa(string ulica, string broj, string grad, string drzava)
         {
             this.Ulica = ulica;
             this.Broj = broj;
@@ -42,16 +42,16 @@ namespace CLI.Model
         }
 
         public override string ToString() {
-            return $"\nUlica: {Ulica} | Broj: {Broj,3} | Grad: {Grad} | Drzava: {Drzava} |";
+            return $"\nAdresa ID: {AdresaId} | Ulica: {Ulica} | Broj: {Broj,3} | Grad: {Grad} | Drzava: {Drzava} |";
         }
 
         public string[] ToCSV()
         {
             string[] csvVrednosti = 
             {
-                //adresaId.ToString(),
+                AdresaId.ToString(),
                 Ulica,
-                Broj.ToString(),
+                Broj,
                 Grad,
                 Drzava
             };
@@ -61,11 +61,11 @@ namespace CLI.Model
 
         public void FromCSV(string[] vrednosti)
         {
-          //  adresaId = int.Parse(vrednosti[0]);
-            Ulica = vrednosti[0];
-            Broj = int.Parse(vrednosti[1]);
-            Grad = vrednosti[2];
-            Drzava = vrednosti[3];
+            AdresaId = int.Parse(vrednosti[0]);
+            Ulica = vrednosti[1];
+            Broj = vrednosti[2];
+            Grad = vrednosti[3];
+            Drzava = vrednosti[4];
         }
 
 

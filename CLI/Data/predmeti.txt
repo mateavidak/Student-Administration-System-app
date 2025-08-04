@@ -1,2 +1,0 @@
-0|1234|Matematicka analiza 1|Letnji|1|Marko Markovic|8
-1|6678|Matematicka analiza 2|Zimski|3|Jovana Jovanovic|7

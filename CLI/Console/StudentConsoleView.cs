@@ -58,10 +58,12 @@ namespace CLI.Console
             }
         }
 
+        
         private void ShowAllStudents()
         {
             PrintStudents(_studentDao.GetAllStudent());
         }
+        
 
         private void PrintStudents(List<Student> students)
         {
@@ -97,7 +99,7 @@ namespace CLI.Console
             string ulica = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite broj: ");
-            int broj = ConsoleViewUtils.SafeInputInt();
+            string broj = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite grad: ");
             string grad = System.Console.ReadLine() ?? string.Empty;
@@ -115,6 +117,9 @@ namespace CLI.Console
             string emailadresa = System.Console.ReadLine() ?? string.Empty;
 
             //System.Console.WriteLine("Unesite indeks : ");
+           // System.Console.WriteLine("Unesite broj id: ");
+           // int indeksId = ConsoleViewUtils.SafeInputInt();
+
             System.Console.WriteLine("Unesite oznaku smera: ");
             string oznaka = System.Console.ReadLine() ?? string.Empty;
 
@@ -194,5 +199,8 @@ namespace CLI.Console
 
             System.Console.WriteLine("Student uklonjen!");
         }
+
     }
+
+
 }

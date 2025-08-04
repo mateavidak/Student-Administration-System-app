@@ -1,0 +1,113 @@
+﻿<Window x:Class="GUI.View.StudentUslovPredmet"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        mc:Ignorable="d"
+        Title="{ns:Loc Course Prerequisite}" Height="450" Width="800">
+    <Grid>
+        <DockPanel Margin="10,20,10,35">
+            <TabControl x:Name="Tab">
+                <TabItem Header="{ns:Loc Choose Another Subject}">
+                    <StackPanel Margin="20,95,20,10">
+
+                        <Label Content="{ns:Loc First Subject}" />
+                        <TextBox x:Name="PrviPredmetTextBox" IsReadOnly="True"/>
+
+                        <Label Content="{ns:Loc Second Subject}" />
+                        <ComboBox x:Name="DrugiPredmetComboBox" />
+
+                        <Button Content="{ns:Loc Confirm}" Click="Potvrdi_Click" HorizontalAlignment="Center" Margin="0,35,0,0" Width="60" Height="30"/>
+                    </StackPanel>
+                </TabItem>
+
+                <TabItem Header="{ns:Loc Students Attending Both Courses}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <DataGrid Height="350"
+                              BorderBrush="Black" BorderThickness="2"
+                              VerticalAlignment="Top"
+                              HorizontalAlignment="Left"
+                              MinColumnWidth="100"
+                              ColumnWidth="*"
+                              AutoGenerateColumns="False"
+                              x:Name="StudentsAttending"
+                              ItemsSource="{Binding StudentiSlusaju, UpdateSourceTrigger=PropertyChanged}"
+                              SelectedItem="{Binding SelectedStudent1, UpdateSourceTrigger=PropertyChanged}"
+                              SelectionMode="Single" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                                <DataGridTextColumn Header="{ns:Loc Current Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="{ns:Loc Passed the First Course}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <DataGrid Height="350"
+                              BorderBrush="Black" BorderThickness="2"
+                              VerticalAlignment="Top"
+                              HorizontalAlignment="Left"
+                              MinColumnWidth="100"
+                              ColumnWidth="*"
+                              AutoGenerateColumns="False"
+                              x:Name="StudentsWhoPassedTheFirstSubject"
+                              ItemsSource="{Binding PoloziliPrvi, UpdateSourceTrigger=PropertyChanged}"
+                              SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+                              SelectionMode="Single" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                                <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="{ns:Loc Passed the Second Course}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <DataGrid Height="350"
+                              BorderBrush="Black" BorderThickness="2"
+                              VerticalAlignment="Top"
+                              HorizontalAlignment="Left"
+                              MinColumnWidth="100"
+                              ColumnWidth="*"
+                              AutoGenerateColumns="False"
+                              x:Name="StudentsWhoPassedTheSecondSubject"
+                              ItemsSource="{Binding PoloziliDrugi, UpdateSourceTrigger=PropertyChanged}"
+                              SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+                              SelectionMode="Single" IsReadOnly="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                                <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+    </Grid>
+</Window>

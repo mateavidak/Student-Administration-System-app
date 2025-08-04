@@ -94,12 +94,11 @@ namespace CLI.Console
 
             //System.Console.WriteLine("Unesite adresu  profesora: ");
 
-
             System.Console.WriteLine("Unesite ulicu: ");
             string Ulica = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite broj: ");
-            int Broj = ConsoleViewUtils.SafeInputInt();
+            string Broj = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite grad: ");
             string Grad = System.Console.ReadLine() ?? string.Empty;
@@ -123,8 +122,10 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite godine staza profesora: ");
             int Staz = ConsoleViewUtils.SafeInputInt();
 
-          
-            return new Profesor(Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz);
+            System.Console.WriteLine("Unesite id katedre: ");
+            int KatedraID = ConsoleViewUtils.SafeInputInt();
+
+            return new Profesor(Prezime, Ime, Datum, Adresa, Telefon, Email, LicnaKarta, Zvanje, Staz,KatedraID);
 
         }
 

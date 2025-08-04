@@ -1,0 +1,48 @@
+﻿<Window x:Class="GUI.View.ProfesorStudenti"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        mc:Ignorable="d"
+        Title="{ns:Loc Students for Professor}" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="10">
+            <Button Name="PretražiDugme" Click="PretraziDugme_Click" ToolTip="Pretraži">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Images/search.png" Width="25" Height="25" />
+                </StackPanel>
+            </Button>
+            <TextBox x:Name="PretragaTextBox" Width="200" Margin="10,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Tabela ide u drugi red -->
+        <DataGrid Grid.Row="1"
+              Height="350"
+              AutoGenerateColumns="False"
+              x:Name="StudentiDataGrid"
+              ItemsSource="{Binding Studenti, UpdateSourceTrigger=PropertyChanged}"
+              SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+              SelectionMode="Single"
+              IsReadOnly="True"
+              CanUserSortColumns="True"
+              Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{ns:Loc Index}" Width="70" Binding="{Binding PrintIndex}" SortMemberPath="PrintIndex"/>
+                <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                <DataGridTextColumn Header="{ns:Loc Current Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                <DataGridTextColumn Header="{ns:Loc Average Grade}" Width="240" Binding="{Binding ProsjecnaOcjena}" SortMemberPath="ProsjecnaOcjena"/>
+                <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding PredmetiKodProfesora}" Width="*" />
+
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

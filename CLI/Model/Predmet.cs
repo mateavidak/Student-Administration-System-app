@@ -13,7 +13,7 @@ namespace CLI.Model
     public class Predmet : ISerializable
     {
         public int PredmetId {  get; set; }
-        public int Sifra {  get; set; }
+        public string Sifra {  get; set; }
 
         public string Naziv { get; set; }
 
@@ -25,7 +25,11 @@ namespace CLI.Model
 
         public int Espb { get; set; }
 
-       
+        public int? ProfesorId => Profesor?.ProfId;
+
+
+
+
         public List<Student> Polozili { get; set; }
 
         public List<Student> NisuPolozili { get; set; }
@@ -39,7 +43,7 @@ namespace CLI.Model
         
         }
 
-        public Predmet(int predmetId, int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
+        public Predmet(int predmetId, string sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
         {
             this.PredmetId = predmetId;
             this.Sifra = sifra;
@@ -52,7 +56,7 @@ namespace CLI.Model
             this.NisuPolozili = NisuPolozili;
         }
 
-        public Predmet(int sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
+        public Predmet(string sifra, string naziv, Semestar semestar, int godina_izvodjenja_predmeta, Profesor profesor, int espb)
         {
             this.Sifra = sifra;
             this.Naziv = naziv;
@@ -64,14 +68,18 @@ namespace CLI.Model
             this.NisuPolozili = NisuPolozili;
         }
 
-        public override string ToString() { 
-            return $"\nId: {PredmetId} | Sifra: {Sifra} |  Naziv: {Naziv} | Semestar: {Semestar} | Godina izvodjenja predmeta: {GodinaIzvodjenjaPredmeta,1} | Profesor: {Profesor} | Espb: {Espb,2} |";
+        public override string ToString() {
+            string profIdString = (Profesor == null )? "" : Profesor.ProfId.ToString();
+
+            return $"\nId: {PredmetId} | Sifra: {Sifra} |  Naziv: {Naziv} | Semestar: {Semestar} | Godina izvodjenja predmeta: {GodinaIzvodjenjaPredmeta,1} | Profesor: {profIdString} | Espb: {Espb,2} |";
         
         
         }
 
         public string[] ToCSV()
         {
+            string profIdString = (Profesor == null) ? "" : Profesor.ProfId.ToString();
+
             string[] csvVrednosti =
             {
                 PredmetId.ToString(),
@@ -79,52 +87,40 @@ namespace CLI.Model
                 Naziv,
                 Semestar.ToString(),
                 GodinaIzvodjenjaPredmeta.ToString(),
-                Profesor.ProfId.ToString(),
-                Profesor.Prezime,
-                Profesor.Ime,
-                Profesor.DatumRodjenja.ToString(),
-                Profesor.Adresa.Ulica,
-                Profesor.Adresa.Broj.ToString(),
-                Profesor.Adresa.Grad,
-                Profesor.Adresa.Drzava,
-                Profesor.Telefon.ToString(),
-                Profesor.Email.ToString(),
-                Profesor.BrojLicneKarte.ToString(),
-                Profesor.Zvanje.ToString(),
-                Profesor.GodineStaza.ToString(),
+                //Profesor.ProfId.ToString(),
+                profIdString,
                 Espb.ToString(),
            
             };
             return csvVrednosti;
         }
 
-        public void FromCSV(string[] vrednosti)
-        {
-            PredmetId = int.Parse(vrednosti[0]);
-            Sifra =int.Parse(vrednosti[1]);
-            Naziv = vrednosti[2];
-            if (vrednosti[3].Equals("Letnji"))
-                Semestar = Semestar.Letnji;
-            else
-                Semestar = Semestar.Zimski;
-            GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
-            int ProfId = int.Parse(vrednosti[5]);
-            string Prezime = vrednosti[6];
-            string Ime = vrednosti[7];
-            DateOnly Datum = DateOnly.Parse(vrednosti[8]);
-            string Ulica = vrednosti[9];
-            int Broj = int.Parse(vrednosti[10]);
-            string Grad = vrednosti[11];
-            string Drzava = vrednosti[12];
-            Profesor.Adresa = new Adresa(Ulica, Broj, Grad, Drzava);
-            string Telefon = vrednosti[13];
-            string Email = vrednosti[14];
-            string BrojLicneKarte = vrednosti[15];
-            string Zvanje = vrednosti[16];
-            int GodineStaza = int.Parse(vrednosti[17]);
-            Profesor = new Profesor(ProfId, Prezime, Ime, Datum, Profesor.Adresa, Telefon, Email, BrojLicneKarte, Zvanje, GodineStaza);
-            Espb = int.Parse(vrednosti[18]);
+           public void FromCSV(string[] vrednosti)
+                {
+                    PredmetId = int.Parse(vrednosti[0]);
+                    Sifra =vrednosti[1];
+                    Naziv = vrednosti[2];
+                    if (vrednosti[3].Equals("Letnji"))
+                        Semestar = Semestar.Letnji;
+                    else
+                        Semestar = Semestar.Zimski;
+                    GodinaIzvodjenjaPredmeta = int.Parse(vrednosti[4]);
 
-        }
+            if (string.IsNullOrEmpty(vrednosti[5]))
+            {
+      
+                Profesor = null;  
+                Profesor = new Profesor() { ProfId = -1 };
+            }
+            else
+            {
+                Profesor = new Profesor();
+                Profesor.ProfId = int.Parse(vrednosti[5]);
+            }
+            Espb = int.Parse(vrednosti[6]);
+
+                }
+
+
     }
 }

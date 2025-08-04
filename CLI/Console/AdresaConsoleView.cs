@@ -83,11 +83,14 @@ namespace CLI.Console
 
         private Adresa InputAdresa()
         {
+            System.Console.WriteLine("Unesite id adrese: ");
+            int adresaId  = ConsoleViewUtils.SafeInputInt();
+
             System.Console.WriteLine("Unesite ulicu: ");
             string ulica = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite broj: ");
-            int broj = ConsoleViewUtils.SafeInputInt();
+            string broj = System.Console.ReadLine() ?? string.Empty;
 
             System.Console.WriteLine("Unesite grad: ");
             string grad = System.Console.ReadLine() ?? string.Empty;
@@ -95,7 +98,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite drzavu: ");
             string drzava = System.Console.ReadLine() ?? string.Empty;
 
-            return new Adresa(ulica, broj, grad, drzava);
+            return new Adresa(adresaId, ulica, broj, grad, drzava);
 
         }
 

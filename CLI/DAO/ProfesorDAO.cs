@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using CLI.Model;
 using CLI.Storage;
+using CLI.Observer;
 
 
 namespace CLI.DAO
@@ -16,10 +17,18 @@ namespace CLI.DAO
         private readonly List<Profesor> _profesori;
         private readonly Storage<Profesor> _storage;
 
+        public Subject ProfesorSubject;
+
         public ProfesorDAO()
         {
             _storage = new Storage<Profesor>("profesori.txt");
             _profesori = _storage.Load();
+            ProfesorSubject = new Subject();
+            /*
+            foreach (Profesor profesor in DobaviSveProfesore())
+            {
+                profesor.Adresa.AdresaId = AdresaDAO.GetAdresaById(profesor.Adresa.AdresaId);
+            }*/
         }
 
         private int GenerateId()
@@ -31,8 +40,12 @@ namespace CLI.DAO
         public Profesor AddProfesor(Profesor profesor)
         {
             profesor.ProfId = GenerateId();
+            AdresaDAO adresaDAO = new AdresaDAO();
+            profesor.Adresa.AdresaId = adresaDAO.GenerateId() - 1;
+
             _profesori.Add(profesor);
             _storage.Save(_profesori);
+            ProfesorSubject.NotifyObservers();
             return profesor;
         }
 
@@ -52,8 +65,11 @@ namespace CLI.DAO
             stariProfesor.Zvanje = profesor.Zvanje;
             stariProfesor.GodineStaza = profesor.GodineStaza;
             stariProfesor.PredmetiPredaje = profesor.PredmetiPredaje;
+            stariProfesor.KatedraId = profesor.KatedraId;
 
             _storage.Save(_profesori);
+            ProfesorSubject.NotifyObservers();
+
             return stariProfesor;
         }
 
@@ -62,12 +78,26 @@ namespace CLI.DAO
             Profesor? profesor = GetProfesorById(id);
             if (profesor == null) return null;
 
+            if (profesor.Adresa != null)
+            {
+                AdresaDAO adresaDAO = new AdresaDAO();
+
+                bool isShared = _profesori.Any(s => s.Adresa?.AdresaId == profesor.Adresa.AdresaId && s.ProfId != profesor.ProfId);
+
+                if (!isShared)
+                {
+                    adresaDAO.RemoveAdresa(profesor.Adresa.AdresaId);
+                }
+            }
+
             _profesori.Remove(profesor);
             _storage.Save(_profesori);
+            ProfesorSubject.NotifyObservers();
+
             return profesor;
         }
 
-        private Profesor? GetProfesorById(int id)
+        public Profesor? GetProfesorById(int id)
         {
             return _profesori.Find(p => p.ProfId == id);
         }
@@ -75,6 +105,11 @@ namespace CLI.DAO
         public List<Profesor> DobaviSveProfesore()
         {
             return _profesori;
+        }
+
+        public void Save()
+        {
+            _storage.Save(_profesori);
         }
     }
 }

@@ -85,10 +85,10 @@ namespace CLI.Console
         private OcenaNaIspitu InputOcena()
         {
             System.Console.WriteLine("Unesite studenta koji je polozio ispit: ");
-            string student = System.Console.ReadLine() ?? string.Empty;
+            int student = ConsoleViewUtils.SafeInputInt();
 
             System.Console.WriteLine("Unesite predmet: ");
-            string predmet = System.Console.ReadLine() ?? string.Empty;
+            int predmetId = ConsoleViewUtils.SafeInputInt();
 
 
 
@@ -129,7 +129,7 @@ namespace CLI.Console
             System.Console.WriteLine("Unesite datum polaganja ispita: ");
             DateOnly datum = ConsoleViewUtils.SafeInputDate();
 
-           return new OcenaNaIspitu(student, predmet, ocena, datum);
+           return new OcenaNaIspitu(student, predmetId, ocena, datum);
             
         }
 

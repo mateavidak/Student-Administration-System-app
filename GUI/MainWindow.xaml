@@ -2,11 +2,198 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Studentska služba" Height="556" Width="888"
+        KeyDown = "Window_KeyDown" Focusable="True">
 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="883*"/>
+            <ColumnDefinition Width="5*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,36" Grid.RowSpan="2">
+            <MenuItem Header="{ns:Loc File}">
+                <MenuItem Header="{ns:Loc New}" Click="Add_Click" InputGestureText="Ctrl + N">
+                    <MenuItem.Icon>
+                        <Image Source=" Images/add.png" Width="16" Height="16" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{ns:Loc Save}" Click="Save_Click" InputGestureText="Ctrl + S">
+                    <MenuItem.Icon>
+                        <Image Source=" Images/save.png" Width="16" Height="16" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{ns:Loc Open}" >
+                    <MenuItem.Icon>
+                        <Image Source=" Images/open.png" Width="16" Height="16" />
+                    </MenuItem.Icon>
+                    <MenuItem Header="{ns:Loc Students}" Click="Studenti_Open" InputGestureText="Ctrl + M" ></MenuItem>
+                    <MenuItem Header="{ns:Loc Professors}" Click="Profesori_Open" InputGestureText="Ctrl + P"></MenuItem>
+                    <MenuItem Header="{ns:Loc Subjects}" Click="Predmeti_Open" InputGestureText="Ctrl + J"></MenuItem>
+                    <MenuItem Header="{ns:Loc Departments}" Click="Katedre_Open" InputGestureText="Ctrl + K" ></MenuItem>
+                </MenuItem>
+                <MenuItem Header="{ns:Loc Close}" Click="Close_Click" InputGestureText="Ctrl + W">
+                    <MenuItem.Icon>
+                        <Image Source=" Images/close.png" Width="16" Height="16" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="{ns:Loc Edit}" InputGestureText="Ctrl + E" >
+                <MenuItem Header="{ns:Loc Update}" Click="Update_Click" InputGestureText="Ctrl + R">
+                    <MenuItem.Icon>
+                        <Image Source=" Images/edit.png" Width="16" Height="16" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{ns:Loc Delete}" Click="Delete_Click" InputGestureText="Ctrl + D">
+                    <MenuItem.Icon>
+                        <Image Source=" Images/delete.png" Width="16" Height="16" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{ns:Loc Help}" >
+                <MenuItem Header="{ns:Loc About}" Click="About_Click" InputGestureText="Ctrl + A">
+                    <MenuItem.Icon>
+                        <Image Source=" Images/about.png" Width="16" Height="16" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{ns:Loc Localization}">
+                <MenuItem Header="{ns:Loc Serbian}" Click="MenuItem_Click_Serbian" InputGestureText="Ctrl + Q"></MenuItem>
+                <MenuItem Header="{ns:Loc English}" Click="MenuItem_Click_English" InputGestureText="Ctrl + E"></MenuItem>
+            </MenuItem>
+        </Menu>
+
+        <ToolBarTray Grid.Row="1" Grid.ColumnSpan="2"  Grid.RowSpan="2">
+            <ToolBar Margin="0,0,0,0">
+                <Button Name="Dodaj" Click="Add_Click" >
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source=" Images/add.png" Width="16" Height="16" />
+                    </StackPanel>
+                </Button>
+                <Button Name="Izmeni" Click="Update_Click" >
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/edit.png" Width="25" Height="25" />
+                    </StackPanel>
+                </Button>
+                <Button Name="Obriši" Click="Delete_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="Images/delete.png" Width="20" Height="20" />
+                    </StackPanel>
+                </Button>
+                <Button Name="Datoteke" Click="Datoteke_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Images/display.jpeg" Width="20" Height="20" />
+                    </StackPanel>
+                </Button>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBox x:Name="Pretraži" Width="160" Height="28" Margin="530,0,0,0" 
+                   VerticalAlignment="Top" />
+                    <Button Name="PretražiDugme" Click="PretraziDugme_Click" Margin="5,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="Images/search.png" Width="25" Height="25" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </ToolBar>
+        </ToolBarTray>
+
+        <TabControl Grid.Row="2" x:Name="TabControl" Margin="0,5,0,0"  SelectionChanged="TabControl_SelectionChanged" Grid.ColumnSpan="2">
+            <TabItem Header="{ns:Loc Professors}">
+                <Grid>
+                    <DataGrid Height="350"
+                    AutoGenerateColumns ="False"
+                    x:Name="ProfesoriDataGrid"
+                    ItemsSource="{Binding PagedProfesori, UpdateSourceTrigger=PropertyChanged}"
+                    Sorting="ProfesoriDataGrid_Sorting"
+                    SelectedItem="{Binding SelectedProfesor, UpdateSourceTrigger=PropertyChanged}"
+                    SelectionMode="Single" IsReadOnly="True" Margin="110,0,103,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{ns:Loc Name}" Width="100" Binding="{Binding Ime}"  SortMemberPath="Ime"/>
+                            <DataGridTextColumn Header="{ns:Loc Surname}" Width="100" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                            <DataGridTextColumn Header="{ns:Loc Title}" Width="100" Binding="{Binding Zvanje}" SortMemberPath="Zvanje"/>
+                            <DataGridTextColumn Header="{ns:Loc Email}"  Width="280" Binding="{Binding Email}" SortMemberPath="Email"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
+                        <Button Content="{ns:Loc Previous}" Click="PrethodnaStranaProfesori_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Next}" Click="SledecaStranaProfesori_Click" Margin="10"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="{ns:Loc Subjects}">
+                <Grid>
+                    <DataGrid Height="350"
+                    AutoGenerateColumns ="False"
+                        x:Name="PredmetiDataGrid"
+                    ItemsSource="{Binding PagedPredmeti, UpdateSourceTrigger=PropertyChanged}"
+                    Sorting="PredmetiDataGrid_Sorting"
+                    SelectedItem="{Binding SelectedPredmet, UpdateSourceTrigger=PropertyChanged}"
+                    SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{ns:Loc Subject Code}" Binding="{Binding Sifra}" SortMemberPath="Sifra"/>
+                            <DataGridTextColumn Header="{ns:Loc Subject Name}" Width="140" Binding="{Binding Naziv}" SortMemberPath="Naziv"/>
+                            <DataGridTextColumn Header="{ns:Loc Espb}" Binding="{Binding Espb}" SortMemberPath="Espb"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding GodIzvodjenja}" SortMemberPath="GodIzvodjenja"/>
+                            <DataGridTextColumn Header="{ns:Loc Semester}" Width="215" Binding="{Binding Semestar}" SortMemberPath="Semestar"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
+                        <Button Content="{ns:Loc Previous}" Click="PrethodnaStranaPredmeti_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Next}" Click="SledecaStranaPredmeti_Click" Margin="10"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="{ns:Loc Students}">
+                <Grid>
+                    <DataGrid Height="350"
+                    AutoGenerateColumns ="False"
+                    x:Name="StudentiDataGrid"
+                    ItemsSource="{Binding PagedStudenti, UpdateSourceTrigger=PropertyChanged}"
+                    Sorting="StudentiDataGrid_Sorting"
+                    SelectedItem="{Binding SelectedStudent, UpdateSourceTrigger=PropertyChanged}"
+                    SelectionMode="Single" IsReadOnly="True" Margin="150,0,149,0"
+                    CanUserSortColumns="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{ns:Loc Index}" Width="80" Binding="{Binding PrintIndex}" SortMemberPath="printIndex"/>
+                            <DataGridTextColumn Header="{ns:Loc Name}" Width="70" Binding="{Binding Ime}" SortMemberPath="Ime"/>
+                            <DataGridTextColumn Header="{ns:Loc Surname}" Binding="{Binding Prezime}" SortMemberPath="Prezime"/>
+                            <DataGridTextColumn Header="{ns:Loc Year of Study}" Binding="{Binding TrenutnaGodinaStudija}" SortMemberPath="TrenutnaGodinaStudija"/>
+                            <DataGridTextColumn Header="{ns:Loc Status}" Binding="{Binding Status}" SortMemberPath="Status"/>
+                            <DataGridTextColumn Header="{ns:Loc Average Grade}" Width = "240" Binding="{Binding ProsjecnaOcjena,StringFormat=N2}"  SortMemberPath="ProsjecnaOcjena"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10,70,10,0">
+                        <Button Content="{ns:Loc Previous}" Click="PrethodnaStrana_Click" Margin="10"/>
+                        <Button Content="{ns:Loc Next}" Click="SledecaStrana_Click" Margin="10"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar Grid.Row="3" Height="25"  Grid.RowSpan="2">
+            <StatusBarItem HorizontalAlignment="Left" Margin="0">
+                <TextBlock Text="{ns:Loc Student Service}" HorizontalAlignment="Left" Padding="7,0,0,0" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Left">
+                <TextBlock x:Name="CurrentTabTextBlock" Text="|   Trenutni tab -> Profesori" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="{Binding ViewModel.CurrentTime}" />
+            </StatusBarItem>
+        </StatusBar>
     </Grid>
+
 </Window>

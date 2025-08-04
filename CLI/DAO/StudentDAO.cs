@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using CLI.Model;
+using CLI.Observer;
 using CLI.Storage;
 
 namespace CLI.DAO
@@ -14,11 +15,15 @@ namespace CLI.DAO
         private readonly List<Student> _studenti;
         private readonly Storage<Student> _storage;
 
+        public Subject StudentSubject;
 
         public StudentDAO()
         {
             _storage = new Storage<Student>("student.txt");
             _studenti = _storage.Load();
+
+            StudentSubject = new Subject();
+
         }
 
         private int GenerateId()
@@ -30,8 +35,18 @@ namespace CLI.DAO
         public Student AddStudent(Student student)
         {
             student.StudentId = GenerateId();
+
+            AdresaDAO adresaDAO = new AdresaDAO();
+            student.Adresa.AdresaId = adresaDAO.GenerateId()-1;
+
+            IndeksDAO indeksDAO = new IndeksDAO();
+            student.Indeks.IndeksId = indeksDAO.GenerateId()-1;
+
             _studenti.Add(student);
+
             _storage.Save(_studenti);
+            StudentSubject.NotifyObservers();
+
             return student;
         }
 
@@ -50,12 +65,14 @@ namespace CLI.DAO
             oldStudent.Indeks = student.Indeks;
             oldStudent.TrenutnaGodinaStudija = student.TrenutnaGodinaStudija;
             oldStudent.Status = student.Status;
-            oldStudent.ProsjecnaOcjena = student.ProsjecnaOcjena;
+           // oldStudent.ProsjecnaOcjena = student.ProsjecnaOcjena;
             oldStudent.SpisakPolozenihIspita = student.SpisakPolozenihIspita;
             oldStudent.SpisakNepolozenihIspita = student.SpisakNepolozenihIspita;
             
 
             _storage.Save(_studenti);
+            StudentSubject.NotifyObservers();
+
             return oldStudent;
 
         }
@@ -65,8 +82,36 @@ namespace CLI.DAO
             Student? student = GetStudentById(id);
             if (student == null) return null;
 
+            if (student.Adresa != null)
+            {
+                AdresaDAO adresaDAO = new AdresaDAO();
+
+                // Proveri da li je adresa povezana sa drugim studentima
+                bool isShared = _studenti.Any(s => s.Adresa?.AdresaId == student.Adresa.AdresaId && s.StudentId != student.StudentId);
+
+                if (!isShared)
+                {
+                    adresaDAO.RemoveAdresa(student.Adresa.AdresaId);
+                }
+            }
+
+            if (student.Indeks != null)
+            {
+                IndeksDAO indeksDAO = new IndeksDAO();
+
+               
+                bool isShared = _studenti.Any(s => s.Indeks?.IndeksId == student.Indeks.IndeksId && s.IndeksId != student.IndeksId);
+
+                if (!isShared)
+                {
+                    indeksDAO.RemoveIndeks(student.Indeks.IndeksId);
+                }
+            }
+
             _studenti.Remove(student);
             _storage.Save(_studenti);
+            StudentSubject.NotifyObservers();
+
             return student;
         }
 
@@ -78,6 +123,12 @@ namespace CLI.DAO
         public List<Student> GetAllStudent()
         {
             return _studenti;
+        }
+
+
+        public void Save()
+        {
+            _storage.Save(_studenti);
         }
     }
 }

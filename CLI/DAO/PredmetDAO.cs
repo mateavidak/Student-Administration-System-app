@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 using CLI.Model;
 using CLI.Storage;
+using CLI.Observer;
 
 namespace CLI.DAO
 {
@@ -14,10 +15,16 @@ namespace CLI.DAO
         private readonly List<Predmet> _predmeti;
         private readonly Storage<Predmet> _storage;
 
+        public Subject PredmetSubject;
+
         public PredmetDAO()
         {
             _storage = new Storage<Predmet>("predmeti.txt");
             _predmeti = _storage.Load();
+
+            PredmetSubject = new Subject();
+            ProfesorDAO profesorDAO = new ProfesorDAO();
+
         }
 
         private int GenerateId()
@@ -31,6 +38,7 @@ namespace CLI.DAO
             predmet.PredmetId = GenerateId();
             _predmeti.Add(predmet);
             _storage.Save(_predmeti);
+            PredmetSubject.NotifyObservers();
 
             return predmet;
         }
@@ -51,6 +59,8 @@ namespace CLI.DAO
             stariPredmet.NisuPolozili = predmet.NisuPolozili;
 
             _storage.Save(_predmeti);
+            PredmetSubject.NotifyObservers();
+
 
             return stariPredmet;
         }
@@ -62,6 +72,7 @@ namespace CLI.DAO
             if (predmeti is null) return null;
             _predmeti.Remove(predmeti);
             _storage.Save(_predmeti);
+            PredmetSubject.NotifyObservers();
 
             return predmeti;
         }
@@ -74,6 +85,11 @@ namespace CLI.DAO
         public List<Predmet> DobaviSvePredmete()
         {
             return _predmeti;
+        }
+
+        public void Save()
+        {
+            _storage.Save(_predmeti);
         }
     }
 }

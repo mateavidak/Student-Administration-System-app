@@ -1,0 +1,39 @@
+﻿<Window x:Class="GUI.View.KatedraPredmeti"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ns="clr-namespace:GUI.Localization"
+        Title="{ns:Loc Subjects by Department}" Height="400" Width="650">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Pretraga -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0">
+            <TextBox x:Name="txtPretraga"
+                     Width="200"
+                     Height="25"
+                     Margin="0,0,5,0"
+                     VerticalContentAlignment="Center" />
+            <Button Width="30"
+                    Height="25"
+                    Click="Pretrazi_Click"
+                    Background="LightGray">
+                <Image Source="/Images/search.png" Width="16" Height="16"/>
+            </Button>
+        </StackPanel>
+
+        <!-- Tabela -->
+        <DataGrid x:Name="PredmetiDataGrid"
+                  AutoGenerateColumns="False"
+                  Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{ns:Loc Subject Name}" Binding="{Binding NazivPredmeta}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Professor (Surname)}" Binding="{Binding ProfesorPrezime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Professor (Name)}" Binding="{Binding ProfesorIme}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Department}" Binding="{Binding KatedraNaziv}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
