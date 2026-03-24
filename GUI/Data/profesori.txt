@@ -1,8 +1,7 @@
-0|Raspopović|Dragoslava|1/4/84|0|1. MAJ|22|BABUŠNICA|Crna Gora|+38168734572|dragoslava.raspopovic@uns.ac.rs|276681361|Docent|8|1
+0|Raspopović|Dragoslava|1/4/84|0|1. MAJ|22|BABUŠNICA|Crna Gora|+38168734572|dragoslava.raspopovic@uns.ac.rs|276681361|Docent|8|0
 1|Prvanović|Stojko|14/2/84|1|MIRE ALEČKOVIĆ|67|VELIKA REMETA|Srbija|+38164533567|stojko.prvanovic@uns.ac.rs|403390402|Redovan|29|2
 2|Talović|Budimir|13/11/93|2|DARINKE BOROVIĆ|40|LjUBINIĆ|Bosna i Hercegovina|+38163433336|budimir.talovic@uns.ac.rs|176283015|Redovan|25|2
 3|Batrović|Dobrica|31/5/77|3|MIJE ALEKSIĆA|30|DONjA VREŽINA|Srbija|+38163651140|dobrica.batrovic@uns.ac.rs|39606943|Docent|26|1
-4|Balabanović|Arsenije|4/11/85|4|SVETOMIRA MARIĆA|59|DONjI LjUBEŠ|Srbija|+38166421759|arsenije.balabanovic@uns.ac.rs|3296960|Docent|16|1
 5|Bučevac|Rastko|31/8/68|5|STAROVLAŠKA|88|ČAJETINA|Srbija|+38166705409|rastko.bucevac@uns.ac.rs|520064301|Vanredan|6|1
 6|Ložnjaković|Bogdanka|26/11/71|6|BOJANSKA|39|SKORICA|Bosna i Hercegovina|+38163904215|bogdanka.loznjakovic@uns.ac.rs|306180424|Vanredan|14|2
 7|Miočinović|Veljko|24/6/70|7|NjEGOŠEVA|20|LEBANE|Srbija|+38169997020|veljko.miocinovic@uns.ac.rs|125955509|Vanredan|8|1
